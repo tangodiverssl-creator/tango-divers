@@ -1,0 +1,31 @@
+# Launch checklist
+
+## Content and permissions
+
+- [ ] Replace all ten route placeholders. Record written approval and the matching revision fingerprint for each page and published record.
+- [ ] Confirm the client-supplied logo, contacts, address, hours and directions. Keep unavailable information hidden.
+- [ ] Check package details, supported prices and enquiry messages with the business.
+- [ ] Verify site locations, depth, difficulty and restrictions with the business. Test the map and its list alternative.
+- [ ] Check safety statements, instructor qualifications and permission for certification marks.
+- [ ] Verify testimonials and permission to publish them. Clear media rights, captions, alt text and attribution.
+- [ ] Obtain business approval for all four customer-facing legal pages.
+
+## Privacy and third parties
+
+- [ ] Document actual Vercel request logging, access, purpose, retention and processor arrangements. Phase 01 adds no application log of visitor details. Verify the deployed hosting settings before describing them publicly.
+- [ ] Document user-initiated telephone, email, WhatsApp and social links. Review provider requests, attribution, terms and consent requirements before using maps or media embeds.
+- [ ] Review applicable Sri Lankan privacy, consumer protection and copyright obligations with the appropriate reviewer. Align the four policies with actual operations and any deployed technology.
+- [ ] Check the deployed site for unexpected scripts, cookies or third-party requests.
+- [ ] Enable and test access protection before sharing a confidential preview. Check `noindex` on deliberately public previews, including the HTTP header. Crawling and indexing directives do not grant or deny access.
+- [ ] Verify the proposal, private documents, environment credentials, certificates, logs, temporary files and generated artifacts are excluded. Git follows `.gitignore` and Vercel uploads use `.vercelignore`. These rules cannot sanitize public assets or remove previously committed or uploaded copies. Use a clean checkout and review deployment inputs. [Vercel file exclusions](https://vercel.com/docs/deployments/vercel-ignore)
+
+## Release verification
+
+- [ ] Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` on Node.js 24 LTS.
+- [ ] Run `npm audit` with working registry access and review the lockfile licenses and any findings.
+- [ ] Run `npm run check:launch` and resolve all publication blockers.
+- [ ] Verify responsive layouts, keyboard access, media playback, all enquiry links and route accessibility.
+- [ ] Confirm production canonical URLs, Open Graph URLs and sitemap entries against the approved route inventory. Preview robots rules should allow crawlers to read the indexing directives and previews should publish an empty sitemap.
+- [ ] Verify Vercel's Git connection, Node.js 24.x setting, system environment variables and `npm run build:vercel` command. Verify the hosted production build rejects absent or nonmatching `TANGO_RELEASE_COMMIT`. Set that Production-only variable only when the matching Git revision is authorized. [Deployment setup](ARCHITECTURE.md#future-vercel-setup)
+
+The checked-in foundation has ten draft pages and empty required collections for packages, sites and gallery media. Written content approval, the remaining functional phases, hosted verification and explicit release authorization are required before going live.

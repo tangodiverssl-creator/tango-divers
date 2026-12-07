@@ -1,0 +1,386 @@
+
+# Tango Divers — Development Instructions
+
+## Project identity
+
+- Project: Tango Divers
+- Location: Tangalle, Sri Lanka
+- Domain: https://tangodivers.com
+- Developer: 360 Technologies International (Pvt) Ltd.
+- Website language: English
+- Deployment platform: Vercel
+
+## Project objective
+
+Build a premium, cinematic, responsive scuba diving
+website with a maintainable, scalable architecture.
+
+The website must feel intentionally designed by an
+experienced human designer, not generated from a
+generic AI website template.
+
+The approved website proposal is the primary source
+of truth for project scope.
+
+## Required website pages
+
+1. Home
+2. Dive Packages
+3. Explore Dive Sites
+4. Gallery
+5. About & Safety
+6. Contact
+
+Prepare supporting legal routes for:
+
+- Privacy Policy
+- Terms & Conditions
+- Cookie Policy
+- Refund and Cancellation Policy
+
+Legal content requires business approval before launch.
+
+## Technology
+
+- Next.js App Router
+- TypeScript with strict type checking
+- Tailwind CSS
+- Node.js 24 LTS
+- npm
+- Git
+- ESLint
+- Vercel
+
+Use Motion and Leaflet only when required.
+
+Use stable, compatible dependency versions.
+Avoid unnecessary third-party packages.
+
+Prefer React Server Components by default.
+Use Client Components only when interactivity requires
+client-side execution.
+
+## Architecture
+
+- Follow a static-first architecture.
+- Separate business content from UI components.
+- Centralize business information and social links.
+- Use typed content models.
+- Use reusable components with clear responsibilities.
+- Keep route components focused on page composition.
+- Support future CMS or API integration without
+  implementing those systems prematurely.
+- Avoid premature abstractions and overengineering.
+- Use local, replaceable media assets.
+- Do not hardcode repeated business information.
+
+## Visual identity
+
+Use an ocean-inspired visual direction:
+
+- Deep ocean navy
+- Marine blue
+- Tropical turquoise
+- Clean whites
+- Cinematic underwater photography
+- Sophisticated modern typography
+- Strong visual hierarchy
+- Editorial compositions
+- Purposeful negative space
+
+Final colors must be aligned with the approved logo.
+
+## Prohibited design patterns
+
+Do not use:
+
+- Cream backgrounds, black text and amber buttons
+  as a generic visual theme.
+- Arbitrary single-word italic serif accents.
+- Tiny eyebrow labels above every heading.
+- Repetitive three-step process sections.
+- Cards for every content section.
+- Repetitive generic icons.
+- Random decorative UI elements.
+- Identical paragraph lengths and structures.
+- Identical layouts across different pages.
+- Excessive gradients, glassmorphism or shadows.
+- Unnecessary animations.
+- Generic AI marketing copy.
+- Fake statistics, reviews or trust badges.
+
+Use cards only when they improve content organization.
+Use icons only when they communicate useful information.
+
+## Hero media
+
+The homepage should support a full-screen cinematic
+underwater ambient video.
+
+The hero must include:
+
+- Local replaceable video source.
+- Optimized static poster fallback.
+- Muted inline playback.
+- Readable foreground text.
+- Reduced-motion support.
+- Accessible pause/play control when needed.
+- Responsive media cropping.
+- Performance-conscious loading.
+
+Do not embed headings or buttons inside the video.
+
+## Business information
+
+Business name: Tango Divers
+Location: Tangalle, Sri Lanka
+WhatsApp: +94726534934
+Telephone: +94726534934
+Email: chamindumax770@gmail.com
+
+Facebook:
+https://www.facebook.com/share/1FG21vuqGQ/
+
+Instagram:
+https://www.instagram.com/chamindu.max.10?gwpx=MW8xZjZmN3JrNTdtYQ==
+
+TikTok:
+https://www.tiktok.com/@mr73154?_r=1&_t=ZS-9BjOF366Y4a
+
+YouTube: Pending
+Tripadvisor: Pending
+Google Maps: Pending
+Exact address: Pending
+Business hours: Pending
+Original logo: Pending
+
+Do not invent missing business information.
+Hide unavailable social links.
+
+## WhatsApp enquiries
+
+Use the official wa.me link format.
+
+Package enquiries must include the selected package
+name in a URL-encoded message.
+
+Dive-site enquiries must include the selected dive-site
+name in a URL-encoded message.
+
+Use a centralized WhatsApp URL builder.
+
+Do not transmit visitor information automatically.
+The visitor must initiate the enquiry.
+
+No automated booking or payment system is included.
+
+## Dive-site explorer
+
+Implement a responsive interactive coastal map.
+
+Selecting a dive-site marker should display:
+
+- Dive-site name.
+- Approved description.
+- Verified depth and difficulty, when available.
+- Associated photographs and videos.
+- Dive-site-specific WhatsApp enquiry.
+
+Provide a keyboard-accessible list alternative.
+
+Do not publish unverified dive-site coordinates,
+depths, difficulty ratings or safety information.
+
+Do not activate paid map services without approval.
+Review map provider terms, attribution, privacy and
+production usage restrictions.
+
+## Temporary content
+
+Use structured demonstration content during development.
+
+Clearly distinguish:
+
+- Draft content
+- Verified content
+- Approved content
+
+Temporary media must be legally usable.
+
+Never present demonstration reviews as real reviews.
+Never invent instructor qualifications or certifications.
+Never make unsupported safety guarantees.
+Never invent business statistics.
+
+Keep demonstration records out of production.
+
+Production launch must require a content approval check.
+Bind written approval to a revision fingerprint. Request
+renewed approval when published fields or approved media
+files change. Keep evidence in private project storage.
+
+## Privacy and legal requirements
+
+Use privacy-by-design principles.
+
+Initially:
+
+- No analytics.
+- No advertising trackers.
+- No customer accounts.
+- No database.
+- No website contact form.
+- No unnecessary collection of personal information.
+
+Document actual data processing, including hosting
+logs and third-party requests where applicable.
+
+Keep credentials, private documents and working files
+out of Git and deployment inputs. Use deployment access
+protection for confidential previews. Crawler directives
+do not control access.
+
+Use external social links instead of social feed embeds.
+
+Review third-party maps and video embeds before loading.
+
+Where consent is required, prevent non-essential
+technologies from loading before consent.
+
+Do not create a misleading or non-functional
+cookie consent banner.
+
+If forms are introduced later, implement appropriate
+privacy notices, validation, security and consent.
+
+Legal policies must reflect actual business operations.
+
+Do not copy the developer-client agreement into the
+public customer-facing Terms & Conditions.
+
+Review applicable Sri Lankan privacy, consumer
+protection and copyright requirements before launch.
+
+Do not claim legal compliance without verification.
+
+## Accessibility
+
+Target WCAG 2.2 AA.
+
+- Use semantic HTML.
+- Maintain accessible color contrast.
+- Provide meaningful image alt text.
+- Use empty alt text for decorative images.
+- Support keyboard navigation.
+- Include visible focus indicators.
+- Include a skip-to-content link.
+- Use accessible navigation and mobile menus.
+- Use clear button and link names.
+- Maintain logical heading hierarchy.
+- Support reduced-motion preferences.
+- Provide accessible media controls.
+- Provide alternatives to interactive maps.
+
+## Coding standards and developer ethics
+
+Use descriptive, domain-specific variable names.
+
+Examples:
+
+- approvedDiveSiteRecords
+- featuredDivePackages
+- selectedDiveSiteSlug
+- businessWhatsAppNumber
+- packageEnquiryUrl
+- isMobileNavigationOpen
+
+Avoid vague names such as data, item, temp, obj or x
+when a more meaningful domain-specific name exists.
+
+Do not create unnecessarily long variable names.
+
+Write meaningful comments explaining non-obvious
+business logic, architectural decisions, accessibility
+requirements and technical constraints.
+
+Do not comment obvious syntax.
+
+- Avoid duplicated code.
+- Avoid unnecessary global state.
+- Avoid TypeScript any.
+- Do not suppress errors to make builds pass.
+- Do not expose secrets.
+- Do not commit environment credentials.
+- Validate external URLs and untrusted input.
+- Respect existing work and file boundaries.
+- Do not delete unrelated files.
+- Review dependency licenses and security.
+- Do not fabricate test results.
+
+## SEO and performance
+
+- Unique page titles and descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Sitemap and robots configuration.
+- Semantic page structure.
+- Verified structured data only.
+- Optimized responsive images.
+- Lazy loading where appropriate.
+- Avoid unnecessary client-side JavaScript.
+- Prevent layout shifts.
+- Keep video and map loading performance-conscious.
+
+Prevent development and preview content from being
+indexed by search engines.
+Allow crawling on intentionally public previews so
+crawlers can read the noindex directives. Omit production
+canonical URLs and sitemap entries from preview builds.
+
+Use npm run build for local QA and npm run build:vercel
+for hosted builds. A public release requires consistent
+Vercel production signals, explicit authorization for its
+Git revision and passing content checks. Use the release
+procedure in docs/ARCHITECTURE.md before any deployment.
+
+## Scope exclusions
+
+Do not implement without explicit approval:
+
+- Customer authentication.
+- Online payments.
+- Shopping carts.
+- Automated bookings.
+- Real-time availability calendars.
+- Inventory management.
+- Admin dashboards.
+- CMS integration.
+- Paid third-party services.
+- Additional major functionality.
+
+## Development workflow
+
+Before implementing a task:
+
+1. Inspect existing files and project instructions.
+2. Identify dependencies and affected components.
+3. Clarify material ambiguities before proceeding.
+4. Implement only the approved phase.
+5. Run relevant checks and tests.
+6. Report actual results and remaining issues.
+
+Do not automatically proceed to the next phase.
+
+At the end of every task, report:
+
+- Implementation summary.
+- Files created or modified.
+- Dependencies added.
+- Commands executed.
+- Test and build results.
+- Known issues and blockers.
+- Decisions made without explicit approval.
+- Recommended next action.
+
+Never claim successful implementation without
+appropriate verification.

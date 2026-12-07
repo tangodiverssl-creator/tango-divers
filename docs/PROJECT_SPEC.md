@@ -1,0 +1,37 @@
+# Tango Divers project specification
+
+The approved website proposal and root [AGENTS.md](../AGENTS.md) define scope. The proposal in the local working copy was reviewed for Phase 01. Keep the agreement in private project storage and use this summary for day-to-day implementation.
+
+## Approved requirements
+
+| Route | Approved website scope |
+| --- | --- |
+| `/` | Underwater hero, enquiry links, featured packages, site and gallery previews, genuine reviews and FAQs where supplied. |
+| `/dive-packages` | Client-supplied package details, media, duration, inclusions, eligibility and pricing when supplied. Each enquiry identifies the package. |
+| `/explore-dive-sites` | Interactive coastal map with accessible list, verified site details, related photos and video, and an enquiry that identifies the site. |
+| `/gallery` | Organized, rights-cleared diving photos and video previews. |
+| `/about-safety` | Business, instructor, equipment and safety information supplied and verified by the client. |
+| `/contact` | WhatsApp, phone and email, with approved address, hours, directions, social links and common questions when available. |
+
+Prepare Privacy Policy, Terms & Conditions, Cookie Policy, and Refund and Cancellation Policy routes under the project instructions. Customer policies require separate review and approval. Certification marks require valid authorization. The proposal's illustrated site names, locations, depths and difficulty ratings require independent client verification before publication.
+
+The website is in English and targets mobile, tablet and desktop with WCAG 2.2 AA as the accessibility target. It uses Next.js App Router, TypeScript, Tailwind CSS, npm and Vercel. Enquiries go directly to the business after the visitor initiates them. Commerce, accounts, automated booking, a CMS, contact forms, analytics, trackers and paid third-party services are outside Phase 01.
+
+## Phase 01 audit and implementation
+
+| Area | Finding and resolution |
+| --- | --- |
+| Framework | The installed Next.js version is 16.4.6 with React 19.3.0. The App Router and default Turbopack path are suitable. Optional Cache Components and Partial Prefetching were enabled by the starter and removed because the static pages have no runtime data needs. |
+| Tailwind | The installed Tailwind CSS and official Turbopack loader are 4.3.3. The starter uses the CSS import and loader rule supported by that integration. The project needs no separate PostCSS or legacy Tailwind configuration for this setup. |
+| TypeScript and lint | Strict checking, the App Router TypeScript plugin and the ESLint 9 flat config were present. Dedicated commands now generate route types, run TypeScript and invoke the ESLint CLI. |
+| Starter application | The starter homepage, default icon and SVGs were removed. The baseline production build failed fetching Geist and Geist Mono from Google Fonts. Phase 01 uses the existing Tailwind system font stack. |
+| Release safety | The starter lacked page-specific metadata, preview indexing controls, content approval checks and a private-document rule. Phase 01 adds all four. |
+| Dependency review | Direct package licenses in the existing lockfile are MIT or Apache-2.0. The npm registry audit reported zero vulnerabilities during Phase 01. |
+
+The plain placeholder layout, source directory conventions, system typography and proposed future component names are Phase 01 decisions. The visual composition, map provider, typography, final colors and media remain open for review.
+
+## Phase 01B hardening
+
+Node.js 24 LTS standardizes local development, type declarations and the intended Vercel runtime. The Next.js, React and Tailwind versions stay as initialized. The hosted build command requires consistent platform signals and exact Git revision authorization for production. Draft content remains available in local QA and preview with crawler-readable indexing directives and without production canonical URLs.
+
+The approval gate verifies current content fingerprints, registered routes, required collection presence, media files and record relationships. The Git and Vercel exclusion rules cover the original private proposal and local credentials. Validate the actual hosted settings and access protection using the launch checklist before releasing. Phase 01B covers safeguards and baseline preparation, with visual design and final site features scheduled for later phases.

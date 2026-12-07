@@ -1,0 +1,170 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+import { requiredSitePaths, sitePages, type SitePage } from "./pages.mts";
+import { calculatePublicationFingerprint } from "./publication-fingerprint.mts";
+import { publicationRecords, type PublicationRecords } from "./records.mts";
+
+type PublicationContent = Parameters<typeof calculatePublicationFingerprint>[1];
+
+const approvalReferencePattern = /^[a-z\d][a-z\d._-]{2,79}$/i;
+const slugPattern = /^[a-z\d]+(?:-[a-z\d]+)*$/;
+const staticPagePattern = /^\/(?:[a-z\d-]+(?:\/[a-z\d-]+)*)?$/;
+const requiredCollections = ["divePackages", "diveSites", "galleryMedia"] as const;
+
+function findAppPages(directory: string, pathname = ""): string[] {
+  const routes: string[] = [];
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (entry.isFile() && /^page\.[jt]sx?$/.test(entry.name)) {
+      routes.push(pathname || "/");
+    }
+    if (entry.isDirectory() && !entry.name.startsWith("_")) {
+      const routeSegment = /^\([^)]+\)$/.test(entry.name) ? pathname : `${pathname}/${entry.name}`;
+      routes.push(...findAppPages(join(directory, entry.name), routeSegment));
+    }
+  }
+  return routes;
+}
+
+function checkApproval(
+  contentIdentifier: string,
+  record: PublicationContent,
+  mediaDirectory: string,
+  blockers: string[],
+): void {
+  const { approval } = record;
+  if (approval.status !== "approved") {
+    blockers.push(`${contentIdentifier} requires written publication approval.`);
+    return;
+  }
+  if (!approvalReferencePattern.test(approval.approvalReference)) {
+    blockers.push(`${contentIdentifier} needs a valid approval reference.`);
+  }
+  try {
+    if (calculatePublicationFingerprint(contentIdentifier, record, mediaDirectory) !== approval.revisionFingerprint) {
+      blockers.push(`${contentIdentifier} has a missing or stale approval fingerprint. Review the current revision.`);
+    }
+  } catch (error) {
+    if (!(error instanceof Error)) throw error;
+    blockers.push(`${contentIdentifier}: ${error.message}`);
+  }
+}
+
+export function getLaunchBlockers({
+  pages = sitePages,
+  records = publicationRecords,
+  appDirectory = "src/app",
+  mediaDirectory = "public/media",
+}: {
+  pages?: Readonly<Record<string, SitePage>>;
+  records?: PublicationRecords;
+  appDirectory?: string;
+  mediaDirectory?: string;
+} = {}): string[] {
+  const blockers: string[] = [];
+  const appPages = new Set<string>();
+  for (const pathname of findAppPages(appDirectory)) {
+    if (!staticPagePattern.test(pathname) || !Object.hasOwn(pages, pathname)) {
+      blockers.push(`${pathname} is an unregistered or unsupported App Router page.`);
+    }
+    if (appPages.has(pathname)) blockers.push(`${pathname} has duplicate App Router pages.`);
+    appPages.add(pathname);
+  }
+  for (const pathname of requiredSitePaths) {
+    if (!Object.hasOwn(pages, pathname)) blockers.push(`${pathname} is missing from the required page registry.`);
+  }
+
+  for (const [pathname, page] of Object.entries(pages)) {
+    if (!appPages.has(pathname)) blockers.push(`${pathname} is registered but has no App Router page.`);
+    if (!page.title.trim() || !page.description.trim() ||
+        !page.paragraphs.length || page.paragraphs.some((paragraph) => !paragraph.trim())) {
+      blockers.push(`${pathname} requires a title, description and nonblank page copy.`);
+    }
+    checkApproval(pathname, page, mediaDirectory, blockers);
+  }
+
+  for (const collectionName of requiredCollections) {
+    if (!records[collectionName].length) {
+      blockers.push(`${collectionName} requires at least one production record.`);
+    }
+  }
+
+  const mediaBySlug = new Map(records.galleryMedia.map((media) => [media.slug, media]));
+  for (const [collectionName, collection] of Object.entries<PublicationRecords[keyof PublicationRecords]>(records)) {
+    const uniqueSlugs = new Set<string>();
+    for (const record of collection) {
+      const identifier = `${collectionName}/${record.slug}`;
+      if (!slugPattern.test(record.slug)) blockers.push(`${identifier} has an invalid slug.`);
+      if (uniqueSlugs.has(record.slug)) blockers.push(`${identifier} has a duplicate slug.`);
+      uniqueSlugs.add(record.slug);
+      checkApproval(identifier, record, mediaDirectory, blockers);
+    }
+  }
+
+  for (const record of records.divePackages) {
+    if (!record.name.trim() || !record.description.trim() ||
+        !record.inclusions.length || record.inclusions.some((inclusion) => !inclusion.trim())) {
+      blockers.push(`divePackages/${record.slug} requires a name, description and inclusions.`);
+    }
+    if (record.price?.kind === "fixed" &&
+        (!Number.isFinite(record.price.amount) || record.price.amount < 0 || !/^[A-Z]{3}$/.test(record.price.currency))) {
+      blockers.push(`divePackages/${record.slug} has an invalid fixed price or currency code.`);
+    }
+  }
+  for (const record of records.diveSites) {
+    if (!record.name.trim() || !record.description.trim()) {
+      blockers.push(`diveSites/${record.slug} requires a name and description.`);
+    }
+    if (record.coordinates && (!Number.isFinite(record.coordinates.latitude) ||
+        Math.abs(record.coordinates.latitude) > 90 || !Number.isFinite(record.coordinates.longitude) ||
+        Math.abs(record.coordinates.longitude) > 180)) {
+      blockers.push(`diveSites/${record.slug} has invalid coordinate ranges.`);
+    }
+    if (record.depthMetres && (!Number.isFinite(record.depthMetres.min) || record.depthMetres.min < 0 ||
+        !Number.isFinite(record.depthMetres.max) || record.depthMetres.max < record.depthMetres.min)) {
+      blockers.push(`diveSites/${record.slug} has an invalid depth range.`);
+    }
+  }
+  for (const [collectionName, collection] of [
+    ["divePackages", records.divePackages], ["diveSites", records.diveSites],
+  ] as const) {
+    for (const record of collection) {
+      for (const mediaSlug of record.mediaSlugs) {
+        if (!mediaBySlug.has(mediaSlug)) {
+          blockers.push(`${collectionName}/${record.slug} references missing gallery media ${mediaSlug}.`);
+        }
+      }
+    }
+  }
+  for (const media of records.galleryMedia) {
+    if (!media.title.trim() || (media.kind === "photo" && !media.alt.trim())) {
+      blockers.push(`galleryMedia/${media.slug} requires a title and alt text for photos.`);
+    }
+  }
+  for (const record of records.faqs) {
+    if (!record.question.trim() || !record.answer.trim()) {
+      blockers.push(`faqs/${record.slug} requires a question and answer.`);
+    }
+  }
+  for (const record of records.instructors) {
+    if (!record.name.trim() || !record.role.trim() || !record.bio.trim() ||
+        record.qualifications.some((qualification) => !qualification.trim())) {
+      blockers.push(`instructors/${record.slug} requires a name, role and bio; supplied qualifications must be nonblank.`);
+    }
+    if (record.portraitSlug !== undefined && mediaBySlug.get(record.portraitSlug)?.kind !== "photo") {
+      blockers.push(`instructors/${record.slug} must reference an existing gallery photo as the portrait.`);
+    }
+  }
+  for (const record of records.testimonials) {
+    if (!record.quote.trim() || !record.attribution.trim()) {
+      blockers.push(`testimonials/${record.slug} requires a quote and attribution.`);
+    }
+  }
+  return blockers;
+}
+
+export function assertLaunchReady(): void {
+  const blockers = getLaunchBlockers();
+  if (blockers.length > 0) {
+    throw new Error(`Production content approval failed:\n- ${blockers.join("\n- ")}`);
+  }
+}

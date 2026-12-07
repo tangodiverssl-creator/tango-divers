@@ -1,0 +1,65 @@
+export type ContentApproval =
+  | { readonly status: "draft" }
+  | { readonly status: "verified"; readonly verificationReference: string }
+  | {
+      readonly status: "approved";
+      readonly approvalReference: string;
+      readonly revisionFingerprint: string;
+    };
+
+interface ContentRecord {
+  readonly slug: string;
+  readonly approval: ContentApproval;
+}
+
+export type LocalMediaPath = `/media/${string}`;
+
+export type GalleryMedia = ContentRecord & {
+  readonly title: string;
+  readonly source: LocalMediaPath;
+  readonly caption?: string;
+} & (
+    | { readonly kind: "photo"; readonly alt: string }
+    | { readonly kind: "video"; readonly poster?: LocalMediaPath; readonly captions?: LocalMediaPath }
+  );
+
+export interface DivePackage extends ContentRecord {
+  readonly name: string;
+  readonly description: string;
+  readonly duration?: string;
+  readonly inclusions: readonly string[];
+  readonly eligibility?: string;
+  readonly terms?: string;
+  readonly price?:
+    | { readonly kind: "fixed"; readonly amount: number; readonly currency: string }
+    | { readonly kind: "on-request" };
+  readonly mediaSlugs: readonly string[];
+}
+
+export interface DiveSite extends ContentRecord {
+  readonly name: string;
+  readonly description: string;
+  readonly coordinates?: { readonly latitude: number; readonly longitude: number };
+  readonly depthMetres?: { readonly min: number; readonly max: number };
+  readonly difficulty?: string;
+  readonly restrictions?: string;
+  readonly mediaSlugs: readonly string[];
+}
+
+export interface Faq extends ContentRecord {
+  readonly question: string;
+  readonly answer: string;
+}
+
+export interface InstructorProfile extends ContentRecord {
+  readonly name: string;
+  readonly role: string;
+  readonly bio: string;
+  readonly qualifications: readonly string[];
+  readonly portraitSlug?: string;
+}
+
+export interface CustomerTestimonial extends ContentRecord {
+  readonly quote: string;
+  readonly attribution: string;
+}

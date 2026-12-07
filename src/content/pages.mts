@@ -1,0 +1,79 @@
+import { businessConfig } from "../config/business.mts";
+import type { ContentApproval } from "../types/content.ts";
+
+export interface SitePage {
+  readonly title: string;
+  readonly description: string;
+  readonly paragraphs: readonly string[];
+  readonly approval: ContentApproval;
+}
+
+export const requiredSitePaths = [
+  "/", "/dive-packages", "/explore-dive-sites", "/gallery", "/about-safety", "/contact",
+  "/privacy-policy", "/terms-and-conditions", "/cookie-policy", "/refund-policy",
+] as const;
+
+export const sitePages = {
+  "/": {
+    title: businessConfig.name,
+    description: `Scuba diving enquiries with ${businessConfig.name} in ${businessConfig.location}.`,
+    paragraphs: ["The website is in development."],
+    approval: { status: "draft" },
+  },
+  "/dive-packages": {
+    title: "Dive Packages",
+    description: `Find out about dive packages and how to enquire with ${businessConfig.name}.`,
+    paragraphs: ["Dive package details will be added after client approval."],
+    approval: { status: "draft" },
+  },
+  "/explore-dive-sites": {
+    title: "Explore Dive Sites",
+    description: `Explore client-approved dive locations near ${businessConfig.location} when available.`,
+    paragraphs: ["Dive-site details and maps will be added after verification and approval."],
+    approval: { status: "draft" },
+  },
+  "/gallery": {
+    title: "Gallery",
+    description: `Underwater photography and video from ${businessConfig.name}.`,
+    paragraphs: ["Photographs and videos will be added once publication permission is confirmed."],
+    approval: { status: "draft" },
+  },
+  "/about-safety": {
+    title: "About & Safety",
+    description: `Learn about ${businessConfig.name} and its diving practices.`,
+    paragraphs: ["Business, instructor and safety information is pending client review."],
+    approval: { status: "draft" },
+  },
+  "/contact": {
+    title: "Contact",
+    description: `Contact ${businessConfig.name} in ${businessConfig.location} by WhatsApp, telephone or email.`,
+    paragraphs: ["Use the links below to enquire about diving."],
+    approval: { status: "draft" },
+  },
+  "/privacy-policy": {
+    title: "Privacy Policy",
+    description: `The privacy policy page for ${businessConfig.name}.`,
+    paragraphs: ["The privacy policy is pending business review and approval."],
+    approval: { status: "draft" },
+  },
+  "/terms-and-conditions": {
+    title: "Terms & Conditions",
+    description: `The customer terms and conditions page for ${businessConfig.name}.`,
+    paragraphs: ["Customer terms and conditions are pending business review and approval."],
+    approval: { status: "draft" },
+  },
+  "/cookie-policy": {
+    title: "Cookie Policy",
+    description: `The cookie policy page for ${businessConfig.name}.`,
+    paragraphs: ["The cookie policy is pending business review and approval."],
+    approval: { status: "draft" },
+  },
+  "/refund-policy": {
+    title: "Refund and Cancellation Policy",
+    description: `The refund and cancellation policy page for ${businessConfig.name}.`,
+    paragraphs: ["The refund and cancellation policy is pending business review and approval."],
+    approval: { status: "draft" },
+  },
+} satisfies Record<(typeof requiredSitePaths)[number], SitePage>;
+
+export type SitePath = keyof typeof sitePages;
