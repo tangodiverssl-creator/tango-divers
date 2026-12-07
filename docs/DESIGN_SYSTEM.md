@@ -1,15 +1,36 @@
-# Design system foundations
+# Phase 02 design system
 
 ## Approved direction
 
-Use deep ocean navy, marine blue, tropical turquoise, clean whites and cinematic underwater photography. Align the final palette with the approved logo. Build hierarchy with sophisticated modern typography, editorial layouts and purposeful negative space. Use cards and icons where they help users scan, navigate or understand the content.
+Cinematic hybrid: immersive dark underwater homepage presentation, clean light editorial sections and selected dark photographic sections. Manrope headings and Inter body/interface text. Original logo only; gold stays primarily in the logo. Phase 02 provides a solid deep-marine homepage placeholder; photography, final homepage composition and video playback are deferred to Phase 03.
 
-The homepage hero is planned as a local underwater video with an optimized poster, muted inline playback, responsive cropping and readable HTML copy. Respect reduced-motion preferences and provide an accessible pause/play control where needed. The dive-site explorer will pair its interactive map with a keyboard-accessible list.
+## Tokens and typography
 
-## Phase 01 baseline
+`src/app/globals.css` is the source of truth. Tailwind v4 uses its existing loader, CSS import and `@theme inline`; no legacy config is needed.
 
-The route placeholders use system typography, minimal spacing, semantic headings, an underlined link style, visible focus and a skip-to-content link. These choices support review of the route foundation. Final fonts, colors, logo treatment, navigation, layout and motion will be decided during visual design.
+| Token family | Values and purpose |
+| --- | --- |
+| Base palette | Abyss Navy #041321; Deep Marine #08283F; Ocean Blue #075985; Tropical Cyan #22D3CE; Ocean White #F4F9FC; Marine Mist #A9BECF |
+| Surfaces | `--surface-primary`, `--surface-secondary`, `--section-light`, `--section-dark` |
+| Text | Navy primary; #38556A secondary on light; white and mist on dark |
+| Interaction | Cyan with navy foreground; #73E5E1 hover, #16B6B2 active; ocean-blue links on light |
+| Borders/focus | #7790A2 light borders, #416078 dark dividers; 3px blue focus on light, cyan on dark with 5px offset |
+| Disabled | #D4E0E8 surface, #455E70 foreground; use native disabled buttons |
+| Spacing | .25, .5, .75, 1, 1.5, 2, 3, 4rem; fluid section spacing 3.5?7.5rem |
+| Layout | 90rem maximum container, fluid 1.25?5rem gutters, 65ch paragraphs, fixed 5.5rem header |
+| Shape/motion | .25rem control radius; 160ms interaction, 240ms surface change; cubic-bezier(.2,0,.2,1); no transitions under reduced motion |
+| Typography | Manrope 600 headings, 1.12 line-height, -.035em tracking; Inter body 1?1.125rem, 1.65 line-height; fluid h1 2.5?5.5rem, h2 1.75?3rem, h3 1.25?1.75rem |
 
-## Review for visual design
+Local Latin normal variable fonts use `next/font/local`, swap and adjusted fallback metrics. Only two WOFF2 files are shipped, without visitor or build-time Google Fonts requests. Manrope (200?800) comes from `@fontsource-variable/manrope@5.3.2`, Inter (100?900) from `@fontsource-variable/inter@5.3.1`. Each unmodified font has its package SIL OFL 1.1 `LICENSE` alongside it. Sources: https://fontsource.org/fonts/manrope/about and https://fontsource.org/fonts/inter/use. Files were extracted from the npm registry packages; no package dependency was added.
 
-Check text and focus contrast, keyboard order, link names, responsive layout, meaningful alt text, reduced-motion behavior, media controls and map alternatives against the WCAG 2.2 AA target. Preserve layout stability and prioritize above-the-fold assets. Test the contrast of foreground text over the actual image and video poster.
+## Navigation and layout
+
+Six destinations follow the approved order in `src/config/navigation.mts`. Desktop navigation starts at 1280px; below that a native modal dialog supplies mobile navigation, initial focus, inert background, explicit Tab cycling, Escape dismissal, focus restoration and body scroll locking. Selecting a link or resizing to desktop closes it. Active navigation uses `aria-current="page"` and a cyan underline.
+
+The homepage header is transparent over a solid dark area, becoming navy after 48px of scroll. Interior headers are navy immediately. Fixed dimensions prevent header shifts. Future imagery must retain a contrast-protecting scrim beneath transparent navigation. Footer columns change at 768 and 1024px. Contact addresses wrap without overflow.
+
+Shared UI is limited to ActionLink (primary/secondary/text variants), IconButton and Container. Links navigate; buttons act. Controls are 48px, primary links at least 44px high. Footer legal links retain draft labels. The server-rendered root layout passes the server Brand into the interactive header; the footer and route content remain Server Components.
+
+## Accessibility review
+
+Maintain WCAG 2.2 AA contrast, semantic landmarks, one page h1, visible focus, skip navigation and logical keyboard order. No animation is essential. Test 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920px, including short viewports, zoom, menu dismissal and route changes. Original logo clarity and photographic contrast require supplied media before sign-off. Automated checks do not establish full WCAG conformance.

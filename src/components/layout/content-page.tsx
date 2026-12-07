@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Container } from "@/components/ui/container";
 import { sitePages, type SitePage, type SitePath } from "@/content/pages.mts";
 
 export function ContentPage({
@@ -11,18 +12,20 @@ export function ContentPage({
   const page: SitePage = sitePages[pathname];
 
   return (
-    <article className="space-y-4">
-      <h1 className="text-3xl font-semibold">{page.title}</h1>
-      {page.approval.status !== "approved" && (
-        <p>
-          <strong>{page.approval.status === "draft" ? "Draft" : "Verified"}.</strong>{" "}
-          Pending publication approval.
-        </p>
-      )}
-      {page.paragraphs.map((paragraph, index) => (
-        <p key={index}>{paragraph}</p>
-      ))}
-      {children}
+    <article className={pathname === "/" ? "content-page home-presentation" : "content-page"}>
+      <Container>
+        <h1>{page.title}</h1>
+        {page.approval.status !== "approved" && (
+          <p className="approval-notice">
+            <strong>{page.approval.status === "draft" ? "Draft" : "Verified"}.</strong>{" "}
+            Pending publication approval.
+          </p>
+        )}
+        {page.paragraphs.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
+        ))}
+        {children}
+      </Container>
     </article>
   );
 }

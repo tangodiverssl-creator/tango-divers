@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import localFont from "next/font/local";
+import { Brand } from "@/components/layout/brand";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { businessConfig } from "@/config/business.mts";
 import { isPublicBuild } from "@/config/deployment.mts";
 import "./globals.css";
+
+const manrope = localFont({ src: "../../public/fonts/manrope/manrope-latin-wght-normal.woff2", variable: "--font-manrope", weight: "200 800", display: "swap" });
+const inter = localFont({ src: "../../public/fonts/inter/inter-latin-wght-normal.woff2", variable: "--font-inter", weight: "100 900", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(businessConfig.websiteUrl),
@@ -12,16 +19,18 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang={businessConfig.language}>
-      <body>
+      <body className={`${manrope.variable} ${inter.variable}`}>
         <a
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-white focus:p-2"
+          className="skip-link"
           href="#main-content"
         >
           Skip to content
         </a>
-        <main id="main-content" tabIndex={-1} className="mx-auto max-w-3xl px-6 py-12">
+        <SiteHeader brand={<Brand />} />
+        <main id="main-content" tabIndex={-1}>
           {children}
         </main>
+        <SiteFooter />
       </body>
     </html>
   );

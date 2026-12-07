@@ -29,3 +29,13 @@
 - [ ] Verify Vercel's Git connection, Node.js 24.x setting, system environment variables and `npm run build:vercel` command. Verify the hosted production build rejects absent or nonmatching `TANGO_RELEASE_COMMIT`. Set that Production-only variable only when the matching Git revision is authorized. [Deployment setup](ARCHITECTURE.md#future-vercel-setup)
 
 The checked-in foundation has ten draft pages and empty required collections for packages, sites and gallery media. Written content approval, the remaining functional phases, hosted verification and explicit release authorization are required before going live.
+
+## Phase 02 follow-up checks (not launch approval)
+
+- [ ] Supply original logo and both hero videos/posters under the exact documented filenames; inspect dimensions, codecs, file sizes and rights.
+- [ ] Review logo clarity/proportions and colours with the actual logo at all target widths.
+- [ ] Bind brand and hero asset bytes to written publication approval before enabling them in public builds; same-path replacement must invalidate approval.
+- [ ] Review shared footer copy/contact details and final navigation as part of release revision approval.
+- [ ] In Phase 03, verify poster-first responsive selection, single video download, autoplay failure, pause/resume and reduced-motion behaviour.
+- [ ] Verify contrast over actual photos/video and test screen readers, zoom and target browsers/devices.
+- [ ] Re-run QA after supplied assets or final content change; Phase 02 checks are documented in PHASE_02_QA.md.

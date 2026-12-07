@@ -384,3 +384,9 @@ At the end of every task, report:
 
 Never claim successful implementation without
 appropriate verification.
+
+## Approved Phase 02 direction and boundaries
+
+Use the cinematic hybrid direction, approved ocean palette, Manrope headings and Inter body/interface fonts. Preserve local font licences. Centralize media references in src/config/media.mts and navigation in src/config/navigation.mts. Exact user filenames: public/brand/logo.png and public/media/hero/background-desk.mp4, background-mobile.mp4, background-poster.webp, background-poster-mobile.webp. Never rename, overwrite, delete or automatically transform supplied assets. File presence does not grant publication approval.
+
+Phase 02 adds the global shell and a plain dark homepage presentation only. Do not implement final homepage content or video playback until Phase 03 is explicitly authorized. Preserve all Phase 01B release gates. See docs/DESIGN_SYSTEM.md and docs/CONTENT_GUIDE.md for layout and media conventions.

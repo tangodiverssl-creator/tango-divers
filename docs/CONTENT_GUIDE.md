@@ -30,3 +30,41 @@ Only add prices, site coordinates, depths, restrictions and difficulty ratings t
 Place licensed, publication-approved assets under `public/media/`. Use descriptive filenames and `/media/` paths in typed records. Keep private drafts, raw assets and license evidence in approved private storage. Check attribution requirements before publication.
 
 When replacing a photo, update its media record and the alt text if the subject changes. A replacement at the same path still changes the fingerprint and requires renewed approval. Prepare responsive image dimensions, video posters and captions or transcripts as appropriate. Keep media URLs and associated slugs stable where possible. Review existing references before removing an old asset. Hero-specific media checks, map-required coordinates, and accessibility and content completeness rules for final layouts are release checklist items for those features.
+
+## Phase 02 media layout
+
+```text
+public/
+  brand/logo.png
+  media/
+    hero/
+      background-desk.mp4
+      background-mobile.mp4
+      background-poster.webp
+      background-poster-mobile.webp
+    home/
+    packages/
+    dive-sites/
+    gallery/
+      photos/
+      videos/
+      posters/
+      captions/
+    about/
+      team/
+      equipment/
+      safety/
+    contact/
+    shared/
+  fonts/
+    manrope/manrope-latin-wght-normal.woff2 + LICENSE
+    inter/inter-latin-wght-normal.woff2 + LICENSE
+```
+
+These five logo/hero filenames are reserved, not supplied files. All are missing as of Phase 02; dimensions, duration, encoding and sizes cannot yet be reported. No replacement photos or videos were downloaded. Empty leaf directories contain .gitkeep; remove that marker when a directory gains a real tracked file. Parent directories need no marker. Fonts are real vendored assets, not placeholders.
+
+The client manually supplies logo and hero media at exactly these paths. Do not rename, overwrite, delete, recompress or otherwise modify supplied assets. Inspect dimensions, file size, codecs, rights and suitability after supply. Rebuild to refresh server-rendered asset availability. Missing logo uses text with reserved dimensions; missing hero media uses the solid dark placeholder without failed requests. Keep unapproved confidential assets in private storage: public/ serves files directly regardless of component visibility. The reference status remains draft until separately verified; technical design approval is not written publication approval.
+
+Local font inventory: Manrope Latin variable WOFF2, 24,532 bytes, SHA-256 8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e. Inter Latin variable WOFF2, 48,256 bytes, SHA-256 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62. Both retain their unmodified Fontsource package OFL licences; sources and versions are recorded in DESIGN_SYSTEM.md. Font updates require review of provenance, licence and layout metrics.
+
+The legacy businessConfig.logoPath remains null for compatibility; the global shell uses the centralized media reference. Do not maintain a second active logo URL there.

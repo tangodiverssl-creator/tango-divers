@@ -35,3 +35,9 @@ The plain placeholder layout, source directory conventions, system typography an
 Node.js 24 LTS standardizes local development, type declarations and the intended Vercel runtime. The Next.js, React and Tailwind versions stay as initialized. The hosted build command requires consistent platform signals and exact Git revision authorization for production. Draft content remains available in local QA and preview with crawler-readable indexing directives and without production canonical URLs.
 
 The approval gate verifies current content fingerprints, registered routes, required collection presence, media files and record relationships. The Git and Vercel exclusion rules cover the original private proposal and local credentials. Validate the actual hosted settings and access protection using the launch checklist before releasing. Phase 01B covers safeguards and baseline preparation, with visual design and final site features scheduled for later phases.
+
+## Phase 02 scope and approved decisions
+
+The user approved the cinematic hybrid direction: dark underwater hero, light editorial sections, selected dark photographic sections, transparent-to-navy homepage header, Manrope headings, Inter body/interface text, original logo and separate desktop/mobile videos. This supersedes the Phase 01 statement that those visual choices remain open.
+
+Phase 02 implements media directories/references, local licensed fonts, semantic design tokens, global layout/navigation/footer and small shared controls. Existing ten routes retain draft content and approval requirements. A minimal dark homepage placeholder demonstrates navigation only. Final homepage, cinematic video playback, map and feature-page development remain outside this phase. Original logo and all four hero assets are awaiting client supply. Technical acceptance does not authorize deployment or content publication.

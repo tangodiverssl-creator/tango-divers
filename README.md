@@ -40,3 +40,9 @@ Use deployment access protection before sharing a confidential preview. The inde
 - [Business information, content and media updates](docs/CONTENT_GUIDE.md)
 - [Visual and accessibility direction](docs/DESIGN_SYSTEM.md)
 - [Launch checklist](docs/LAUNCH_CHECKLIST.md)
+
+## Phase 02 global shell
+
+The approved visual system now includes locally hosted Manrope and Inter, a responsive header, accessible modal mobile navigation and a shared footer. The homepage is a dark development placeholder; cinematic hero playback remains deferred. No new application dependencies were added. See [design system](docs/DESIGN_SYSTEM.md), [media conventions](docs/CONTENT_GUIDE.md#phase-02-media-layout) and [QA report](docs/PHASE_02_QA.md).
+
+All five client logo/hero assets are currently missing. Text branding and a solid dark presentation avoid broken media requests. Add only files intended for public preview: everything under public/ is directly accessible, even if no component references it. Supply private review material outside public/.
