@@ -110,3 +110,7 @@ For each real photo, add a typed galleryMedia photo record using its centralized
 Replace the illustrative categories with verified real divePackages records and update featured slugs. Never approve demonstration records. Add only verified duration, eligibility, inclusions and pricing; use the central WhatsApp builder. Package information currently links to /dive-packages; no detail routes were created.
 
 Six user-provided FAQ answers remain draft in the publication catalog. Review actual business operations, obtain approval and fingerprint each `faqs/<slug>`. Editing an answer invalidates its approval. Customer testimonials require genuine quote, display attribution, private permission evidence and a record fingerprint (`testimonials/<slug>`). Optional ratings require genuine source data and an HTTPS source URL, not a guessed star count. Optional portraits require their own approved gallery record. With no approved testimonials the public section is absent; testimonials are not a mandatory release collection. No automatic rotation or external review widgets are used.
+
+## Phase 03B hero controls
+
+The visible hero pause button has moved to a footer motion preference button. It can stop or resume ambient video for the current page session without cookies or browser storage. Reduced motion and supported data-saving settings start with the poster and no video request. Poster assets must stay present and approved for release; replacement of either poster or video still invalidates its SHA-256 approval. The responsive breakpoint remains 767px.

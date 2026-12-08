@@ -6,6 +6,7 @@ import localFont from "next/font/local";
 import { Brand } from "@/components/layout/brand";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { BackToTop } from "@/components/ui/back-to-top";
 import { businessConfig } from "@/config/business.mts";
 import { siteMedia } from "@/config/media.mts";
 import { isPublicBuild } from "@/config/deployment.mts";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <SiteFooter />
+        <BackToTop />
       </body>
     </html>
   );

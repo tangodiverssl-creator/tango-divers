@@ -43,6 +43,12 @@ Phase 02B contrast values are historical in PHASE_02_QA.md. Current Phase 03 des
 
 ## Phase 03 compositions
 
-The hero uses 92vh with 92svh enhancement and content-driven expansion on short screens. Heading size is clamp(2.75rem, 1.3rem + 4.8vw, 6.25rem), line-height 1.06, max 12ch; supporting copy is 39ch. The 48px icon-only pause/play control has a state-dependent accessible name and focus halo. No scroll indicator or entrance animation was necessary. Existing restrained hover/focus transitions honor reduced motion.
+The hero uses 92vh with 92svh enhancement and content-driven expansion on short screens. Heading size is clamp(2.75rem, 1.3rem + 4.8vw, 6.25rem), line-height 1.06, max 12ch; supporting copy is 39ch. Phase 03B removed the hero playback control and placed motion preference in the footer. No scroll indicator or entrance animation was necessary. Existing restrained hover/focus transitions honor reduced motion.
 
 Introduction uses a portrait frame opposite text. Experiences use staggered unequal columns; explorer uses a dark split composition. Gallery uses configurable asymmetric frames and stacks with inset offsets on mobile. Reviews use one editorial quotation at a time with manual controls only for multiple genuine reviews. FAQ uses native disclosure markers and unclipped, wrapping answers. Final enquiry uses an expansive navy surface; an optional approved image receives a strong overlay. All missing-photo frames have stable aspect ratios and visible preview labels, with no failed image requests.
+
+## Phase 03B motion controls
+
+The hero has no visible playback button. The footer carries the accessible `Background motion` switch described below. The selected video remains behind the poster until a frame is presented; buffering restores the poster. Back-to-top is a 48px tropical-cyan/abyss-navy control fixed to the bottom-right with safe-area spacing. It appears after 600px, hides near the top and while the footer is visible, and respects reduced motion. Focus is moved to the main landmark before the button hides on activation.
+
+The Phase 03B footer motion control is a small native button with switch semantics, one accessible name, `aria-checked`, and a 44px target. Desktop places it opposite copyright; mobile stacks it beneath copyright. The label uses 14px Inter/Mist. The track is 36 x 20px with a 14px thumb and 3px inset. Cyan/navy indicate enabled; muted slate-blue/white indicate disabled. The existing 160ms token controls track/thumb motion, disabled under reduced motion. It is visible only on the homepage with a video asset available. No visible On/Off copy appears beside it.

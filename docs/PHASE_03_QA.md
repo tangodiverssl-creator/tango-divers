@@ -10,7 +10,7 @@ The homepage now composes eight sections:
 
 | Section | Implemented behavior |
 | --- | --- |
-| Hero | Left-aligned approved temporary copy; package/WhatsApp CTAs; near-full viewport with content-driven short-screen expansion; smooth localized scrim; gradient-protected navigation; compact 48px pause/play control; visible draft notice with correct whitespace |
+| Hero | Left-aligned approved temporary copy; package/WhatsApp CTAs; near-full viewport with content-driven short-screen expansion; smooth localized scrim; gradient-protected navigation; footer motion switch (added in Phase 03B); visible draft notice with correct whitespace |
 | Introduction | Portrait image frame and asymmetric editorial text, with About & Safety link; no invented trust claims |
 | Experiences | Two clearly identified illustrative categories in staggered unequal columns; typed package fields and encoded package enquiries; links remain on /dive-packages |
 | Explorer | Dark split composition and abstract ocean placeholder; no fabricated geography, map provider or map implementation |
@@ -187,3 +187,25 @@ git status --short
 No staging or commit was performed. Re-run the Node 24 checks if review changes staged code. Stop after Phase 03.
 
 **CONDITIONAL PASS** — implementation and local checks pass; publication and the listed manual reviews remain pending.
+
+## Phase 03B — hero media and back-to-top refinement
+
+The visible hero playback button and its CSS reservation were removed. The decorative video remains muted, inline and looping. `HeroMedia` renders responsive poster HTML first and waits for poster decode before attaching the selected video source. It starts playback on `canplay`, retains the poster until the browser reports a presented frame (using `requestVideoFrameCallback` when available), and returns to the poster on waiting, stalled or error events. A generation counter prevents obsolete frame callbacks after a breakpoint switch from revealing the wrong video. Reduced motion and supported `saveData` preferences prevent the initial video request; no retry timer or storage is used. The gradient scrim and hero dimensions are unchanged.
+
+A compact session-only footer switch labelled `Background motion` dispatches a small browser event to pause or resume the hero video. Its state is exposed through `aria-checked` and it has a visible focus style. A global BackToTop button appears after 600px only on sufficiently long pages, uses a passive scroll listener throttled through requestAnimationFrame, hides when the footer is visible to avoid covering footer controls, and moves focus to main before scrolling. Reduced motion uses instant scrolling. Both controls are keyboard operable. No dependency, cookie, tracking or external request was added.
+
+See ignored `tmp/phase03b/` for browser results and screenshots. This refinement does not change approval fingerprints or authorize public release. Existing Phase 03 content and media approvals remain pending.
+
+### Phase 03B verification addendum (2026-12-08)
+
+Node v24.22.1 was selected via the existing local runtime. Final lint, typecheck, 23 tests and local QA build returned exit 0. `npm audit --audit-level=low` returned exit 1 because DNS lookup for registry.npmjs.org failed (`ENOTFOUND`); it did not return vulnerability findings. No dependency changed. Unauthorized production release checks remain covered by the passing test suite; no production build or deployment was attempted.
+
+Chrome 158 via existing Playwright tested 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920px. Each initial load requested one appropriate video variant and no hero button rendered. All widths had no horizontal overflow. The back-to-top button was initially hidden, appeared after scrolling, returned to scrollY 0, then hid; focus moved to main-content. A short Contact route kept it hidden. The modal menu remained above it. Under reduced motion, no video request occurred before the visitor enabled motion in the footer. The footer button then attached video and could pause it again. Delayed and blocked video requests, autoplay denial and poster fallback were observed. A synthetic waiting event hid video and a playing event restored it. Breakpoint change selected the other poster and video. No page errors were observed. The browser test used controlled interception and events; a real slow mobile network, actual device data-saving settings and screen readers were not tested. The Phase 03 contrast scrims and text were unchanged; previous analytical white-frame bounds remain applicable, but a new pixel contrast scan was not performed.
+
+Screenshots (ignored QA directory): tmp/phase03b/hero-1440.png, hero-390.png, delayed-poster.png, back-to-top-1440.png, back-to-top-390.png, footer-motion.png. Browser results: tmp/phase03b/browser.json and additional.json. No media bytes were changed, and no files were staged or committed. Recommended checkpoint after visual acceptance: `fix: refine Phase 03 hero media and navigation controls`.
+
+### Phase 03B footer switch refinement
+
+The former outlined `Background motion: On/Off` button is now a compact `role="switch"` in the copyright row. Its accessible name stays "Background motion" and `aria-checked` carries the state; visible On/Off text was removed. The 36 x 20px track and 14px thumb use the existing cyan, navy, mist and white tokens. The complete label and switch form a 44px-high button. Desktop places copyright left and motion control right; below 768px they stack left-aligned. The footer renders the switch only on the homepage when an active video file exists. A session-only in-memory choice survives client-side route navigation, without storage or cookies. The same event still controls HeroMedia; poster-first, reduced-motion, buffering and autoplay fallbacks are unchanged. Back-to-top stays hidden while the footer is visible.
+
+Verified with Node v24.22.1: `npm run lint` exit 0, `npm run typecheck` exit 0, `npm test` exit 0 (23 passed), `npm run build` exit 0. Chrome 158 checked 320, 390, 768, 1024, 1440 and 1920px: no horizontal overflow, mobile column and desktop row alignment, 36 x 20px track, visible focus outline, Space activation, video paused/poster visible when off, on state restored, homepage-only visibility and state preserved after Contact navigation. Reduced-motion initial state was off with zero video requests; enabling it requested the video. No new dependency was added. Screenshots: `tmp/phase03b/footer-toggle-bottom-1440.png`, `footer-toggle-bottom-390.png`, plus `footer-toggle-off-1440.png` and `footer-toggle-off-390.png`. These are local Chrome checks; physical devices and screen readers were not tested. No staging, commit, push or deployment was performed.

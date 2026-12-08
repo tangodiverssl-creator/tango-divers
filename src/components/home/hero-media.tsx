@@ -1,80 +1,101 @@
-"use client";
-
+﻿"use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { heroMediaStrategy } from "@/config/media.mts";
+import { backgroundMotionEvent, getSessionMotionOverride, type BackgroundMotionDetail } from "./background-motion";
 
-interface HeroMediaProps {
-  desktopVideo?: string;
-  mobileVideo?: string;
-  desktopPoster?: string;
-  mobilePoster?: string;
-}
+interface HeroMediaProps { desktopVideo?: string; mobileVideo?: string; desktopPoster?: string; mobilePoster?: string }
 
 export function HeroMedia({ desktopVideo, mobileVideo, desktopPoster, mobilePoster }: HeroMediaProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [hasPlayed, setHasPlayed] = useState(false);
-  const [hasPlaybackError, setHasPlaybackError] = useState(false);
+  const posterRef = useRef<HTMLImageElement>(null);
+  const [isFrameVisible, setIsFrameVisible] = useState(false);
   const poster = desktopPoster ?? mobilePoster;
-
-  const selectVideo = () => window.matchMedia(heroMediaStrategy.mobileQuery).matches
-    ? mobileVideo ?? desktopVideo : desktopVideo ?? mobileVideo;
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const motionPreference = window.matchMedia(heroMediaStrategy.reducedMotionQuery);
-    // Attach only one source, after checking motion preferences. Retain it on
-    // resize to avoid downloading both files and resetting a visitor's pause.
-    const source = window.matchMedia(heroMediaStrategy.mobileQuery).matches
-      ? mobileVideo ?? desktopVideo : desktopVideo ?? mobileVideo;
-    if (!motionPreference.matches && source) {
-      video.src = source;
-      video.muted = true;
-      void video.play().catch(() => { /* The poster and Play control remain available. */ });
-    }
-    const stopForReducedMotion = () => {
-      if (motionPreference.matches) { video.pause(); setHasPlayed(false); }
+    const mobileQuery = window.matchMedia(heroMediaStrategy.mobileQuery);
+    const motionQuery = window.matchMedia(heroMediaStrategy.reducedMotionQuery);
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    let enabled = getSessionMotionOverride() ?? (!motionQuery.matches && !connection?.saveData);
+    let generation = 0;
+    let frameCallback = 0;
+    let pendingPlay = false;
+    let selectedSource: string | undefined;
+    const sourceForViewport = () => mobileQuery.matches ? mobileVideo ?? desktopVideo : desktopVideo ?? mobileVideo;
+    const cancelFrame = () => { if (frameCallback && "cancelVideoFrameCallback" in video) video.cancelVideoFrameCallback(frameCallback); frameCallback = 0; };
+    const showFirstFrame = (currentGeneration: number) => {
+      if (currentGeneration !== generation || !enabled || video.paused || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+      if ("requestVideoFrameCallback" in video) {
+        cancelFrame();
+        frameCallback = video.requestVideoFrameCallback(() => { if (currentGeneration === generation && enabled && !video.paused) setIsFrameVisible(true); });
+      } else setIsFrameVisible(true);
     };
-    motionPreference.addEventListener("change", stopForReducedMotion);
-    return () => {
-      motionPreference.removeEventListener("change", stopForReducedMotion);
+    const playWhenReady = () => {
+      if (!enabled || !selectedSource || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || pendingPlay || !video.paused) return;
+      const currentGeneration = generation;
+      pendingPlay = true;
+      void video.play().then(() => { pendingPlay = false; showFirstFrame(currentGeneration); }).catch(() => { pendingPlay = false; if (currentGeneration === generation) setIsFrameVisible(false); });
+    };
+    const selectSource = () => {
+      const nextSource = sourceForViewport();
+      if (!enabled || !nextSource) { video.pause(); setIsFrameVisible(false); return; }
+      if (nextSource === selectedSource) { playWhenReady(); return; }
+      generation++;
+      cancelFrame();
+      selectedSource = nextSource;
+      setIsFrameVisible(false);
       video.pause();
-      video.removeAttribute("src");
+      video.src = nextSource;
       video.load();
     };
-  }, [desktopVideo, mobileVideo]);
+    const onWaiting = () => { cancelFrame(); setIsFrameVisible(false); };
+    const onPlaying = () => showFirstFrame(generation);
+    const onError = () => { cancelFrame(); setIsFrameVisible(false); };
+    const onMotion = (event: Event) => {
+      enabled = (event as CustomEvent<BackgroundMotionDetail>).detail.enabled;
+      if (!enabled) { video.pause(); cancelFrame(); setIsFrameVisible(false); }
+      else selectSource();
+    };
+    const onSystemMotion = () => { enabled = !motionQuery.matches && !connection?.saveData; if (enabled) selectSource(); else { video.pause(); cancelFrame(); setIsFrameVisible(false); } };
+    video.addEventListener("canplay", playWhenReady);
+    video.addEventListener("playing", onPlaying);
+    video.addEventListener("waiting", onWaiting);
+    video.addEventListener("stalled", onWaiting);
+    video.addEventListener("error", onError);
+    const onViewportChange = () => {
+      setIsFrameVisible(false);
+      video.pause();
+      // picture changes currentSrc at the breakpoint; keep its new poster
+      // visible until it is decoded before selecting the new video.
+      const nextPoster = posterRef.current;
+      void nextPoster?.decode().catch(() => undefined).then(() => { if (mounted) selectSource(); });
+    };
+    mobileQuery.addEventListener("change", onViewportChange);
+    motionQuery.addEventListener("change", onSystemMotion);
+    window.addEventListener(backgroundMotionEvent, onMotion);
+    // The responsive poster is part of initial HTML. Decode it before any
+    // video request, including when the poster is already cached.
+    const image = posterRef.current;
+    const posterReady = image ? (image.complete ? Promise.resolve() : image.decode().catch(() => undefined)) : Promise.resolve();
+    let mounted = true;
+    void posterReady.then(() => { if (mounted) selectSource(); });
+    return () => {
+      mounted = false; generation++; cancelFrame();
+      video.removeEventListener("canplay", playWhenReady); video.removeEventListener("playing", onPlaying);
+      video.removeEventListener("waiting", onWaiting); video.removeEventListener("stalled", onWaiting); video.removeEventListener("error", onError);
+      mobileQuery.removeEventListener("change", onViewportChange); motionQuery.removeEventListener("change", onSystemMotion);
+      window.removeEventListener(backgroundMotionEvent, onMotion);
+      video.pause(); video.removeAttribute("src"); video.load();
+    };
+  }, [desktopVideo, mobileVideo, desktopPoster, mobilePoster]);
 
-  async function togglePlayback() {
-    const video = videoRef.current;
-    if (!video) return;
-    if (!video.paused) { video.pause(); return; }
-    const source = selectVideo();
-    if (!source) return;
-    if (!video.getAttribute("src")) video.src = source;
-    try { await video.play(); } catch { setIsPlaying(false); }
-  }
-
-  return (
-    <>
-      <div className="hero-media" aria-hidden="true">
-        {poster && <picture>
-          {mobilePoster && <source media={heroMediaStrategy.mobileQuery} srcSet={mobilePoster} />}
-          <Image src={poster} alt="" fill sizes="100vw" unoptimized loading="eager" fetchPriority="high" className="hero-poster" />
-        </picture>}
-        {(desktopVideo || mobileVideo) && <video ref={videoRef} muted playsInline loop preload="none"
-          className={`hero-video ${hasPlayed && !hasPlaybackError ? "hero-video--visible" : ""}`}
-          onPlaying={() => { setIsPlaying(true); setHasPlayed(true); }}
-          onPause={() => setIsPlaying(false)}
-          onError={() => { setHasPlaybackError(true); setIsPlaying(false); }}
-        />}
-        <div className="hero-scrim" />
-      </div>
-      {(desktopVideo || mobileVideo) && !hasPlaybackError && <button type="button" className="hero-playback"
-        aria-label={isPlaying ? "Pause background video" : "Play background video"}
-        title={isPlaying ? "Pause background video" : "Play background video"}
-        onClick={togglePlayback}><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">{isPlaying ? <path d="M6 4h4v16H6zm8 0h4v16h-4z" /> : <path d="m7 4 13 8-13 8z" />}</svg></button>}
-    </>
-  );
+  return <div className="hero-media" aria-hidden="true">
+    {poster && <picture>{mobilePoster && <source media={heroMediaStrategy.mobileQuery} srcSet={mobilePoster} />}
+      <Image ref={posterRef} src={poster} alt="" fill sizes="100vw" unoptimized loading="eager" fetchPriority="high" className="hero-poster" />
+    </picture>}
+    {(desktopVideo || mobileVideo) && <video ref={videoRef} muted playsInline loop preload="none" className={`hero-video ${isFrameVisible ? "hero-video--visible" : ""}`} />}
+    <div className="hero-scrim" />
+  </div>;
 }

@@ -6,6 +6,10 @@ import { buildWhatsAppEnquiryUrl } from "@/lib/whatsapp.mts";
 import { Brand } from "./brand";
 import { Container } from "@/components/ui/container";
 import { ActionLink } from "@/components/ui/action-link";
+import { FooterMotionControl } from "./footer-motion-control";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { siteMedia } from "@/config/media.mts";
 
 export function SiteFooter() {
   return (
@@ -31,7 +35,9 @@ export function SiteFooter() {
         <nav className="legal-navigation" aria-label="Legal">
           {legalNavigation.map(({ href, label }) => <Link href={href} key={href}>{label}{(sitePages[href] as SitePage).approval.status !== "approved" && <span className="legal-status"> (draft)</span>}</Link>)}
         </nav>
-        <p className="copyright">© {new Date().getFullYear()} {businessConfig.name}.</p>
+        <div className="footer-bottom-row"><p className="copyright">© {new Date().getFullYear()} {businessConfig.name}.</p>
+          <FooterMotionControl hasBackgroundVideo={Object.values(siteMedia.hero).some((asset) => asset.source.endsWith(".mp4") && existsSync(join(process.cwd(), "public", asset.source)))} />
+        </div>
       </Container>
     </footer>
   );
