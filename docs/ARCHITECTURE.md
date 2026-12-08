@@ -47,7 +47,7 @@ Next.js 16 runs ESLint and standalone type generation through separate commands.
 
 ## Phase 02B global shell and existing video
 
-Navigation and media references remain centralized. Brand, footer and route composition are Server Components; SiteHeader and HeroMedia are the required client boundaries. The responsive background video was activated by the explicit Phase 02 media follow-up, not by a complete Phase 03 homepage implementation. The ten route placeholders remain draft.
+Navigation and media references remain centralized. Brand, footer and route composition are Server Components; SiteHeader and HeroMedia are the existing client boundaries. Responsive background video was activated by the explicit Phase 02 media follow-up. Phase 03 now composes the complete draft homepage; nine interior route placeholders remain unchanged apart from consistent telephone formatting.
 
 HeroMedia renders a responsive poster first, selects a single video using `(max-width: 767px)`, and attaches no video source initially under reduced motion. Selected video is muted, inline and looping; autoplay rejection retains the poster and Play control. Pause persists across resizing. A change to reduced motion pauses video and returns to the poster. Original filenames and video bytes are unchanged. Missing files are omitted server-side; restart/rebuild after asset changes.
 
@@ -65,8 +65,18 @@ The validator inventories **all** public files. Permitted paths are the required
 
 1. Keep private approval evidence outside Git, public and deployment inputs. Use access protection for confidential previews; noindex is not access control.
 2. Obtain written approvals for the exact page/record/site-asset fingerprints and the release Git revision.
-3. Prepare reviewed deployment inputs containing only approved served media plus the documented technical assets. `.vercelignore` excludes retained `public/brand/logo.png` and `public/media/hero/background.mp4`, as well as existing private-document exclusions. These source masters remain untouched in the working copy.
+3. Prepare reviewed deployment inputs containing only approved served media plus the documented technical assets. `.vercelignore` excludes retained `public/brand/logo.png`, `/private/` and existing private documents. The unused original video now lives at private/media-source/hero/background.mp4, following explicit Phase 03 authorization and checksum verification. The obsolete public-video exclusion remains defense in depth against accidentally reintroducing that source master.
 4. Verify exclusions for the actual deployment mechanism. If a Git/hosting workflow still includes source masters, the inventory validator deliberately rejects the build. With user approval, prepare a separate clean release checkout/package that omits source masters from its public inputs, or relocate them to approved private storage before that release. Do not silently delete originals or bypass the validator.
 5. Re-run check:launch in those actual inputs, then use the existing authorized build:vercel procedure. Never treat a successful local QA build as release authorization. Verify deployed URLs and access protection before sharing.
 
-This phase did not prepare, publish or test hosted deployment inputs. The current local tree intentionally retains originals, so its launch check remains blocked in addition to all outstanding content approvals.
+This phase did not prepare, publish or test hosted deployment inputs. The current local public tree intentionally retains the source PNG, so its launch check remains blocked in addition to all outstanding content and media approvals.
+
+## Phase 03 homepage architecture
+
+`app/page.tsx` composes eight focused Server Components in components/home: HomeHero, HomeIntroduction, FeaturedDiveExperiences, DiveSitePreview, GalleryPreview, CustomerReviews, HomeFaq and HomeEnquiry. EditorialMedia resolves catalog photos server-side and renders stable CSS placeholders in QA when unavailable. No placeholder bitmap is served or silently approved. Real catalog images use next/image, responsive sizes and below-fold lazy loading. The hero continues using HeroBackground and HeroMedia, with eager responsive posters.
+
+`content/homepage.mts` contains typed section copy and ordered featured slugs, attached to the root SitePage so the existing SHA-256 page fingerprint covers them. `homepage-validation.mts` requires selected packages/photos/FAQs to exist; the existing catalog gate independently checks their approval fingerprints and media bytes. Required homepage photos cannot silently degrade to placeholders in production. An optional enquiry image can be omitted in favor of navy. `homepage-drafts.mts` contains isolated illustrative categories used only outside public builds. Any catalog record marked demonstration blocks release even if its approval is otherwise valid.
+
+FAQs are six draft catalog records, rendered with native details/summary. Testimonials remain optional; no approved records means no public section. Extended testimonial fields cover source, date, portrait and sourced rating; portrait relationships and safe HTTPS source URLs are validated. ReviewReader is a small client boundary only when multiple approved reviews exist, using manual buttons, a polite live region and no timer. Current preview has no fabricated review records or carousel controls.
+
+The private source relocation preserves SHA-256 6760f733d531a2e58bd4ee710ea282db22f9607f441586e0b47db5d0fd417082. Git history still contains the original public copy; moving and ignoring it does not erase history. Do not rewrite history without explicit authorization.

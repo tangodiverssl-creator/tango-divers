@@ -72,7 +72,9 @@ export function HeroMedia({ desktopVideo, mobileVideo, desktopPoster, mobilePost
         <div className="hero-scrim" />
       </div>
       {(desktopVideo || mobileVideo) && !hasPlaybackError && <button type="button" className="hero-playback"
-        onClick={togglePlayback}>{isPlaying ? "Pause background video" : "Play background video"}</button>}
+        aria-label={isPlaying ? "Pause background video" : "Play background video"}
+        title={isPlaying ? "Pause background video" : "Play background video"}
+        onClick={togglePlayback}><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">{isPlaying ? <path d="M6 4h4v16H6zm8 0h4v16h-4z" /> : <path d="m7 4 13 8-13 8z" />}</svg></button>}
     </>
   );
 }

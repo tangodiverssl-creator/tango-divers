@@ -40,9 +40,23 @@ The checked-in foundation has ten draft pages and empty required collections for
 - [ ] Verify contrast over actual photos/video and test screen readers, zoom and target browsers/devices.
 - [ ] Re-run QA after supplied assets or final content change; Phase 02 checks are documented in PHASE_02_QA.md.
 
-- [ ] Verify actual production public inputs exclude logo.png and unused background.mp4 source masters; the strict inventory gate must pass without bypasses.
+- [ ] Verify actual production inputs exclude public/brand/logo.png and /private/ source storage; unused background.mp4 was relocated privately in Phase 03, but old Git-history copies remain. The strict inventory gate must pass without bypasses.
 - [ ] Review before/after Phase 02B brand screenshots and approve the visual correction.
 - [ ] Verify Node 24 in a newly opened VS Code terminal using README instructions.
 - [ ] Obtain the original proposal privately before claiming a new proposal audit.
 
 Phase 02B local checks do not complete these launch approvals or hosted verification requirements.
+
+## Phase 03 launch follow-up (not completed by local QA)
+
+- [ ] Approve homepage visual composition and final photographs; review ignored tmp/phase03 screenshots.
+- [ ] Replace illustrative package categories with verified offerings and approved catalog records.
+- [ ] Approve homepage copy, metadata, featured selections, six FAQs and every selected photograph by current SHA-256 revision.
+- [ ] Obtain permissions for genuine reviews/portraits if supplied; otherwise keep the public review section absent.
+- [ ] Confirm the optional enquiry photo or retain the navy fallback.
+- [ ] Re-test contrast, responsive crops and performance after final media/copy changes.
+- [ ] Complete real-device Safari/Firefox and screen-reader review, actual browser zoom and hosted performance checks.
+- [ ] Verify real deployment exclusions, private preview access protection and authorized release revision.
+- [ ] Obtain the missing original proposal privately before a fresh proposal comparison.
+
+Local nine-width Chrome checks, release-gate regression checks and Node 24 command results are recorded in PHASE_03_QA.md. They do not mark production publication or legal review complete.

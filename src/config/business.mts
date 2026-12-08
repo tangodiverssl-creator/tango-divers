@@ -13,6 +13,7 @@ interface BusinessConfig {
   readonly language: "en";
   readonly location: string;
   readonly telephone: InternationalPhoneNumber;
+  readonly telephoneDisplay: string;
   readonly whatsappNumber: InternationalPhoneNumber;
   readonly email: `${string}@${string}`;
   readonly address: string | null;
@@ -40,6 +41,7 @@ export const businessConfig: BusinessConfig = {
   language: "en",
   location: "Tangalle, Sri Lanka",
   telephone: primaryPhoneNumber,
+  telephoneDisplay: "+94 72 653 4934",
   whatsappNumber: primaryPhoneNumber,
   email: "chamindumax770@gmail.com",
   address: null,

@@ -21,7 +21,7 @@ export function SiteFooter() {
             {primaryNavigation.map(({ href, label }) => <Link href={href} key={href}>{label}</Link>)}
           </nav>
           <div className="footer-contact"><h2>Get in touch</h2>
-            <a href={`tel:${businessConfig.telephone}`}>{businessConfig.telephone}</a>
+            <a href={`tel:${businessConfig.telephone}`}>{businessConfig.telephoneDisplay}</a>
             <a href={`mailto:${businessConfig.email}`}>{businessConfig.email}</a>
             <nav className="social-links" aria-label="Social media">
               {availableSocialLinks.map(({ label, url }) => <a href={url} key={label}>{label}</a>)}

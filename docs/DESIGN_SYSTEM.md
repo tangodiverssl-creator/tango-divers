@@ -1,8 +1,8 @@
-# Phase 02 design system
+# Tango Divers design system
 
 ## Approved direction
 
-Cinematic hybrid: immersive dark underwater homepage presentation, clean light editorial sections and selected dark photographic sections. Manrope headings and Inter body/interface text. Original logo only; gold stays primarily in the logo. Responsive video was activated during the Phase 02 media follow-up. Draft content remains; final homepage composition is deferred to Phase 03.
+Cinematic hybrid: immersive dark underwater homepage presentation, clean light editorial sections and selected dark photographic sections. Manrope headings and Inter body/interface text. Original logo only; gold stays primarily in the logo. Responsive video was activated during the Phase 02 media follow-up. Phase 03 supplies the complete draft homepage composition; imagery and copy still require publication approval.
 
 ## Tokens and typography
 
@@ -27,7 +27,7 @@ Local Latin normal variable fonts use `next/font/local`, swap and adjusted fallb
 
 Six destinations follow the approved order in `src/config/navigation.mts`. Desktop navigation starts at 1280px; below that a native modal dialog supplies mobile navigation, initial focus, inert background, explicit Tab cycling, Escape dismissal, focus restoration and body scroll locking. Selecting a link or resizing to desktop closes it. Active navigation uses `aria-current="page"` and a cyan underline.
 
-The homepage header uses a translucent 72% navy surface over the video, becoming solid navy after 48px of scroll. Interior headers are navy immediately. Fixed dimensions prevent header shifts. The 20% global navy overlay preserves light rays; a localized 76% navy hero-copy surface protects heading/supporting text. The draft notice has an opaque navy background and remains visible. Footer columns change at 768 and 1024px. Contact addresses wrap without overflow.
+The homepage header uses a transparent navy gradient (90% to 76% opacity), with a short fading extension below it, becoming solid navy after 48px of scroll. Interior headers are navy immediately. Fixed dimensions prevent header shifts. The desktop hero scrim protects the left content region and fades towards the right; mobile uses vertical protection. No rectangular copy panel remains. The draft notice has an opaque navy background and remains visible. Footer columns change at 768 and 1024px. Contact addresses wrap without overflow.
 
 Shared UI is limited to ActionLink (primary/secondary/text variants), IconButton and Container. Links navigate; buttons act. Controls are 48px, primary links at least 44px high. Footer legal links retain draft labels. The server-rendered root layout passes the server Brand into the interactive header; the footer and route content remain Server Components.
 
@@ -39,4 +39,10 @@ Maintain WCAG 2.2 AA contrast, semantic landmarks, one page h1, visible focus, s
 
 Use original artwork through the existing 384px transparent logo.webp derivative. Header emblem sizes: mobile 48px, desktop 60px; footer 112px. A separate uppercase Manrope wordmark supplies a readable business name. The image alt is empty and the enclosing link has one accessible name. Header height remains 88px. Mobile navigation links use Inter; footer section headings use Manrope.
 
-The global hero overlay is rgba(4,19,33,.2), hero copy rgba(4,19,33,.76), header rgba(4,19,33,.72), and draft notice opaque #041321. This localized protection keeps the ocean visible. White-frame conservative contrast bounds: hero text 9.95:1; navigation 8.84:1; notice 9.78:1; cyan header focus 5.03:1; menu border 4.89:1. CTA navy-on-cyan is 10.07:1. Pause control text on navy is 17.68:1; its cyan focus outline is backed by a navy halo. These analytical bounds and frame samples do not establish complete WCAG conformance. See PHASE_02_QA.md for scope and limitations.
+Phase 02B contrast values are historical in PHASE_02_QA.md. Current Phase 03 desktop stops are navy .85 at 0%, .78 at 56%, .20 at 85%, .08 at 100%; mobile rises from .85 at the bottom to .78 at 80%, then .35 at the top. Text stays in the protected region. Using an intentionally weaker .70 navy text safeguard over pure white gives 6.66:1; .76 header protection gives white 8.32:1, cyan focus 4.74:1 and mist menu border 4.60:1. Opaque notice mist/navy is 9.78:1, CTA navy/cyan 10.07:1, playback icon white/navy 17.68:1. Browser-rendered white-background text checks at all nine widths were stronger. Sampling and analytical bounds do not establish full WCAG conformance; see PHASE_03_QA.md.
+
+## Phase 03 compositions
+
+The hero uses 92vh with 92svh enhancement and content-driven expansion on short screens. Heading size is clamp(2.75rem, 1.3rem + 4.8vw, 6.25rem), line-height 1.06, max 12ch; supporting copy is 39ch. The 48px icon-only pause/play control has a state-dependent accessible name and focus halo. No scroll indicator or entrance animation was necessary. Existing restrained hover/focus transitions honor reduced motion.
+
+Introduction uses a portrait frame opposite text. Experiences use staggered unequal columns; explorer uses a dark split composition. Gallery uses configurable asymmetric frames and stacks with inset offsets on mobile. Reviews use one editorial quotation at a time with manual controls only for multiple genuine reviews. FAQ uses native disclosure markers and unclipped, wrapping answers. Final enquiry uses an expansive navy surface; an optional approved image receives a strong overlay. All missing-photo frames have stable aspect ratios and visible preview labels, with no failed image requests.

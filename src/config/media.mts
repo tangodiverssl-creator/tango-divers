@@ -22,3 +22,18 @@ export const heroMediaStrategy = {
   reducedMotionQuery: "(prefers-reduced-motion: reduce)",
   playback: { muted: true, playsInline: true, loop: true, preload: "none" },
 } as const;
+
+// Reserved replacement paths, not permission to publish. Register actual
+// photographs in galleryMedia with alt text and byte-bound approval first.
+export const homepageMedia = {
+  "home-introduction": "/media/home/intro-underwater.webp",
+  "introductory-diving": "/media/packages/introductory-diving.webp",
+  "guided-diving": "/media/packages/guided-diving.webp",
+  "explorer-preview": "/media/dive-sites/explorer-preview.webp",
+  "gallery-01": "/media/gallery/photos/gallery-01.webp",
+  "gallery-02": "/media/gallery/photos/gallery-02.webp",
+  "gallery-03": "/media/gallery/photos/gallery-03.webp",
+  "gallery-04": "/media/gallery/photos/gallery-04.webp",
+  "gallery-05": "/media/gallery/photos/gallery-05.webp",
+  "home-enquiry": "/media/home/enquiry-background.webp",
+} as const;

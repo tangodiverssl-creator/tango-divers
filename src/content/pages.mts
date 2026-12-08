@@ -1,11 +1,13 @@
 import { businessConfig } from "../config/business.mts";
 import type { ContentApproval } from "../types/content.ts";
+import { homepageContent, type HomepageContent } from "./homepage.mts";
 
 export interface SitePage {
   readonly title: string;
   readonly description: string;
   readonly paragraphs: readonly string[];
   readonly approval: ContentApproval;
+  readonly homepage?: HomepageContent;
 }
 
 export const requiredSitePaths = [
@@ -15,9 +17,10 @@ export const requiredSitePaths = [
 
 export const sitePages = {
   "/": {
-    title: businessConfig.name,
-    description: `Scuba diving enquiries with ${businessConfig.name} in ${businessConfig.location}.`,
-    paragraphs: ["The website is in development."],
+    title: "Scuba Diving in Tangalle, Sri Lanka | Tango Divers",
+    description: "Discover the underwater side of Tangalle with Tango Divers. Explore diving experiences, dive sites and underwater photography, and plan your dive through WhatsApp.",
+    paragraphs: [homepageContent.hero.description],
+    homepage: homepageContent,
     approval: { status: "draft" },
   },
   "/dive-packages": {

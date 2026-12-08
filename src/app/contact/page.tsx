@@ -14,7 +14,7 @@ export default function ContactPage() {
           <a href={buildWhatsAppEnquiryUrl()}>Enquire on WhatsApp</a>
         </li>
         <li>
-          <a href={`tel:${businessConfig.telephone}`}>Call {businessConfig.telephone}</a>
+          <a href={`tel:${businessConfig.telephone}`}>Call {businessConfig.telephoneDisplay}</a>
         </li>
         <li>
           <a href={`mailto:${businessConfig.email}`}>Email {businessConfig.email}</a>

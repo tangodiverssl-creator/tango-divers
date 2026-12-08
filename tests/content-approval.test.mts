@@ -9,6 +9,7 @@ import { calculatePublicationFingerprint } from "../src/content/publication-fing
 import type { PublicationRecords } from "../src/content/records.mts";
 import type { ContentApproval, DivePackage, DiveSite, GalleryMedia } from "../src/types/content.ts";
 import { siteAssets, calculateSiteAssetFingerprint, type SiteAssets } from "../src/content/site-assets.mts";
+import { homepageContent } from "../src/content/homepage.mts";
 
 function createApprovedFixture(testContext: TestContext) {
   const fixtureRoot = mkdtempSync(join(tmpdir(), "tango-content-test-"));
@@ -37,7 +38,16 @@ function createApprovedFixture(testContext: TestContext) {
     const routeDirectory = join(appDirectory, pathname.slice(1));
     mkdirSync(routeDirectory, { recursive: true });
     writeFileSync(join(routeDirectory, "page.tsx"), "");
-    const page = { title: `Fixture ${pathname}`, description: "Fixture description.", paragraphs: ["Fixture copy."], approval: draft };
+    const page: SitePage = { title: `Fixture ${pathname}`, description: "Fixture description.", paragraphs: ["Fixture copy."], approval: draft,
+      ...(pathname === "/" ? { homepage: {
+        ...homepageContent,
+        introduction: { ...homepageContent.introduction, mediaSlug: "fixture-photo" },
+        explorer: { ...homepageContent.explorer, mediaSlug: "fixture-photo" },
+        gallery: { ...homepageContent.gallery, mediaSlugs: ["fixture-photo"] },
+        experiences: { ...homepageContent.experiences, slugs: ["fixture-package"] },
+        faq: { ...homepageContent.faq, slugs: ["fixture-faq"] },
+      } } : {}),
+    };
     pages[pathname] = { ...page, approval: approve(pathname, page) };
   }
 
@@ -57,7 +67,7 @@ function createApprovedFixture(testContext: TestContext) {
     divePackages: [{ ...packageFixture, approval: approve("divePackages/fixture-package", packageFixture) }],
     diveSites: [{ ...siteFixture, approval: approve("diveSites/fixture-site", siteFixture) }],
     galleryMedia: [{ ...galleryFixture, approval: approve("galleryMedia/fixture-photo", galleryFixture) }],
-    faqs: [],
+    faqs: [{ slug: "fixture-faq", question: "Fixture question?", answer: "Fixture answer.", approval: approve("faqs/fixture-faq", { slug: "fixture-faq", question: "Fixture question?", answer: "Fixture answer.", approval: draft }) }],
     instructors: [],
     testimonials: [],
   };
@@ -184,4 +194,37 @@ test("approval fingerprints ignore property order and reject unsafe or missing m
     () => calculatePublicationFingerprint("galleryMedia/fixture-photo", galleryRecord, mediaDirectory),
     /Missing or inaccessible media file/,
   );
+});
+
+test("homepage copy and selected media changes invalidate page approval", (testContext) => {
+  const fixture = createApprovedFixture(testContext);
+  const homepage = fixture.pages["/"].homepage!;
+  const pages = { ...fixture.pages, "/": { ...fixture.pages["/"], homepage: { ...homepage, hero: { ...homepage.hero, heading: "Changed heading" } } } };
+  assert.ok(getLaunchBlockers({ ...fixture, pages }).some((blocker) => blocker.includes("/ has a missing or stale")));
+  const missingMediaPages = { ...fixture.pages, "/": { ...fixture.pages["/"], homepage: { ...homepage, gallery: { ...homepage.gallery, mediaSlugs: ["missing-photo"] } } } };
+  assert.ok(getLaunchBlockers({ ...fixture, pages: missingMediaPages }).some((blocker) => blocker.includes("missing photo missing-photo")));
+});
+
+test("demonstration records cannot be released even with a fresh approval fingerprint", (testContext) => {
+  const fixture = createApprovedFixture(testContext);
+  const experience = { ...fixture.records.divePackages[0], demonstration: true };
+  const records = { ...fixture.records, divePackages: [{ ...experience, approval: { status: "approved" as const, approvalReference: "FIXTURE-001", revisionFingerprint: calculatePublicationFingerprint(`divePackages/${experience.slug}`, experience, fixture.mediaDirectory) } }] };
+  assert.ok(getLaunchBlockers({ ...fixture, records }).some((blocker) => blocker.includes("demonstration content")));
+});
+
+test("homepage requires registered content, selected FAQs and photographs", (testContext) => {
+  const fixture = createApprovedFixture(testContext);
+  const pages = { ...fixture.pages, "/": { ...fixture.pages["/"], homepage: undefined } };
+  assert.ok(getLaunchBlockers({ ...fixture, pages }).includes("/ requires registered homepage content."));
+  assert.ok(getLaunchBlockers({ ...fixture, records: { ...fixture.records, faqs: [] } }).some((blocker) => blocker.includes("missing FAQ fixture-faq")));
+});
+
+test("reviews remain optional but sourced ratings and portrait relationships are validated", (testContext) => {
+  const fixture = createApprovedFixture(testContext);
+  assert.deepEqual(getLaunchBlockers(fixture), []);
+  const review = { slug: "fixture-review", quote: "Test fixture only", attribution: "Fixture", rating: 6, sourceUrl: "javascript:alert(1)", portraitSlug: "absent", approval: { status: "draft" as const } };
+  const blockers = getLaunchBlockers({ ...fixture, records: { ...fixture.records, testimonials: [review] } }).join("\n");
+  assert.match(blockers, /genuine sourced rating/);
+  assert.match(blockers, /safe HTTPS/);
+  assert.match(blockers, /existing portrait/);
 });

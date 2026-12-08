@@ -10,6 +10,7 @@ export type ContentApproval =
 interface ContentRecord {
   readonly slug: string;
   readonly approval: ContentApproval;
+  readonly demonstration?: boolean;
 }
 
 export type LocalMediaPath = `/media/${string}`;
@@ -62,4 +63,9 @@ export interface InstructorProfile extends ContentRecord {
 export interface CustomerTestimonial extends ContentRecord {
   readonly quote: string;
   readonly attribution: string;
+  readonly rating?: number;
+  readonly portraitSlug?: string;
+  readonly sourceName?: string;
+  readonly sourceUrl?: string;
+  readonly reviewDate?: string;
 }

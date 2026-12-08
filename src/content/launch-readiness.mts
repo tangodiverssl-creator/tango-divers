@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { requiredSitePaths, sitePages, type SitePage } from "./pages.mts";
 import { calculatePublicationFingerprint } from "./publication-fingerprint.mts";
 import { publicationRecords, type PublicationRecords } from "./records.mts";
+import { getHomepageBlockers } from "./homepage-validation.mts";
 import { siteAssets, getSiteAssetBlockers, getPublicInventoryBlockers, type SiteAssets } from "./site-assets.mts";
 
 type PublicationContent = Parameters<typeof calculatePublicationFingerprint>[1];
@@ -68,6 +69,7 @@ export function getLaunchBlockers({
   const blockers: string[] = [
     ...getSiteAssetBlockers(assets, publicDirectory),
     ...getPublicInventoryBlockers(assets, records, publicDirectory),
+    ...getHomepageBlockers(pages["/"]?.homepage, records),
   ];
   const appPages = new Set<string>();
   for (const pathname of findAppPages(appDirectory)) {
@@ -101,6 +103,7 @@ export function getLaunchBlockers({
     const uniqueSlugs = new Set<string>();
     for (const record of collection) {
       const identifier = `${collectionName}/${record.slug}`;
+      if (record.demonstration) blockers.push(`${identifier} is demonstration content and cannot be published.`);
       if (!slugPattern.test(record.slug)) blockers.push(`${identifier} has an invalid slug.`);
       if (uniqueSlugs.has(record.slug)) blockers.push(`${identifier} has a duplicate slug.`);
       uniqueSlugs.add(record.slug);
@@ -166,6 +169,15 @@ export function getLaunchBlockers({
     if (!record.quote.trim() || !record.attribution.trim()) {
       blockers.push(`testimonials/${record.slug} requires a quote and attribution.`);
     }
+    if (record.portraitSlug && mediaBySlug.get(record.portraitSlug)?.kind !== "photo") blockers.push(`testimonials/${record.slug} requires an existing portrait photo.`);
+    if (record.rating !== undefined && (!Number.isFinite(record.rating) || record.rating < 1 || record.rating > 5 || !record.sourceUrl)) blockers.push(`testimonials/${record.slug} requires a genuine sourced rating from 1 to 5.`);
+    if (record.sourceUrl) {
+      try {
+        const sourceUrl = new URL(record.sourceUrl);
+        if (sourceUrl.protocol !== "https:" || sourceUrl.username || sourceUrl.password) throw new Error("Invalid source");
+      } catch { blockers.push(`testimonials/${record.slug} requires a safe HTTPS source URL.`); }
+    }
+    if (record.reviewDate && (!/^\d{4}-\d{2}-\d{2}$/.test(record.reviewDate) || !Number.isFinite(Date.parse(record.reviewDate)))) blockers.push(`testimonials/${record.slug} requires an ISO review date.`);
   }
   return blockers;
 }

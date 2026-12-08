@@ -56,3 +56,5 @@ Tango_Divers_Website_Proposal.pdf
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/private/

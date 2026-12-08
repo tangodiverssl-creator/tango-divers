@@ -80,10 +80,33 @@ The legacy businessConfig.logoPath remains null for compatibility; the global sh
 | hero/background-mobile.mp4 | 656,560 | 486 x 860 | H.264, 24fps, 7.833s, no audio |
 | hero/background-poster.webp | 57,144 | 1440 x 732 | WebP |
 | hero/background-poster-mobile.webp | 25,942 | 486 x 860 | WebP |
-| hero/background.mp4 | 5,598,316 | 1920 x 1080 | Unused source, H.264 24fps with audio; preserved |
+| private/media-source/hero/background.mp4 | 5,598,316 | 1920 x 1080 | Unused source, H.264 24fps with audio; relocated unchanged |
 
-Video playback was activated during the Phase 02 media follow-up. The unused background.mp4 has no application/configuration/content reference. Moving it outside public is recommended but requires approval; it was not moved. Source PNG and original video are excluded by .vercelignore and rejected by the release inventory if still present in production inputs.
+Video playback was activated during the Phase 02 media follow-up. The unused background.mp4 had no application/configuration/content reference and was moved with explicit Phase 03 approval to private/media-source/hero/background.mp4. Its SHA-256 is unchanged. /private/ is Git/Vercel-excluded; old Git-history copies remain. The source PNG remains excluded by .vercelignore and rejected by the release inventory if present in production inputs.
 
 Generate `npm.cmd run content:fingerprint -- siteAssets/logo`, and likewise siteAssets/desktopVideo, siteAssets/mobileVideo, siteAssets/desktopPoster and siteAssets/mobilePoster. Record written evidence privately. In config/media.mts set the matching asset approval to approved only after receiving written permission, with approvalReference and revisionFingerprint. All five are currently draft. A path or byte change invalidates the fingerprint; a verified status is not sufficient for publication. The optimized logo requires its own approval, not merely approval of the original PNG.
 
 The existing WebP is 92.53% smaller than the PNG and provides more than 3x the largest 112px display size. Both preserve transparency and square proportions. Its origin/settings were not fabricated: it already existed at Phase 02B entry and was retained after format, visual and pixel comparison. PNG and hero originals remain unchanged.
+
+## Homepage content and image replacement
+
+Edit typed homepage copy/featured order in `src/content/homepage.mts`. Its data is included in the root page fingerprint (`npm.cmd run content:fingerprint -- /`). Keep draft status until written approval of that exact revision. Homepage metadata is in pages.mts and covered by the same fingerprint. The original proposal is unavailable locally; obtain it privately before claiming a fresh proposal comparison.
+
+Reserved photo paths in `src/config/media.mts`:
+
+| Use | Reserved public path | Suggested source and framing |
+| --- | --- | --- |
+| Introduction | /media/home/intro-underwater.webp | 1200 x 1500 or larger, portrait-safe crop |
+| Illustrative categories | /media/packages/introductory-diving.webp; guided-diving.webp | 1600px long edge, landscape and portrait-safe crops |
+| Explorer preview | /media/dive-sites/explorer-preview.webp | 1600 x 1280, no unverified map information |
+| Gallery | /media/gallery/photos/gallery-01.webp through gallery-05.webp | 1200-1600px long edge; varied 3:2, 4:3 and 3:4 frames |
+| Optional final enquiry | /media/home/enquiry-background.webp | 1920px wide, crop-safe composition |
+| Optional review portraits | /media/reviews/ | Genuine authorized portrait, approximately 288px for 96px display |
+
+These are recommendations for newly supplied derivatives, not permission to modify originals. Only hero and logo media currently exist. CSS placeholders are explicitly illustrative, decorative and preview-only; they request none of the missing paths. Keep .gitkeep only in empty reserved directories, and remove it when the directory gains tracked content.
+
+For each real photo, add a typed galleryMedia photo record using its centralized path, descriptive factual alt text, title and draft approval. Select its slug in homepage content or the real package mediaSlugs. Restart/rebuild to include new media. Generate `content:fingerprint -- galleryMedia/<slug>`, retain permission evidence privately, then record approvalReference and revisionFingerprint after written permission. Byte, path or descriptive-field changes require renewed approval. File presence alone never grants permission. The public inventory rejects unregistered files; an approved page cannot bypass a draft media record.
+
+Replace the illustrative categories with verified real divePackages records and update featured slugs. Never approve demonstration records. Add only verified duration, eligibility, inclusions and pricing; use the central WhatsApp builder. Package information currently links to /dive-packages; no detail routes were created.
+
+Six user-provided FAQ answers remain draft in the publication catalog. Review actual business operations, obtain approval and fingerprint each `faqs/<slug>`. Editing an answer invalidates its approval. Customer testimonials require genuine quote, display attribution, private permission evidence and a record fingerprint (`testimonials/<slug>`). Optional ratings require genuine source data and an HTTPS source URL, not a guessed star count. Optional portraits require their own approved gallery record. With no approved testimonials the public section is absent; testimonials are not a mandatory release collection. No automatic rotation or external review widgets are used.

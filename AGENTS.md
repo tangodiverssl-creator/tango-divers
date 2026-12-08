@@ -389,14 +389,18 @@ appropriate verification.
 
 Use the cinematic hybrid direction, approved ocean palette, Manrope headings and Inter body/interface fonts. Preserve local font licences. Centralize media references in src/config/media.mts and navigation in src/config/navigation.mts. Exact user filenames: public/brand/logo.png and public/media/hero/background-desktop.mp4, background-mobile.mp4, background-poster.webp, background-poster-mobile.webp. Never rename, overwrite, delete or automatically transform supplied assets. File presence does not grant publication approval.
 
-Phase 02 provides the global shell and draft homepage content. Responsive background playback was explicitly activated during the Phase 02 media follow-up. Phase 02B refines contrast, brand presentation and asset approval safeguards; it does not authorize the complete Phase 03 homepage. Preserve all Phase 01B release gates. See docs/DESIGN_SYSTEM.md and docs/CONTENT_GUIDE.md.
+Phase 02 provides the global shell. Responsive background playback was explicitly activated during the Phase 02 media follow-up. Phase 02B refined contrast, brand presentation and asset approval safeguards. The subsequently authorized Phase 03 implements the complete draft homepage; it does not authorize Phase 04, complete interior pages or production publication. Preserve all Phase 01B release gates. See docs/DESIGN_SYSTEM.md and docs/CONTENT_GUIDE.md.
 
-User follow-up authorizes connecting the supplied homepage background videos and posters for local/QA review. Preserve the supplied background-desktop.mp4 filename. This exception does not authorize other Phase 03 content or production publication.
+User follow-up authorizes connecting the supplied homepage background videos and posters for local/QA review. Preserve the supplied background-desktop.mp4 filename. Development milestone acceptance does not grant production publication approval.
 
 ## Phase 02B media and release requirements
 
 Retain the original logo.png unchanged. The authorized logo.webp derivative is used for presentation with a separate Manrope wordmark. Required logo and hero publication approvals live in src/config/media.mts; generate siteAssets/<name> fingerprints using the existing content:fingerprint command. Byte or path changes invalidate approvals. Do not approve assets automatically.
 
-Keep confidential media outside public/. Public release checks reject unregistered public files and symbolic links. Source masters logo.png and media/hero/background.mp4 remain preserved locally and are excluded in .vercelignore; verify actual deployment inputs before release. Never bypass the inventory gate to deploy these originals. Obtain approval before moving or deleting original files. Noindex and conditional rendering do not restrict direct asset access.
+Keep confidential media outside public/. Public release checks reject unregistered public files and symbolic links. The original logo.png remains preserved locally and excluded in .vercelignore. With explicit Phase 03 approval, the unused video moved to private/media-source/hero/background.mp4 with identical SHA-256; /private/ is excluded from Git and Vercel. Historical Git copies remain. Verify actual deployment inputs before release. Never bypass the inventory gate to deploy source masters. Obtain approval before moving or deleting other originals. Noindex and conditional rendering do not restrict direct asset access.
 
 The original website proposal is absent from the current workspace. Use the recorded project scope for this phase; obtain the original privately when a fresh proposal comparison is required.
+
+## Phase 03 homepage conventions
+
+Homepage copy and featured selections live in src/content/homepage.mts and form part of the root page approval fingerprint. Selected packages, photos and FAQs must resolve to the existing publication catalog. Demo package records live separately in homepage-drafts.mts and cannot be released, even if accidentally given an approval. CSS image placeholders are preview-only; never describe them as real photographs. Reserved replacement paths live in config/media.mts. Reviews are optional, genuine and separately approved; no reviews means no public review section. Native FAQ details/summary and the existing video controls remain accessible without animation. Stop after this phase; see docs/PHASE_03_QA.md.

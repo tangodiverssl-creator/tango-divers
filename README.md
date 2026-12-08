@@ -1,6 +1,6 @@
 # Tango Divers
 
-The Phase 02B implementation for the Tango Divers website in Tangalle, Sri Lanka. The ten routes show development placeholders. A public release requires both authorization for the exact Git revision and current written content approvals.
+The Phase 03 cinematic homepage implementation for Tango Divers in Tangalle, Sri Lanka. The homepage now has eight complete draft sections; the nine interior routes retain their accepted placeholders. A public release requires both authorization for the exact Git revision and current written content and media approvals.
 
 ## Run locally
 
@@ -43,7 +43,7 @@ Use deployment access protection before sharing a confidential preview. The inde
 
 ## Phase 02 global shell
 
-The approved visual system now includes locally hosted Manrope and Inter, a responsive header, accessible modal mobile navigation and a shared footer. The homepage retains draft copy over responsive video activated during the Phase 02 media follow-up. Phase 02B adds localized contrast protection, an emblem/wordmark and media approvals. No new application dependencies were added. See [design system](docs/DESIGN_SYSTEM.md), [media conventions](docs/CONTENT_GUIDE.md#phase-02-media-layout) and [QA report](docs/PHASE_02_QA.md).
+The approved visual system includes locally hosted Manrope and Inter, a responsive header, accessible modal mobile navigation and a shared footer. Phase 03 adds a left-aligned cinematic hero, introduction, featured experiences, explorer and gallery previews, optional customer stories, FAQs and a final WhatsApp enquiry. The accepted responsive video logic remains; smooth scrims replace the old rectangular panel. No application dependencies were added. See [design system](docs/DESIGN_SYSTEM.md), [content replacement](docs/CONTENT_GUIDE.md) and [Phase 03 QA](docs/PHASE_03_QA.md). The original proposal is absent; this work follows the recorded scope and explicit Phase 03 brief.
 
 The original logo and all four hero assets are supplied; logo.webp is the presentation derivative. Missing media is omitted without broken requests. Add only files intended for public preview: everything under public/ is directly accessible, even if no component references it. Supply private review material outside public/.
 

@@ -1,3 +1,4 @@
+import { homepageFrequentlyAskedQuestions } from "./homepage.mts";
 import type {
   CustomerTestimonial,
   DivePackage,
@@ -21,7 +22,7 @@ export const publicationRecords: PublicationRecords = {
   divePackages: [],
   diveSites: [],
   galleryMedia: [],
-  faqs: [],
+  faqs: homepageFrequentlyAskedQuestions,
   instructors: [],
   testimonials: [],
 };
