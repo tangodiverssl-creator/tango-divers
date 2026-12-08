@@ -53,10 +53,14 @@ main { min-height: 60vh; }
 .home-presentation .approval-notice { color: var(--marine-mist); }
 .site-header, .site-footer, .mobile-dialog { color: var(--text-inverse); --link: var(--text-inverse); --focus: var(--tropical-cyan); }
 .site-header { position: fixed; inset: 0 0 auto; z-index: 30; height: var(--header-height); background: var(--abyss-navy); transition: background-color var(--duration-surface) var(--ease-standard); }
-.site-header--transparent { background: transparent; }
+.site-header--transparent { background: rgb(4 19 33 / .72); }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
-.brand { position: relative; width: 11.25rem; height: 3.5rem; flex-shrink: 0; display: inline-flex; align-items: center; text-decoration: none; color: inherit; font-family: var(--font-manrope), Arial, sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -.04em; }
-.brand-image { object-fit: contain; object-position: left center; }
+.brand { display: inline-flex; align-items: center; gap: .625rem; flex-shrink: 0; min-height: 3rem; text-decoration: none; color: inherit; font-family: var(--font-manrope), Arial, sans-serif; font-weight: 700; }
+.brand-image { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
+.brand-wordmark { font-size: .9375rem; letter-spacing: .035em; text-transform: uppercase; white-space: nowrap; }
+.site-footer .brand { flex-direction: column; align-items: flex-start; gap: 1rem; }
+.site-footer .brand-image { width: 112px; height: 112px; }
+.site-footer .brand-wordmark { font-size: 1.25rem; }
 .desktop-navigation, .desktop-enquiry { display: none !important; }
 .desktop-navigation { gap: clamp(.8rem, 1.3vw, 1.5rem); align-items: center; }
 .desktop-navigation a { font-size: .8125rem; white-space: nowrap; display: flex; align-items: center; min-height: 44px; text-decoration: none; }
@@ -68,19 +72,19 @@ main { min-height: 60vh; }
 .action-link--secondary { color: inherit; border-color: currentColor; }
 .action-link--secondary:hover { background: var(--deep-marine); color: var(--ocean-white); }
 .action-link--text { padding-inline: 0; color: var(--link); text-decoration: underline; }
-.icon-button { display: inline-flex; justify-content: center; align-items: center; width: 48px; height: 48px; flex-shrink: 0; color: inherit; background: transparent; border: 1px solid var(--border-inverse); border-radius: var(--radius-control); }
+.icon-button { display: inline-flex; justify-content: center; align-items: center; width: 48px; height: 48px; flex-shrink: 0; color: inherit; background: transparent; border: 1px solid var(--marine-mist); border-radius: var(--radius-control); }
 .icon-button:hover { background: var(--deep-marine); }
 .mobile-dialog { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(100%, 32rem); height: 100dvh; max-height: 100dvh; max-width: 100%; border: 0; padding: var(--space-6); background: var(--abyss-navy); overflow-y: auto; }
 .mobile-dialog::backdrop { background: rgb(4 19 33 / .8); }
 .mobile-menu-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: var(--space-8); }
 .mobile-menu-heading h2 { font-size: 1.25rem; line-height: 1.3; }
 .mobile-dialog nav { display: grid; margin-bottom: var(--space-8); }
-.mobile-dialog nav a { padding-block: .85rem; border-bottom: 1px solid var(--border-inverse); text-decoration: none; font-family: var(--font-manrope), Arial, sans-serif; font-size: clamp(1.125rem, 4vw, 1.5rem); }
+.mobile-dialog nav a { padding-block: .85rem; border-bottom: 1px solid var(--border-inverse); text-decoration: none; font-family: var(--font-inter), Arial, sans-serif; font-size: clamp(1.125rem, 4vw, 1.5rem); }
 .mobile-dialog nav a[aria-current="page"] { text-decoration: underline; }
 .site-footer { background: var(--section-dark); padding-block: var(--space-section) var(--space-8); }
 .footer-grid { display: grid; gap: var(--space-12); }
 .footer-introduction p { color: var(--marine-mist); margin-block: var(--space-4) var(--space-6); max-width: 30ch; }
-.site-footer h2 { font-family: var(--font-inter), Arial, sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0; margin-bottom: var(--space-4); }
+.site-footer h2 { font-family: var(--font-manrope), Arial, sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0; margin-bottom: var(--space-4); }
 .footer-grid nav > a, .footer-contact > a { display: block; padding-block: .55rem; font-size: .9375rem; overflow-wrap: anywhere; text-decoration: none; }
 .footer-grid a:hover { text-decoration: underline; }
 .social-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: var(--space-6); }
@@ -91,3 +95,22 @@ main { min-height: 60vh; }
 @media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.2fr .8fr 1fr; } .footer-contact { grid-column: auto; } }
 @media (min-width: 1280px) { .desktop-navigation { display: flex !important; } .desktop-enquiry { display: inline-flex !important; } .menu-toggle { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+/* Local ambient media stays behind readable HTML and a contrast scrim. */
+.home-presentation { position: relative; isolation: isolate; padding-bottom: max(var(--space-section), 7rem); }
+.hero-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.hero-poster, .hero-video { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; }
+.hero-video { opacity: 0; }
+.hero-video--visible { opacity: 1; }
+.hero-scrim { position: absolute; inset: 0; background: rgb(4 19 33 / .2); }
+.hero-playback { position: absolute; bottom: 1.5rem; right: var(--page-gutter); max-width: calc(100% - 2 * var(--page-gutter)); min-height: 48px; border: 1px solid var(--marine-mist); border-radius: var(--radius-control); padding: .65rem 1rem; color: var(--ocean-white); background: var(--abyss-navy); font-size: .875rem; }
+.hero-playback:hover { background: var(--deep-marine); }
+@media (prefers-reduced-motion: reduce) { .hero-video:not(.hero-video--visible) { display: none; } }
+.hero-media > picture { position: absolute; inset: 0; }
+.hero-media { pointer-events: none; }
+
+/* Local contrast protection keeps the rest of the underwater scene luminous.
+   Even a white video pixel stays below the tested worst-case luminance. */
+.hero-copy { width: fit-content; max-width: 100%; padding: clamp(1rem, 2.5vw, 2rem); background: rgb(4 19 33 / .76); }
+.home-presentation .approval-notice { display: block; width: fit-content; max-width: 100%; padding: .5rem .75rem; background: var(--abyss-navy); color: var(--marine-mist); }
+.hero-playback:focus-visible { box-shadow: 0 0 0 9px var(--abyss-navy); }
+@media (min-width: 1280px) { .site-header .brand-image { width: 60px; height: 60px; } .site-header .brand-wordmark { font-size: 1rem; } }

@@ -12,7 +12,7 @@
 | `src/lib/` | Shared metadata and WhatsApp utilities. |
 | `tests/` | Focused tests using the Node.js test runner. |
 | `scripts/` | Hosted build entry point, standalone launch check and content fingerprint command. |
-| `public/media/` | Publication-approved local assets served at `/media/`. |
+| `public/media/` | Local review assets served at `/media/`; public releases require approval and inventory checks. |
 | `docs/` | Scope, architecture, content workflow, design direction and launch review. |
 
 Create feature directories when their first components are needed. Use `src/components/home/`, `dive-packages/`, `dive-site-explorer/` and `gallery/` under the same component root. Place genuinely shared presentation components in `src/components/ui/`. Keep feature hooks beside the feature that owns them and use `src/hooks/` for hooks shared across features. Keep layouts and content server-side by default. Place a future client boundary around the interactive map and media controls that require it.
@@ -45,10 +45,28 @@ Hosted builds reject missing or conflicting platform signals, unsupported target
 
 Next.js 16 runs ESLint and standalone type generation through separate commands. The Tailwind CSS v4 entry point uses the existing first-party Turbopack loader. [Next.js CLI](https://nextjs.org/docs/app/api-reference/cli/next)
 
-## Phase 02 global shell and media preparation
+## Phase 02B global shell and existing video
 
-`src/config/navigation.mts` owns primary/legal navigation. `src/config/media.mts` owns the five exact media references and the future hero selection contract. `src/components/layout/` contains Brand, SiteHeader, SiteFooter and ContentPage; `src/components/ui/` contains Container, ActionLink and IconButton. Root layout and footer remain server-rendered; only SiteHeader requires a client boundary. Local fonts are optimized through next/font/local.
+Navigation and media references remain centralized. Brand, footer and route composition are Server Components; SiteHeader and HeroMedia are the required client boundaries. The responsive background video was activated by the explicit Phase 02 media follow-up, not by a complete Phase 03 homepage implementation. The ten route placeholders remain draft.
 
-Brand checks file presence during server rendering and reserves a fixed contain-fit logo box; if missing it renders the business name. Supplied logos can appear in development/QA previews but are not published by the public-build branch. Restart/rebuild after adding assets. Before enabling a public logo, extend the approval catalog to bind brand bytes to written approval; do not infer approval from file presence. Hero assets are referenced only, with no video or poster requests in Phase 02. Existing page, record and media fingerprints, build authorization, metadata and private-file exclusions are unchanged.
+HeroMedia renders a responsive poster first, selects a single video using `(max-width: 767px)`, and attaches no video source initially under reduced motion. Selected video is muted, inline and looping; autoplay rejection retains the poster and Play control. Pause persists across resizing. A change to reduced motion pauses video and returns to the poster. Original filenames and video bytes are unchanged. Missing files are omitted server-side; restart/rebuild after asset changes.
 
-Phase 03 plan: use the centralized 767px maximum mobile media query (independent of the 1280px navigation breakpoint). Render responsive posters first with picture/source and reserved dimensions. Check reduced-motion before attaching a video URL; choose exactly one source with matchMedia, avoiding two video elements or CSS-hidden downloads. Use muted, playsInline and loop; preload none until selected. Handle play() rejection by retaining the poster and a labelled play button. Provide pause/resume, preserve an explicit user pause across resize, and stop playback on reduced-motion changes. Avoid switching a playing video solely on resize unless required; do not download both variants initially. Review autoplay, network and accessibility behaviour with actual assets in Phase 03.
+Brand uses the 384px transparent logo.webp derivative, a separate Manrope wordmark, and a single accessible link name. Emblems render at 48px mobile, 60px desktop and 112px footer. The 88px header stays stable. Inter is used for interface/body text, Manrope for headings and branding.
+
+## Brand/hero publication gate and public inventory
+
+`src/content/site-assets.mts` projects the five required assets directly from `src/config/media.mts`. Each approval hashes its logical identifier, exact URL and SHA-256 of file bytes. The existing safe local-file fingerprint helper rejects traversal, missing files and paths resolving outside the allowed root. Missing/draft/verified assets, invalid approval references and stale fingerprints block release. Existing page/gallery fingerprints and exact Git revision authorization remain mandatory. QA can show drafts; it does not grant publication approval.
+
+Both scripts/build.mts and the Next production-build configuration invoke the combined launch validator. After it passes, the public artifact can render the approved logo and hero; there is no conditional-rendering substitute for approval or access control.
+
+The validator inventories **all** public files. Permitted paths are the required site assets, gallery source/poster/caption records, the two local fonts and their licences, and empty .gitkeep markers. Symbolic links and other files block release. The font/licence paths are reviewed technical assets, not business publication records. Keep credentials and confidential documents outside public regardless of this gate.
+
+### Release-input procedure
+
+1. Keep private approval evidence outside Git, public and deployment inputs. Use access protection for confidential previews; noindex is not access control.
+2. Obtain written approvals for the exact page/record/site-asset fingerprints and the release Git revision.
+3. Prepare reviewed deployment inputs containing only approved served media plus the documented technical assets. `.vercelignore` excludes retained `public/brand/logo.png` and `public/media/hero/background.mp4`, as well as existing private-document exclusions. These source masters remain untouched in the working copy.
+4. Verify exclusions for the actual deployment mechanism. If a Git/hosting workflow still includes source masters, the inventory validator deliberately rejects the build. With user approval, prepare a separate clean release checkout/package that omits source masters from its public inputs, or relocate them to approved private storage before that release. Do not silently delete originals or bypass the validator.
+5. Re-run check:launch in those actual inputs, then use the existing authorized build:vercel procedure. Never treat a successful local QA build as release authorization. Verify deployed URLs and access protection before sharing.
+
+This phase did not prepare, publish or test hosted deployment inputs. The current local tree intentionally retains originals, so its launch check remains blocked in addition to all outstanding content approvals.

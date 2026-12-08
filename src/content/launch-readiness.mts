@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { requiredSitePaths, sitePages, type SitePage } from "./pages.mts";
 import { calculatePublicationFingerprint } from "./publication-fingerprint.mts";
 import { publicationRecords, type PublicationRecords } from "./records.mts";
+import { siteAssets, getSiteAssetBlockers, getPublicInventoryBlockers, type SiteAssets } from "./site-assets.mts";
 
 type PublicationContent = Parameters<typeof calculatePublicationFingerprint>[1];
 
@@ -54,13 +55,20 @@ export function getLaunchBlockers({
   records = publicationRecords,
   appDirectory = "src/app",
   mediaDirectory = "public/media",
+  assets = siteAssets,
+  publicDirectory = "public",
 }: {
   pages?: Readonly<Record<string, SitePage>>;
   records?: PublicationRecords;
   appDirectory?: string;
   mediaDirectory?: string;
+  assets?: SiteAssets;
+  publicDirectory?: string;
 } = {}): string[] {
-  const blockers: string[] = [];
+  const blockers: string[] = [
+    ...getSiteAssetBlockers(assets, publicDirectory),
+    ...getPublicInventoryBlockers(assets, records, publicDirectory),
+  ];
   const appPages = new Set<string>();
   for (const pathname of findAppPages(appDirectory)) {
     if (!staticPagePattern.test(pathname) || !Object.hasOwn(pages, pathname)) {

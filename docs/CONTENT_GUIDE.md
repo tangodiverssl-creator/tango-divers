@@ -2,7 +2,7 @@
 
 ## Business details
 
-Update [business.mts](../src/config/business.mts) after the business confirms a change. Store the phone and WhatsApp numbers in international format. The enquiry builder derives the digits used in `wa.me` links. Set unavailable links, address, hours and logo to `null`. Social link rendering should use `availableSocialLinks`, which only returns configured, valid HTTPS destinations.
+Update [business.mts](../src/config/business.mts) after the business confirms a change. Store the phone and WhatsApp numbers in international format. The enquiry builder derives the digits used in `wa.me` links. Set unavailable links, address and hours to `null`. Social link rendering should use `availableSocialLinks`, which only returns configured, valid HTTPS destinations.
 
 Use the [WhatsApp enquiry utility](../src/lib/whatsapp.mts) with the display name of the selected package or dive site. A website link opens WhatsApp with a prepared message. Sending it is the visitor's choice. Keep messages free of visitor details. [WhatsApp click-to-chat documentation](https://faq.whatsapp.com/5913398998672934/)
 
@@ -29,16 +29,17 @@ Only add prices, site coordinates, depths, restrictions and difficulty ratings t
 
 Place licensed, publication-approved assets under `public/media/`. Use descriptive filenames and `/media/` paths in typed records. Keep private drafts, raw assets and license evidence in approved private storage. Check attribution requirements before publication.
 
-When replacing a photo, update its media record and the alt text if the subject changes. A replacement at the same path still changes the fingerprint and requires renewed approval. Prepare responsive image dimensions, video posters and captions or transcripts as appropriate. Keep media URLs and associated slugs stable where possible. Review existing references before removing an old asset. Hero-specific media checks, map-required coordinates, and accessibility and content completeness rules for final layouts are release checklist items for those features.
+When replacing a photo, update its media record and the alt text if the subject changes. A replacement at the same path still changes the fingerprint and requires renewed approval. Prepare responsive image dimensions, video posters and captions or transcripts as appropriate. Keep media URLs and associated slugs stable where possible. Review existing references before removing an old asset. Brand/hero fingerprints and public-file inventory checks are enforced now; map-required coordinates and final content completeness remain future release checks.
 
 ## Phase 02 media layout
 
 ```text
 public/
-  brand/logo.png
+  brand/logo.png       # preserved source master
+  brand/logo.webp      # presentation derivative
   media/
     hero/
-      background-desk.mp4
+      background-desktop.mp4
       background-mobile.mp4
       background-poster.webp
       background-poster-mobile.webp
@@ -61,10 +62,28 @@ public/
     inter/inter-latin-wght-normal.woff2 + LICENSE
 ```
 
-These five logo/hero filenames are reserved, not supplied files. All are missing as of Phase 02; dimensions, duration, encoding and sizes cannot yet be reported. No replacement photos or videos were downloaded. Empty leaf directories contain .gitkeep; remove that marker when a directory gains a real tracked file. Parent directories need no marker. Fonts are real vendored assets, not placeholders.
+All logo/hero assets are supplied. The accepted filename is background-desktop.mp4. Preserve original media; do not rename or recompress hero assets. Empty leaf directories retain .gitkeep; the redundant markers in populated brand and hero directories have been removed. No original was deleted or moved.
 
-The client manually supplies logo and hero media at exactly these paths. Do not rename, overwrite, delete, recompress or otherwise modify supplied assets. Inspect dimensions, file size, codecs, rights and suitability after supply. Rebuild to refresh server-rendered asset availability. Missing logo uses text with reserved dimensions; missing hero media uses the solid dark placeholder without failed requests. Keep unapproved confidential assets in private storage: public/ serves files directly regardless of component visibility. The reference status remains draft until separately verified; technical design approval is not written publication approval.
+Central configuration uses logo.webp and the four supplied hero files. Draft assets remain available for authorized local/QA review. Missing logo falls back to the wordmark; missing video leaves its poster; missing all media leaves the dark section. Rebuild after replacements. Everything under public/ is directly accessible, so never put confidential drafts there. Read the release-input procedure in ARCHITECTURE.md.
 
 Local font inventory: Manrope Latin variable WOFF2, 24,532 bytes, SHA-256 8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e. Inter Latin variable WOFF2, 48,256 bytes, SHA-256 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62. Both retain their unmodified Fontsource package OFL licences; sources and versions are recorded in DESIGN_SYSTEM.md. Font updates require review of provenance, licence and layout metrics.
 
 The legacy businessConfig.logoPath remains null for compatibility; the global shell uses the centralized media reference. Do not maintain a second active logo URL there.
+
+## Current media inventory and approvals
+
+| Asset | Bytes | Dimensions | Encoding |
+| --- | ---: | --- | --- |
+| brand/logo.png | 2,519,658 | 1254 x 1254 | Original sRGB RGBA PNG, preserved |
+| brand/logo.webp | 188,252 | 384 x 384 | Lossless VP8L WebP with alpha, preserved existing derivative |
+| hero/background-desktop.mp4 | 1,718,946 | 1600 x 814 | H.264, 24fps, 7.833s, no audio |
+| hero/background-mobile.mp4 | 656,560 | 486 x 860 | H.264, 24fps, 7.833s, no audio |
+| hero/background-poster.webp | 57,144 | 1440 x 732 | WebP |
+| hero/background-poster-mobile.webp | 25,942 | 486 x 860 | WebP |
+| hero/background.mp4 | 5,598,316 | 1920 x 1080 | Unused source, H.264 24fps with audio; preserved |
+
+Video playback was activated during the Phase 02 media follow-up. The unused background.mp4 has no application/configuration/content reference. Moving it outside public is recommended but requires approval; it was not moved. Source PNG and original video are excluded by .vercelignore and rejected by the release inventory if still present in production inputs.
+
+Generate `npm.cmd run content:fingerprint -- siteAssets/logo`, and likewise siteAssets/desktopVideo, siteAssets/mobileVideo, siteAssets/desktopPoster and siteAssets/mobilePoster. Record written evidence privately. In config/media.mts set the matching asset approval to approved only after receiving written permission, with approvalReference and revisionFingerprint. All five are currently draft. A path or byte change invalidates the fingerprint; a verified status is not sufficient for publication. The optimized logo requires its own approval, not merely approval of the original PNG.
+
+The existing WebP is 92.53% smaller than the PNG and provides more than 3x the largest 112px display size. Both preserve transparency and square proportions. Its origin/settings were not fabricated: it already existed at Phase 02B entry and was retained after format, visual and pixel comparison. PNG and hero originals remain unchanged.

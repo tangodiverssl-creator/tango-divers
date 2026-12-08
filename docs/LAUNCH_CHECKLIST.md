@@ -32,10 +32,17 @@ The checked-in foundation has ten draft pages and empty required collections for
 
 ## Phase 02 follow-up checks (not launch approval)
 
-- [ ] Supply original logo and both hero videos/posters under the exact documented filenames; inspect dimensions, codecs, file sizes and rights.
+- [ ] Confirm rights and written approval for supplied logo/hero assets; dimensions and encoding are inventoried in CONTENT_GUIDE.md.
 - [ ] Review logo clarity/proportions and colours with the actual logo at all target widths.
-- [ ] Bind brand and hero asset bytes to written publication approval before enabling them in public builds; same-path replacement must invalidate approval.
+- [ ] Obtain written approvals for all five enforced siteAssets fingerprints; validate current bytes and paths.
 - [ ] Review shared footer copy/contact details and final navigation as part of release revision approval.
-- [ ] In Phase 03, verify poster-first responsive selection, single video download, autoplay failure, pause/resume and reduced-motion behaviour.
+- [ ] Recheck existing responsive playback after final media/content changes: poster fallback, single video download, autoplay failure, pause/resume and reduced motion.
 - [ ] Verify contrast over actual photos/video and test screen readers, zoom and target browsers/devices.
 - [ ] Re-run QA after supplied assets or final content change; Phase 02 checks are documented in PHASE_02_QA.md.
+
+- [ ] Verify actual production public inputs exclude logo.png and unused background.mp4 source masters; the strict inventory gate must pass without bypasses.
+- [ ] Review before/after Phase 02B brand screenshots and approve the visual correction.
+- [ ] Verify Node 24 in a newly opened VS Code terminal using README instructions.
+- [ ] Obtain the original proposal privately before claiming a new proposal audit.
+
+Phase 02B local checks do not complete these launch approvals or hosted verification requirements.

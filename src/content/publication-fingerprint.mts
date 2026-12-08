@@ -6,9 +6,9 @@ import type { PublicationRecords } from "./records.mts";
 
 type PublicationContent = SitePage | PublicationRecords[keyof PublicationRecords][number];
 
-function mediaFileFingerprint(mediaPath: string, mediaDirectory: string): string {
-  const segments = mediaPath.slice("/media/".length).split("/");
-  if (!mediaPath.startsWith("/media/") || segments.some((segment) => !/^[a-z\d][a-z\d._-]*$/i.test(segment))) {
+export function mediaFileFingerprint(mediaPath: string, mediaDirectory: string, prefix = "/media/"): string {
+  const segments = mediaPath.slice(prefix.length).split("/");
+  if (!mediaPath.startsWith(prefix) || segments.some((segment) => !/^[a-z\d][a-z\d._-]*$/i.test(segment))) {
     throw new Error(`Invalid local media path: ${mediaPath}.`);
   }
 

@@ -1,6 +1,6 @@
 # Tango Divers project specification
 
-The approved website proposal and root [AGENTS.md](../AGENTS.md) define scope. The proposal in the local working copy was reviewed for Phase 01. Keep the agreement in private project storage and use this summary for day-to-day implementation.
+The approved website proposal and root [AGENTS.md](../AGENTS.md) define scope. The Phase 01 documentation records an earlier proposal review. The original proposal is currently absent; no fresh comparison is claimed. Request it through private project storage if a future scope decision requires the original. Keep the agreement in private project storage and use this summary for day-to-day implementation.
 
 ## Approved requirements
 
@@ -40,4 +40,4 @@ The approval gate verifies current content fingerprints, registered routes, requ
 
 The user approved the cinematic hybrid direction: dark underwater hero, light editorial sections, selected dark photographic sections, transparent-to-navy homepage header, Manrope headings, Inter body/interface text, original logo and separate desktop/mobile videos. This supersedes the Phase 01 statement that those visual choices remain open.
 
-Phase 02 implements media directories/references, local licensed fonts, semantic design tokens, global layout/navigation/footer and small shared controls. Existing ten routes retain draft content and approval requirements. A minimal dark homepage placeholder demonstrates navigation only. Final homepage, cinematic video playback, map and feature-page development remain outside this phase. Original logo and all four hero assets are awaiting client supply. Technical acceptance does not authorize deployment or content publication.
+Phase 02 implements media directories/references, local licensed fonts, semantic design tokens, global layout/navigation/footer and small shared controls. Existing ten routes retain draft content and approval requirements. The original logo and all four hero assets are supplied. Responsive background playback was activated during the explicitly requested Phase 02 media follow-up. Phase 02B corrects contrast, brand presentation, typography and media publication validation. Final homepage content, map and feature-page development remain outside this phase. Technical acceptance does not authorize deployment or content publication.

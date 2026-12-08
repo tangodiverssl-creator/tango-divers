@@ -28,3 +28,8 @@ node_modules/
 /logs/
 /tmp/
 /temp/
+
+# Retained source masters are not publication assets. Release inventory checks
+# also fail closed if a deployment mechanism includes these despite exclusions.
+/public/brand/logo.png
+/public/media/hero/background.mp4

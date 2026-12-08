@@ -152,7 +152,7 @@ Tripadvisor: Pending
 Google Maps: Pending
 Exact address: Pending
 Business hours: Pending
-Original logo: Pending
+Original logo: Supplied; publication approval pending
 
 Do not invent missing business information.
 Hide unavailable social links.
@@ -387,6 +387,16 @@ appropriate verification.
 
 ## Approved Phase 02 direction and boundaries
 
-Use the cinematic hybrid direction, approved ocean palette, Manrope headings and Inter body/interface fonts. Preserve local font licences. Centralize media references in src/config/media.mts and navigation in src/config/navigation.mts. Exact user filenames: public/brand/logo.png and public/media/hero/background-desk.mp4, background-mobile.mp4, background-poster.webp, background-poster-mobile.webp. Never rename, overwrite, delete or automatically transform supplied assets. File presence does not grant publication approval.
+Use the cinematic hybrid direction, approved ocean palette, Manrope headings and Inter body/interface fonts. Preserve local font licences. Centralize media references in src/config/media.mts and navigation in src/config/navigation.mts. Exact user filenames: public/brand/logo.png and public/media/hero/background-desktop.mp4, background-mobile.mp4, background-poster.webp, background-poster-mobile.webp. Never rename, overwrite, delete or automatically transform supplied assets. File presence does not grant publication approval.
 
-Phase 02 adds the global shell and a plain dark homepage presentation only. Do not implement final homepage content or video playback until Phase 03 is explicitly authorized. Preserve all Phase 01B release gates. See docs/DESIGN_SYSTEM.md and docs/CONTENT_GUIDE.md for layout and media conventions.
+Phase 02 provides the global shell and draft homepage content. Responsive background playback was explicitly activated during the Phase 02 media follow-up. Phase 02B refines contrast, brand presentation and asset approval safeguards; it does not authorize the complete Phase 03 homepage. Preserve all Phase 01B release gates. See docs/DESIGN_SYSTEM.md and docs/CONTENT_GUIDE.md.
+
+User follow-up authorizes connecting the supplied homepage background videos and posters for local/QA review. Preserve the supplied background-desktop.mp4 filename. This exception does not authorize other Phase 03 content or production publication.
+
+## Phase 02B media and release requirements
+
+Retain the original logo.png unchanged. The authorized logo.webp derivative is used for presentation with a separate Manrope wordmark. Required logo and hero publication approvals live in src/config/media.mts; generate siteAssets/<name> fingerprints using the existing content:fingerprint command. Byte or path changes invalidate approvals. Do not approve assets automatically.
+
+Keep confidential media outside public/. Public release checks reject unregistered public files and symbolic links. Source masters logo.png and media/hero/background.mp4 remain preserved locally and are excluded in .vercelignore; verify actual deployment inputs before release. Never bypass the inventory gate to deploy these originals. Obtain approval before moving or deleting original files. Noindex and conditional rendering do not restrict direct asset access.
+
+The original website proposal is absent from the current workspace. Use the recorded project scope for this phase; obtain the original privately when a fresh proposal comparison is required.

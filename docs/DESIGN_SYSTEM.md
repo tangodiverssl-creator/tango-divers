@@ -2,7 +2,7 @@
 
 ## Approved direction
 
-Cinematic hybrid: immersive dark underwater homepage presentation, clean light editorial sections and selected dark photographic sections. Manrope headings and Inter body/interface text. Original logo only; gold stays primarily in the logo. Phase 02 provides a solid deep-marine homepage placeholder; photography, final homepage composition and video playback are deferred to Phase 03.
+Cinematic hybrid: immersive dark underwater homepage presentation, clean light editorial sections and selected dark photographic sections. Manrope headings and Inter body/interface text. Original logo only; gold stays primarily in the logo. Responsive video was activated during the Phase 02 media follow-up. Draft content remains; final homepage composition is deferred to Phase 03.
 
 ## Tokens and typography
 
@@ -27,10 +27,16 @@ Local Latin normal variable fonts use `next/font/local`, swap and adjusted fallb
 
 Six destinations follow the approved order in `src/config/navigation.mts`. Desktop navigation starts at 1280px; below that a native modal dialog supplies mobile navigation, initial focus, inert background, explicit Tab cycling, Escape dismissal, focus restoration and body scroll locking. Selecting a link or resizing to desktop closes it. Active navigation uses `aria-current="page"` and a cyan underline.
 
-The homepage header is transparent over a solid dark area, becoming navy after 48px of scroll. Interior headers are navy immediately. Fixed dimensions prevent header shifts. Future imagery must retain a contrast-protecting scrim beneath transparent navigation. Footer columns change at 768 and 1024px. Contact addresses wrap without overflow.
+The homepage header uses a translucent 72% navy surface over the video, becoming solid navy after 48px of scroll. Interior headers are navy immediately. Fixed dimensions prevent header shifts. The 20% global navy overlay preserves light rays; a localized 76% navy hero-copy surface protects heading/supporting text. The draft notice has an opaque navy background and remains visible. Footer columns change at 768 and 1024px. Contact addresses wrap without overflow.
 
 Shared UI is limited to ActionLink (primary/secondary/text variants), IconButton and Container. Links navigate; buttons act. Controls are 48px, primary links at least 44px high. Footer legal links retain draft labels. The server-rendered root layout passes the server Brand into the interactive header; the footer and route content remain Server Components.
 
 ## Accessibility review
 
-Maintain WCAG 2.2 AA contrast, semantic landmarks, one page h1, visible focus, skip navigation and logical keyboard order. No animation is essential. Test 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920px, including short viewports, zoom, menu dismissal and route changes. Original logo clarity and photographic contrast require supplied media before sign-off. Automated checks do not establish full WCAG conformance.
+Maintain WCAG 2.2 AA contrast, semantic landmarks, one page h1, visible focus, skip navigation and logical keyboard order. No animation is essential. Test 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920px, including short viewports, zoom, menu dismissal and route changes. Phase 02B checks cover supplied media; final visual approval and cross-browser/assistive-technology review remain outstanding. Automated checks do not establish full WCAG conformance.
+
+## Phase 02B brand and contrast
+
+Use original artwork through the existing 384px transparent logo.webp derivative. Header emblem sizes: mobile 48px, desktop 60px; footer 112px. A separate uppercase Manrope wordmark supplies a readable business name. The image alt is empty and the enclosing link has one accessible name. Header height remains 88px. Mobile navigation links use Inter; footer section headings use Manrope.
+
+The global hero overlay is rgba(4,19,33,.2), hero copy rgba(4,19,33,.76), header rgba(4,19,33,.72), and draft notice opaque #041321. This localized protection keeps the ocean visible. White-frame conservative contrast bounds: hero text 9.95:1; navigation 8.84:1; notice 9.78:1; cyan header focus 5.03:1; menu border 4.89:1. CTA navy-on-cyan is 10.07:1. Pause control text on navy is 17.68:1; its cyan focus outline is backed by a navy halo. These analytical bounds and frame samples do not establish complete WCAG conformance. See PHASE_02_QA.md for scope and limitations.

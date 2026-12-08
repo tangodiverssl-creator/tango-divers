@@ -1,6 +1,6 @@
 # Tango Divers
 
-The Phase 01B foundation for the Tango Divers website in Tangalle, Sri Lanka. The ten routes show development placeholders. A public release requires both authorization for the exact Git revision and current written content approvals.
+The Phase 02B implementation for the Tango Divers website in Tangalle, Sri Lanka. The ten routes show development placeholders. A public release requires both authorization for the exact Git revision and current written content approvals.
 
 ## Run locally
 
@@ -43,6 +43,35 @@ Use deployment access protection before sharing a confidential preview. The inde
 
 ## Phase 02 global shell
 
-The approved visual system now includes locally hosted Manrope and Inter, a responsive header, accessible modal mobile navigation and a shared footer. The homepage is a dark development placeholder; cinematic hero playback remains deferred. No new application dependencies were added. See [design system](docs/DESIGN_SYSTEM.md), [media conventions](docs/CONTENT_GUIDE.md#phase-02-media-layout) and [QA report](docs/PHASE_02_QA.md).
+The approved visual system now includes locally hosted Manrope and Inter, a responsive header, accessible modal mobile navigation and a shared footer. The homepage retains draft copy over responsive video activated during the Phase 02 media follow-up. Phase 02B adds localized contrast protection, an emblem/wordmark and media approvals. No new application dependencies were added. See [design system](docs/DESIGN_SYSTEM.md), [media conventions](docs/CONTENT_GUIDE.md#phase-02-media-layout) and [QA report](docs/PHASE_02_QA.md).
 
-All five client logo/hero assets are currently missing. Text branding and a solid dark presentation avoid broken media requests. Add only files intended for public preview: everything under public/ is directly accessible, even if no component references it. Supply private review material outside public/.
+The original logo and all four hero assets are supplied; logo.webp is the presentation derivative. Missing media is omitted without broken requests. Add only files intended for public preview: everything under public/ is directly accessible, even if no component references it. Supply private review material outside public/.
+
+## Select Node 24 in VS Code on this Windows machine
+
+The machine default was Node 26.13.1. QA uses the existing Node 24.22.1 installation at `C:\Users\sachi\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin`. No machine-wide runtime or VS Code settings were changed by Phase 02B.
+
+For the current PowerShell terminal:
+
+```powershell
+$env:Path = 'C:\Users\sachi\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin;' + $env:Path
+node --version
+npm.cmd --version
+(Get-Command node).Source
+```
+
+To make Node 24 the normal VS Code integrated-terminal choice, open **Preferences: Open User Settings (JSON)** and merge the following setting, preserving existing terminal environment entries:
+
+```json
+{
+  "terminal.integrated.env.windows": {
+    "Path": "C:\\Users\\sachi\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin;${env:Path}"
+  }
+}
+```
+
+Close existing integrated terminals and create a new terminal. Run the three verification commands again; require `v24.` and the intended node.exe path. A shell profile or version manager can override PATH, so fix its selection if verification still shows Node 26. This cache path can change when the runtime is updated; a developer-managed Node 24 installation is preferable long-term. Installing or replacing system software requires separate authorization. Do not claim the default is corrected until a newly opened terminal verifies it.
+
+## Publication media
+
+`npm.cmd run content:fingerprint -- siteAssets/logo` produces a fingerprint, not an approval. Repeat for desktopVideo, mobileVideo, desktopPoster and mobilePoster, and obtain written approval. `npm.cmd run check:launch` currently rejects draft assets/pages and retained source masters in public/. See the release-input procedure in ARCHITECTURE.md. The original proposal is absent; no fresh review is claimed.

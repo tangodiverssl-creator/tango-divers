@@ -8,13 +8,15 @@ import { requiredSitePaths, type SitePage } from "../src/content/pages.mts";
 import { calculatePublicationFingerprint } from "../src/content/publication-fingerprint.mts";
 import type { PublicationRecords } from "../src/content/records.mts";
 import type { ContentApproval, DivePackage, DiveSite, GalleryMedia } from "../src/types/content.ts";
+import { siteAssets, calculateSiteAssetFingerprint, type SiteAssets } from "../src/content/site-assets.mts";
 
 function createApprovedFixture(testContext: TestContext) {
   const fixtureRoot = mkdtempSync(join(tmpdir(), "tango-content-test-"));
   testContext.after(() => rmSync(fixtureRoot, { recursive: true, force: true }));
   const appDirectory = join(fixtureRoot, "app");
-  const mediaDirectory = join(fixtureRoot, "media");
-  mkdirSync(mediaDirectory);
+  const publicDirectory = join(fixtureRoot, "public");
+  const mediaDirectory = join(publicDirectory, "media");
+  mkdirSync(mediaDirectory, { recursive: true });
   const filename = join(mediaDirectory, "fixture.png");
   writeFileSync(filename, "Fixture bytes for hashing.");
 
@@ -59,11 +61,61 @@ function createApprovedFixture(testContext: TestContext) {
     instructors: [],
     testimonials: [],
   };
-  return { pages, records, appDirectory, mediaDirectory, filename };
+  const assets = Object.fromEntries(Object.entries(siteAssets).map(([name, asset]) => {
+    const assetFile = join(publicDirectory, asset.source);
+    mkdirSync(join(assetFile, ".."), { recursive: true });
+    writeFileSync(assetFile, `Fixture ${name} bytes.`);
+    return [name, { ...asset, approval: {
+      status: "approved", approvalReference: "FIXTURE-ASSET-001",
+      revisionFingerprint: calculateSiteAssetFingerprint(name, asset, publicDirectory),
+    } }];
+  })) as SiteAssets;
+  return { pages, records, assets, publicDirectory, appDirectory, mediaDirectory, filename };
 }
 
 test("the expected routes and complete approved fixture pass publication checks", (testContext) => {
   assert.deepEqual(getLaunchBlockers(createApprovedFixture(testContext)), []);
+});
+
+test("every required brand and hero asset rejects edited bytes, missing files and draft approval", (testContext) => {
+  for (const [name, asset] of Object.entries(siteAssets)) {
+    const fixture = createApprovedFixture(testContext);
+    const assetFile = join(fixture.publicDirectory, asset.source);
+    writeFileSync(assetFile, "Changed media at the same URL.");
+    assert.ok(getLaunchBlockers(fixture).some((blocker) => blocker.includes(`siteAssets/${name} has a missing or stale`)));
+    rmSync(assetFile);
+    assert.ok(getLaunchBlockers(fixture).some((blocker) => blocker.includes(`siteAssets/${name}: Missing or inaccessible`)));
+    writeFileSync(assetFile, `Fixture ${name} bytes.`);
+    const assets = { ...fixture.assets, [name]: { ...asset, approval: { status: "draft" as const } } };
+    assert.ok(getLaunchBlockers({ ...fixture, assets }).some((blocker) => blocker.includes(`siteAssets/${name} requires written`)));
+  }
+});
+
+test("public release rejects unregistered source media and private documents", (testContext) => {
+  const fixture = createApprovedFixture(testContext);
+  writeFileSync(join(fixture.publicDirectory, "media", "background.mp4"), "Unused source video");
+  writeFileSync(join(fixture.publicDirectory, "private.pdf"), "Confidential fixture");
+  const blockers = getLaunchBlockers(fixture).join("\n");
+  assert.match(blockers, /\/media\/background.mp4 is not registered/);
+  assert.match(blockers, /\/private.pdf is not registered/);
+});
+
+test("missing registry entries and verified-only assets cannot authorize publication", (testContext) => {
+  const fixture = createApprovedFixture(testContext);
+  const incompleteAssets = Object.fromEntries(Object.entries(fixture.assets).filter(([name]) => name !== "mobilePoster")) as SiteAssets;
+  assert.ok(getLaunchBlockers({ ...fixture, assets: incompleteAssets }).some((blocker) => blocker.includes("siteAssets/mobilePoster is missing")));
+  const assets = { ...fixture.assets, logo: { ...fixture.assets.logo, approval: { status: "verified" as const, verificationReference: "VERIFIED-001" } } };
+  assert.ok(getLaunchBlockers({ ...fixture, assets }).some((blocker) => blocker.includes("siteAssets/logo requires written publication approval")));
+});
+
+test("site asset fingerprints include paths and reject traversal and invalid approval references", (testContext) => {
+  const fixture = createApprovedFixture(testContext);
+  assert.throws(() => calculateSiteAssetFingerprint("logo", { ...siteAssets.logo, source: "/brand/../private.pdf" }, fixture.publicDirectory), /Invalid local media path/);
+  const logo = fixture.assets.logo;
+  writeFileSync(join(fixture.publicDirectory, "brand", "renamed.webp"), "Fixture logo bytes.");
+  assert.notEqual(calculateSiteAssetFingerprint("logo", logo, fixture.publicDirectory), calculateSiteAssetFingerprint("logo", { ...logo, source: "/brand/renamed.webp" }, fixture.publicDirectory));
+  const assets = { ...fixture.assets, logo: { ...logo, approval: { status: "approved" as const, revisionFingerprint: calculateSiteAssetFingerprint("logo", logo, fixture.publicDirectory), approvalReference: " invalid " } } };
+  assert.ok(getLaunchBlockers({ ...fixture, assets }).some((blocker) => blocker.includes("siteAssets/logo needs a valid approval reference")));
 });
 
 test("an edited page or asset invalidates previous approval", (testContext) => {
