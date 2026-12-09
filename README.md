@@ -75,3 +75,7 @@ Close existing integrated terminals and create a new terminal. Run the three ver
 ## Publication media
 
 `npm.cmd run content:fingerprint -- siteAssets/logo` produces a fingerprint, not an approval. Repeat for desktopVideo, mobileVideo, desktopPoster and mobilePoster, and obtain written approval. `npm.cmd run check:launch` currently rejects draft assets/pages and retained source masters in public/. See the release-input procedure in ARCHITECTURE.md. The original proposal is absent; no fresh review is claimed.
+
+## Phase 04 package page
+
+`/dive-packages` now renders three clearly labelled illustrative records from `src/content/packages.mts`. The homepage previews share these records. Add verified offerings and actual photography through the catalog and fingerprint workflow in `docs/CONTENT_GUIDE.md`; current sample prices, locations and durations must not be treated as confirmed. The hero and package media replacement paths are in `src/config/media.mts`. Missing files use local QA fallbacks. Run the Node 24 checks and consult `docs/PHASE_04_QA.md` before proposing a checkpoint. No public release is authorized.

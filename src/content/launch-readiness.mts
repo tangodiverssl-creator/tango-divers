@@ -111,6 +111,7 @@ export function getLaunchBlockers({
     }
   }
 
+  const packageDisplayOrders = new Set<number>();
   for (const record of records.divePackages) {
     if (!record.name.trim() || !record.description.trim() ||
         !record.inclusions.length || record.inclusions.some((inclusion) => !inclusion.trim())) {
@@ -119,6 +120,45 @@ export function getLaunchBlockers({
     if (record.price?.kind === "fixed" &&
         (!Number.isFinite(record.price.amount) || record.price.amount < 0 || !/^[A-Z]{3}$/.test(record.price.currency))) {
       blockers.push(`divePackages/${record.slug} has an invalid fixed price or currency code.`);
+    }
+    for (const [audience, price, currency] of [
+      ["international", record.internationalPrice, "USD"],
+      ["local", record.localPrice, "LKR"],
+    ] as const) {
+      if (price?.kind === "fixed" &&
+          (!Number.isSafeInteger(price.amount) || price.amount < 0 || price.currency !== currency)) {
+        blockers.push(`divePackages/${record.slug} has an invalid ${audience} price.`);
+      }
+    }
+    if (record.experienceDurationMinutes !== undefined &&
+        (!Number.isSafeInteger(record.experienceDurationMinutes) || record.experienceDurationMinutes <= 0)) {
+      blockers.push(`divePackages/${record.slug} has an invalid total experience duration.`);
+    }
+    if (record.underwaterDurationMinutes !== undefined &&
+        (!Number.isSafeInteger(record.underwaterDurationMinutes) || record.underwaterDurationMinutes <= 0 ||
+         (record.experienceDurationMinutes !== undefined && record.underwaterDurationMinutes > record.experienceDurationMinutes))) {
+      blockers.push(`divePackages/${record.slug} has an invalid underwater duration.`);
+    }
+    if (record.depthMetres && (!Number.isFinite(record.depthMetres.min) || record.depthMetres.min < 0 ||
+        !Number.isFinite(record.depthMetres.max) || record.depthMetres.max < record.depthMetres.min)) {
+      blockers.push(`divePackages/${record.slug} has an invalid depth range.`);
+    }
+    for (const [field, count] of [["dive count", record.diveCount], ["location count", record.locationCount], ["display order", record.displayOrder]] as const) {
+      if (count !== undefined && (!Number.isSafeInteger(count) || count <= 0)) blockers.push(`divePackages/${record.slug} has an invalid ${field}.`);
+    }
+    if (record.specialLocations?.some((location) => !location.name.trim() || location.status !== "verified")) {
+      blockers.push(`divePackages/${record.slug} has unverified or blank special locations.`);
+    }
+    if (record.specialLocations && record.locationCount !== undefined && record.specialLocations.length !== record.locationCount) {
+      blockers.push(`divePackages/${record.slug} location count does not match its locations.`);
+    }
+    if (record.mediaSlugs.length === 0) blockers.push(`divePackages/${record.slug} requires a cover media reference.`);
+    for (const mediaSlug of record.mediaSlugs) {
+      if (mediaBySlug.get(mediaSlug)?.kind !== "photo") blockers.push(`divePackages/${record.slug} requires a registered photo for ${mediaSlug}.`);
+    }
+    if (record.displayOrder !== undefined) {
+      if (packageDisplayOrders.has(record.displayOrder)) blockers.push(`divePackages/${record.slug} has a duplicate display order.`);
+      packageDisplayOrders.add(record.displayOrder);
     }
   }
   for (const record of records.diveSites) {

@@ -37,3 +37,17 @@ export const homepageMedia = {
   "gallery-05": "/media/gallery/photos/gallery-05.webp",
   "home-enquiry": "/media/home/enquiry-background.webp",
 } as const;
+
+export const packageMedia = {
+  "hero-desktop": "/media/packages/hero/packages-hero.webp",
+  "hero-mobile": "/media/packages/hero/packages-hero-mobile.webp",
+  "discover-scuba-cover": "/media/packages/discover-scuba/cover.webp",
+  "discover-scuba-dive-01": "/media/packages/discover-scuba/dive-01.webp",
+  "discover-scuba-dive-02": "/media/packages/discover-scuba/dive-02.webp",
+  "reef-explorer-cover": "/media/packages/reef-explorer/cover.webp",
+  "reef-explorer-dive-01": "/media/packages/reef-explorer/dive-01.webp",
+  "reef-explorer-dive-02": "/media/packages/reef-explorer/dive-02.webp",
+  "ultimate-ocean-cover": "/media/packages/ultimate-ocean/cover.webp",
+  "ultimate-ocean-dive-01": "/media/packages/ultimate-ocean/dive-01.webp",
+  "ultimate-ocean-dive-02": "/media/packages/ultimate-ocean/dive-02.webp",
+} as const satisfies Record<string, `/media/${string}`>;

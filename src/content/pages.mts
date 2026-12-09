@@ -1,6 +1,7 @@
 import { businessConfig } from "../config/business.mts";
 import type { ContentApproval } from "../types/content.ts";
 import { homepageContent, type HomepageContent } from "./homepage.mts";
+import { packagesPageContent } from "./packages.mts";
 
 export interface SitePage {
   readonly title: string;
@@ -8,6 +9,7 @@ export interface SitePage {
   readonly paragraphs: readonly string[];
   readonly approval: ContentApproval;
   readonly homepage?: HomepageContent;
+  readonly packagesPage?: typeof packagesPageContent;
 }
 
 export const requiredSitePaths = [
@@ -24,9 +26,10 @@ export const sitePages = {
     approval: { status: "draft" },
   },
   "/dive-packages": {
-    title: "Dive Packages",
-    description: `Find out about dive packages and how to enquire with ${businessConfig.name}.`,
-    paragraphs: ["Dive package details will be added after client approval."],
+    title: "Dive Packages in Tangalle, Sri Lanka",
+    description: "Explore sample diving experiences near Tangalle and enquire with Tango Divers for current details and pricing.",
+    paragraphs: [packagesPageContent.heroDescription],
+    packagesPage: packagesPageContent,
     approval: { status: "draft" },
   },
   "/explore-dive-sites": {

@@ -60,3 +60,14 @@ Phase 02B local checks do not complete these launch approvals or hosted verifica
 - [ ] Obtain the missing original proposal privately before a fresh proposal comparison.
 
 Local nine-width Chrome checks, release-gate regression checks and Node 24 command results are recorded in PHASE_03_QA.md. They do not mark production publication or legal review complete.
+
+## Phase 04 launch follow-up (open)
+
+- [ ] Replace all three illustrative package records with verified offerings or remove any unavailable offering; confirm total versus actual underwater durations, dive count, locations, inclusions, exclusions, eligibility and certification terms.
+- [ ] Confirm both independent prices, pricing unit and the policy/legality for local pricing; approve each current revision.
+- [ ] Supply licensed hero/cover/additional package photos, factual alt text, and written media approvals. Inspect responsive crops.
+- [ ] Approve `/dive-packages` copy and metadata and update homepage featured slugs if offerings change.
+- [ ] Re-run package anchor, disclosure, WhatsApp and nine-width browser checks with final content and images.
+- [ ] Verify real deployment inputs, private preview access protection, release Git revision, legal policies and the remaining Phase 03 blockers.
+
+The current sample records deliberately fail the launch gate. Phase 04 local QA does not authorize publication.

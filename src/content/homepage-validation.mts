@@ -20,6 +20,7 @@ export function getHomepageBlockers(homepage: HomepageContent | undefined, recor
   for (const slug of homepage.experiences.slugs) {
     const experience = records.divePackages.find((record) => record.slug === slug);
     if (!experience) blockers.push(`Homepage references missing dive package ${slug}.`);
+    else if (experience.featuredOnHomepage === false) blockers.push(`Homepage package ${slug} is not marked for featuring.`);
     else if (!experience.mediaSlugs.length) blockers.push(`Homepage package ${slug} requires a photo.`);
     else requirePhoto(experience.mediaSlugs[0]);
   }

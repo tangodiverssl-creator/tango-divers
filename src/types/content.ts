@@ -35,7 +35,27 @@ export interface DivePackage extends ContentRecord {
     | { readonly kind: "fixed"; readonly amount: number; readonly currency: string }
     | { readonly kind: "on-request" };
   readonly mediaSlugs: readonly string[];
+  readonly detailedDescription?: string;
+  readonly experienceCategory?: string;
+  readonly experienceDurationMinutes?: number;
+  readonly underwaterDurationMinutes?: number;
+  readonly depthMetres?: { readonly min: number; readonly max: number };
+  readonly diveCount?: number;
+  readonly locationCount?: number;
+  readonly specialLocations?: readonly { readonly name: string; readonly status: "illustrative" | "verified" }[];
+  readonly internationalPrice?: PackagePrice;
+  readonly localPrice?: PackagePrice;
+  readonly pricingUnit?: "person";
+  readonly exclusions?: readonly string[];
+  readonly certificationRequirements?: string;
+  readonly importantInformation?: string;
+  readonly featuredOnHomepage?: boolean;
+  readonly displayOrder?: number;
 }
+
+export type PackagePrice =
+  | { readonly kind: "fixed"; readonly amount: number; readonly currency: "USD" | "LKR" }
+  | { readonly kind: "on-request" };
 
 export interface DiveSite extends ContentRecord {
   readonly name: string;

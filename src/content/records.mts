@@ -1,4 +1,6 @@
 import { homepageFrequentlyAskedQuestions } from "./homepage.mts";
+import { sampleDivePackages } from "./packages.mts";
+import { packageMedia } from "../config/media.mts";
 import type {
   CustomerTestimonial,
   DivePackage,
@@ -19,9 +21,13 @@ export type PublicationRecords = {
 
 // Add real client records here after verification and written publication approval.
 export const publicationRecords: PublicationRecords = {
-  divePackages: [],
+  divePackages: sampleDivePackages,
   diveSites: [],
-  galleryMedia: [],
+  galleryMedia: Object.entries(packageMedia).map(([slug, source]) => ({
+    kind: "photo" as const, slug, source, title: `Pending package photograph: ${slug}`,
+    alt: "Package photograph pending verified description", demonstration: true,
+    approval: { status: "draft" as const },
+  })),
   faqs: homepageFrequentlyAskedQuestions,
   instructors: [],
   testimonials: [],
