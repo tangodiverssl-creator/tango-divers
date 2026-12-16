@@ -1,0 +1,56 @@
+{
+  "dataset": "OpenStreetMap bounded Tangalle vector extract",
+  "sourceUrl": "https://overpass-api.de/api/interpreter",
+  "sourceTimestampUtc": "2026-12-12T08:13:44Z",
+  "bounds": {
+    "south": 5.98,
+    "west": 80.74,
+    "north": 6.095,
+    "east": 80.92
+  },
+  "license": "ODbL-1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "processing": {
+    "coastline": "clip source ways; polygonize with region boundary; choose polygon containing sourced Tangalle town node; topology-preserving simplify 0.000045 degrees",
+    "roads": "clip; select primary/secondary/tertiary and named residential/unclassified; topology-preserving simplify 0.000055 degrees",
+    "coordinates": "WGS84 GeoJSON [longitude, latitude]"
+  },
+  "demonstrationMarkers": [
+    {
+      "slug": "shallow-coral-reef",
+      "latitude": 5.992301,
+      "longitude": 80.755,
+      "status": "illustrative-unverified"
+    },
+    {
+      "slug": "rocky-reef",
+      "latitude": 5.999981,
+      "longitude": 80.784,
+      "status": "illustrative-unverified"
+    },
+    {
+      "slug": "deep-ocean-site",
+      "latitude": 6.019687,
+      "longitude": 80.814,
+      "status": "illustrative-unverified"
+    },
+    {
+      "slug": "turtle-reef",
+      "latitude": 6.023712,
+      "longitude": 80.843,
+      "status": "illustrative-unverified"
+    },
+    {
+      "slug": "coral-garden",
+      "latitude": 6.033597,
+      "longitude": 80.872,
+      "status": "illustrative-unverified"
+    },
+    {
+      "slug": "ocean-pinnacle",
+      "latitude": 6.037163,
+      "longitude": 80.904,
+      "status": "illustrative-unverified"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { calculatePublicationFingerprint } from "./publication-fingerprint.mts";
 import { publicationRecords, type PublicationRecords } from "./records.mts";
 import { getHomepageBlockers } from "./homepage-validation.mts";
 import { siteAssets, getSiteAssetBlockers, getPublicInventoryBlockers, type SiteAssets } from "./site-assets.mts";
+import { getLocalMapBlockers } from "../config/map-provider.mts";
 
 type PublicationContent = Parameters<typeof calculatePublicationFingerprint>[1];
 
@@ -70,6 +71,7 @@ export function getLaunchBlockers({
     ...getSiteAssetBlockers(assets, publicDirectory),
     ...getPublicInventoryBlockers(assets, records, publicDirectory),
     ...getHomepageBlockers(pages["/"]?.homepage, records),
+    ...(pages["/explore-dive-sites"]?.diveSitesPage ? getLocalMapBlockers(undefined, publicDirectory) : []),
   ];
   const appPages = new Set<string>();
   for (const pathname of findAppPages(appDirectory)) {
@@ -161,6 +163,7 @@ export function getLaunchBlockers({
       packageDisplayOrders.add(record.displayOrder);
     }
   }
+  const siteIds = new Set<string>();
   for (const record of records.diveSites) {
     if (!record.name.trim() || !record.description.trim()) {
       blockers.push(`diveSites/${record.slug} requires a name and description.`);
@@ -170,11 +173,21 @@ export function getLaunchBlockers({
         Math.abs(record.coordinates.longitude) > 180)) {
       blockers.push(`diveSites/${record.slug} has invalid coordinate ranges.`);
     }
+    if (record.id) {
+      if (siteIds.has(record.id)) blockers.push(`diveSites/${record.slug} has a duplicate ID.`);
+      siteIds.add(record.id);
+    } else blockers.push(`diveSites/${record.slug} requires a stable ID.`);
+    if (record.coordinateStatus !== "verified" || !record.coordinates) blockers.push(`diveSites/${record.slug} requires verified coordinates before publication.`);
+    if (record.schematicPosition && (!Number.isFinite(record.schematicPosition.x) || record.schematicPosition.x < 0 || record.schematicPosition.x > 100 || !Number.isFinite(record.schematicPosition.y) || record.schematicPosition.y < 0 || record.schematicPosition.y > 100)) blockers.push(`diveSites/${record.slug} has invalid schematic position.`);
     if (record.depthMetres && (!Number.isFinite(record.depthMetres.min) || record.depthMetres.min < 0 ||
         !Number.isFinite(record.depthMetres.max) || record.depthMetres.max < record.depthMetres.min)) {
       blockers.push(`diveSites/${record.slug} has an invalid depth range.`);
     }
+    if (record.videoMediaSlug && mediaBySlug.get(record.videoMediaSlug)?.kind !== "video") blockers.push(`diveSites/${record.slug} requires a registered video reference.`);
+    for (const packageSlug of record.relatedPackageSlugs ?? []) if (!records.divePackages.some((divePackage) => divePackage.slug === packageSlug)) blockers.push(`diveSites/${record.slug} references missing dive package ${packageSlug}.`);
+    if (!record.mediaSlugs.length || record.mediaSlugs.some((slug) => mediaBySlug.get(slug)?.kind !== "photo")) blockers.push(`diveSites/${record.slug} requires registered photographs.`);
   }
+  for (const divePackage of records.divePackages) for (const location of divePackage.specialLocations ?? []) if (location.siteSlug && !records.diveSites.some((site) => site.slug === location.siteSlug)) blockers.push(`divePackages/${divePackage.slug} references missing dive site ${location.siteSlug}.`);
   for (const [collectionName, collection] of [
     ["divePackages", records.divePackages], ["diveSites", records.diveSites],
   ] as const) {

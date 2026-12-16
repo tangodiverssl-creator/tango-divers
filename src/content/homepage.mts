@@ -6,7 +6,7 @@ export interface HomepageContent {
   readonly hero: { readonly heading: string; readonly description: string; readonly primaryLabel: string; readonly secondaryLabel: string };
   readonly introduction: { readonly heading: string; readonly description: string; readonly linkLabel: string; readonly mediaSlug: string };
   readonly experiences: { readonly heading: string; readonly description: string; readonly linkLabel: string; readonly previewLinkLabel: string; readonly draftLabel: string; readonly slugs: readonly string[] };
-  readonly explorer: { readonly heading: string; readonly description: string; readonly linkLabel: string; readonly mediaSlug: string };
+  readonly explorer: { readonly heading: string; readonly description: string; readonly linkLabel: string; readonly mediaSlug: string; readonly featuredSiteSlug?: string };
   readonly gallery: { readonly heading: string; readonly linkLabel: string; readonly mediaSlugs: readonly string[] };
   readonly reviews: { readonly heading: string };
   readonly faq: { readonly heading: string; readonly linkLabel: string; readonly slugs: readonly string[] };
@@ -17,7 +17,7 @@ export const homepageContent: HomepageContent = {
   hero: { heading: "Dive into the beauty of Tangalle.", description: "Leave the shore behind. Discover a different side of Sri Lanka, beneath the surface with Tango Divers.", primaryLabel: "Explore dive packages", secondaryLabel: "Plan your dive" },
   introduction: { heading: "A different world awaits beneath the surface.", description: "From the shores of Tangalle, look towards a different side of Sri Lanka. Talk to Tango Divers about the underwater experience you have in mind, whether you are curious about a first dive or planning to return beneath the waves.", linkLabel: "Meet Tango Divers", mediaSlug: "home-introduction" },
   experiences: { heading: "Find your next adventure.", description: "Start with a conversation about the kind of dive you would like to experience.", linkLabel: "Explore all dive packages", previewLinkLabel: "View package information", draftLabel: "Illustrative package · not a confirmed offering; sample prices require confirmation", slugs: ["discover-scuba", "reef-explorer"] },
-  explorer: { heading: "The ocean is waiting to be explored.", description: "A new perspective starts beneath the surface. Discover the dive-site explorer as verified locations become available.", linkLabel: "Explore dive sites", mediaSlug: "explorer-preview" },
+  explorer: { heading: "The ocean is waiting to be explored.", description: "A new perspective starts beneath the surface. Discover the dive-site explorer as verified locations become available.", linkLabel: "Explore dive sites", mediaSlug: "explorer-preview", featuredSiteSlug: "shallow-coral-reef" },
   gallery: { heading: "See life from another perspective.", linkLabel: "Explore the gallery", mediaSlugs: ["gallery-01", "gallery-02", "gallery-03", "gallery-04", "gallery-05"] },
   reviews: { heading: "Stories from beneath the waves." },
   faq: { heading: "Before you dive.", linkLabel: "Ask us on WhatsApp", slugs: ["previous-experience", "certification", "what-to-bring", "pricing", "conditions", "arranging-a-dive"] },

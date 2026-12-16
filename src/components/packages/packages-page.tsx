@@ -28,7 +28,7 @@ function PackagesHero() {
 }
 
 function PackageDetails({ divePackage }: { divePackage: DivePackage }) {
-  return <details className="package-details"><summary>{packagesPageContent.labels.details}</summary><div className="package-details-body">
+  return <details className="package-details"><summary><span className="package-details-show">{packagesPageContent.labels.details}</span><span className="package-details-hide">{packagesPageContent.labels.hideDetails}</span></summary><div className="package-details-body">
     <p>{divePackage.detailedDescription ?? divePackage.description}</p>
     {divePackage.specialLocations?.length ? <div><h3>{packagesPageContent.labels.specialLocations}</h3><ul>{divePackage.specialLocations.map((location) => <li key={location.name}>{location.name}{location.status === "illustrative" && ` (${packagesPageContent.labels.illustrativeLocation})`}</li>)}</ul></div> : null}
     {divePackage.underwaterDurationMinutes !== undefined && <p>Verified underwater duration: {divePackage.underwaterDurationMinutes} minutes</p>}

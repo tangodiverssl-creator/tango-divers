@@ -42,7 +42,7 @@ export interface DivePackage extends ContentRecord {
   readonly depthMetres?: { readonly min: number; readonly max: number };
   readonly diveCount?: number;
   readonly locationCount?: number;
-  readonly specialLocations?: readonly { readonly name: string; readonly status: "illustrative" | "verified" }[];
+  readonly specialLocations?: readonly { readonly name: string; readonly status: "illustrative" | "verified"; readonly siteSlug?: string }[];
   readonly internationalPrice?: PackagePrice;
   readonly localPrice?: PackagePrice;
   readonly pricingUnit?: "person";
@@ -58,13 +58,23 @@ export type PackagePrice =
   | { readonly kind: "on-request" };
 
 export interface DiveSite extends ContentRecord {
+  readonly id?: string;
   readonly name: string;
   readonly description: string;
+  readonly fullDescription?: string;
+  readonly coordinateStatus?: "unverified" | "verified";
   readonly coordinates?: { readonly latitude: number; readonly longitude: number };
+  readonly schematicPosition?: { readonly x: number; readonly y: number };
   readonly depthMetres?: { readonly min: number; readonly max: number };
   readonly difficulty?: string;
+  readonly eligibility?: string;
+  readonly certificationRequirements?: string;
+  readonly seasonalInformation?: string;
+  readonly marineLifeInformation?: string;
   readonly restrictions?: string;
   readonly mediaSlugs: readonly string[];
+  readonly videoMediaSlug?: string;
+  readonly relatedPackageSlugs?: readonly string[];
 }
 
 export interface Faq extends ContentRecord {

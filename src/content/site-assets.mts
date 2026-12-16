@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { siteMedia, type LocalMediaReference } from "../config/media.mts";
 import { mediaFileFingerprint } from "./publication-fingerprint.mts";
 import type { PublicationRecords } from "./records.mts";
+import { localMap } from "../config/local-map-data.mts";
 
 export const requiredSiteAssetNames = ["logo", "desktopVideo", "mobileVideo", "desktopPoster", "mobilePoster"] as const;
 export type SiteAssetName = (typeof requiredSiteAssetNames)[number];
@@ -46,6 +47,7 @@ export function getPublicInventoryBlockers(assets: SiteAssets, records: Publicat
   const permittedPaths = new Set<string>([
     ...technicalPublicFiles,
     ...Object.values(assets).map((asset) => asset.source),
+    ...Object.values(localMap.files),
     ...records.galleryMedia.flatMap((media) => [media.source, ...(media.kind === "video" ? [media.poster, media.captions].filter((path): path is `/media/${string}` => Boolean(path)) : [])]),
   ]);
   const blockers: string[] = [];

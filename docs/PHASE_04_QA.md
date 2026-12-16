@@ -43,3 +43,9 @@ Runtime: Node `v24.22.1`, npm `11.20.0`. Final commands: `npm run lint` exit 0, 
 ## Remaining work
 
 Obtain verified client offerings, photography rights, real package details and pricing policy. Approve current content/media revisions in a clean release input, then repeat browser and contrast testing with final assets. The original proposal remains unavailable. Safari, Firefox, real devices, screen readers and hosted deployment were not tested. Recommended checkpoint after visual acceptance: `feat: build dive packages and package enquiry experience`. Stop after Phase 04.
+
+## Phase 04B correction — disclosure control
+
+After the combined Phase 04/04B checkpoint `dc3641b`, the missing plus/minus disclosure indicator was corrected with CSS on the existing native `details`/`summary`. The summary now displays “View package details” with a right-aligned plus when closed, and “Hide package details” with a minus when open. The pseudo-element is decorative; no JavaScript or dependency was added. The 48px minimum target, keyboard semantics and focus styling remain.
+
+Node 24.22.1 baseline and correction checks: lint 0, typecheck 0, tests 29 passed/0 failed, QA build 0. Chrome headless at 390px and 1440px confirmed both labels and symbols, Enter-key expansion and retained focus. Ignored screenshots: `tmp/phase04b/package-collapsed-390.png`, `package-expanded-390.png`, `package-collapsed-1440.png`, `package-expanded-1440.png`. This correction remains uncommitted for separate review within the authorized combined Phase 05 working tree; no package prices, photographs or WhatsApp behavior changed.

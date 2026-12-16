@@ -18,8 +18,8 @@ export function buildWhatsAppEnquiryUrl(
       throw new Error("Provide the selected package or dive-site name.");
     }
 
-    const enquirySubject = isPackageEnquiry ? "the dive package" : "diving at";
-    message = `${greeting} I would like to enquire about ${enquirySubject} ${enquiryName}.`;
+    if (isPackageEnquiry) message = `${greeting} I would like to enquire about the dive package ${enquiryName}.`;
+    else message = `Hello ${businessConfig.name}! I'm interested in diving at ${enquiryName} in ${businessConfig.location}. Could you please share available dates, suitable diving packages, pricing and reservation details? Thank you!`;
   }
 
   return `https://wa.me/${businessWhatsAppNumber}?text=${encodeURIComponent(message)}`;

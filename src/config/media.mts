@@ -51,3 +51,16 @@ export const packageMedia = {
   "ultimate-ocean-dive-01": "/media/packages/ultimate-ocean/dive-01.webp",
   "ultimate-ocean-dive-02": "/media/packages/ultimate-ocean/dive-02.webp",
 } as const satisfies Record<string, `/media/${string}`>;
+
+export const diveSiteSlugs = ["shallow-coral-reef", "rocky-reef", "deep-ocean-site", "turtle-reef", "coral-garden", "ocean-pinnacle"] as const;
+export type DiveSiteSlug = (typeof diveSiteSlugs)[number];
+export const diveSiteMedia = {
+  hero: "/media/dive-sites/hero/dive-sites-hero.webp" as const,
+  locations: Object.fromEntries(diveSiteSlugs.map((slug) => [slug, {
+    cover: `/media/dive-sites/${slug}/cover.webp`,
+    photos: [1, 2, 3].map((number) => `/media/dive-sites/${slug}/photo-0${number}.webp`),
+    video: `/media/dive-sites/${slug}/dive-video.mp4`,
+    poster: `/media/dive-sites/${slug}/video-poster.webp`,
+    captions: `/media/dive-sites/${slug}/captions.vtt`,
+  }])) as Record<string, { cover: `/media/${string}`; photos: `/media/${string}`[]; video: `/media/${string}`; poster: `/media/${string}`; captions: `/media/${string}` }>,
+} as const;

@@ -29,7 +29,7 @@ test("dive-site enquiries preserve Unicode and punctuation in the selected name"
     buildWhatsAppEnquiryUrl({ kind: "dive-site", diveSiteName: "Résumé / 海" }),
   );
   assert.match(link.search, /R%C3%A9sum%C3%A9%20%2F%20%E6%B5%B7/);
-  assert.match(link.searchParams.get("text") ?? "", /diving at Résumé \/ 海\.$/);
+  assert.match(link.searchParams.get("text") ?? "", /diving at Résumé \/ 海 in Tangalle, Sri Lanka\./);
 });
 
 test("package and dive-site enquiries require a non-empty name", () => {

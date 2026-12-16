@@ -71,3 +71,11 @@ Local nine-width Chrome checks, release-gate regression checks and Node 24 comma
 - [ ] Verify real deployment inputs, private preview access protection, release Git revision, legal policies and the remaining Phase 03 blockers.
 
 The current sample records deliberately fail the launch gate. Phase 04 local QA does not authorize publication.
+
+## Phase 05 launch follow-up (open)
+
+- [ ] Verify six real site names, coordinates, depth, difficulty, eligibility and restrictions with the business; replace fictional records and reapprove changed package relationships.
+- [ ] Review and approve the locally hosted OSM derivative database, its ODbL obligations, attribution, metadata, source provenance and SHA-256 fingerprint. Review actual deployment inputs and keep the source replies private.
+- [ ] Supply licensed site hero, cover, gallery, video, poster and caption files; update factual alt text and obtain byte-bound approvals.
+- [ ] Test geographical map failure/recovery, keyboard and touch use, real media playback, Safari/Firefox, physical devices and assistive technology.
+- [ ] Re-run `check:launch` in actual reviewed deployment inputs. The local dataset and demonstration content remain unapproved; the schematic is still the failure fallback.

@@ -79,3 +79,7 @@ Close existing integrated terminals and create a new terminal. Run the three ver
 ## Phase 04 package page
 
 `/dive-packages` now renders three clearly labelled illustrative records from `src/content/packages.mts`. The homepage previews share these records. Add verified offerings and actual photography through the catalog and fingerprint workflow in `docs/CONTENT_GUIDE.md`; current sample prices, locations and durations must not be treated as confirmed. The hero and package media replacement paths are in `src/config/media.mts`. Missing files use local QA fallbacks. Run the Node 24 checks and consult `docs/PHASE_04_QA.md` before proposing a checkpoint. No public release is authorized.
+
+## Phase 05 dive-site explorer
+
+`/explore-dive-sites` now has a responsive local OSM vector map of Tangalle, synchronized markers/list/detail selection, draft media gallery and general enquiry fallback. The six offshore marker positions are illustrative and separate from the still-unverified dive-site records. The earlier schematic remains available if local map data fails. No external map tiles, provider cookies or map API keys load. See `docs/MAP_DATA.md` and `docs/PHASE_05B_QA.md` for data, licensing and release blockers.

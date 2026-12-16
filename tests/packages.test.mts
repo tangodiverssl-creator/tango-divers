@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { sampleDivePackages } from "../src/content/packages.mts";
+import { sitePages } from "../src/content/pages.mts";
 import { publicationRecords } from "../src/content/records.mts";
 import { getLaunchBlockers } from "../src/content/launch-readiness.mts";
 import { calculatePublicationFingerprint } from "../src/content/publication-fingerprint.mts";
@@ -40,6 +41,13 @@ test("price, copy and media selection edits invalidate package approval fingerpr
     { ...divePackage, description: `${divePackage.description} Changed.` },
     { ...divePackage, mediaSlugs: ["other-cover"] },
   ]) assert.notEqual(calculatePublicationFingerprint(`divePackages/${divePackage.slug}`, changed), original);
+});
+
+test("changing disclosure labels invalidates the package page approval fingerprint", () => {
+  const page = sitePages["/dive-packages"];
+  const original = calculatePublicationFingerprint("/dive-packages", page);
+  const changed = { ...page, packagesPage: { ...page.packagesPage, labels: { ...page.packagesPage.labels, hideDetails: "Different expanded label" } } };
+  assert.notEqual(calculatePublicationFingerprint("/dive-packages", changed), original);
 });
 
 test("invalid media references and invalid dual prices are blocked", () => {

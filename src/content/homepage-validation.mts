@@ -13,6 +13,7 @@ export function getHomepageBlockers(homepage: HomepageContent | undefined, recor
   // absent records must never fall back to demonstration content in production.
   requirePhoto(homepage.introduction.mediaSlug);
   requirePhoto(homepage.explorer.mediaSlug);
+  if (homepage.explorer.featuredSiteSlug && !records.diveSites.some((site) => site.slug === homepage.explorer.featuredSiteSlug)) blockers.push(`Homepage references missing dive site ${homepage.explorer.featuredSiteSlug}.`);
   if (homepage.enquiry.mediaSlug) requirePhoto(homepage.enquiry.mediaSlug);
   if (!homepage.gallery.mediaSlugs.length) blockers.push("Homepage requires featured gallery photos.");
   homepage.gallery.mediaSlugs.forEach(requirePhoto);

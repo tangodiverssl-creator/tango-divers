@@ -2,6 +2,7 @@ import { businessConfig } from "../config/business.mts";
 import type { ContentApproval } from "../types/content.ts";
 import { homepageContent, type HomepageContent } from "./homepage.mts";
 import { packagesPageContent } from "./packages.mts";
+import { diveSitesPageContent } from "./dive-sites.mts";
 
 export interface SitePage {
   readonly title: string;
@@ -9,7 +10,16 @@ export interface SitePage {
   readonly paragraphs: readonly string[];
   readonly approval: ContentApproval;
   readonly homepage?: HomepageContent;
-  readonly packagesPage?: typeof packagesPageContent;
+  readonly packagesPage?: {
+    readonly heroHeading: string;
+    readonly heroDescription: string;
+    readonly introductionHeading: string;
+    readonly introductionDescription: string;
+    readonly finalHeading: string;
+    readonly finalDescription: string;
+    readonly labels: Readonly<Record<string, string>>;
+  };
+  readonly diveSitesPage?: Readonly<Record<string, string>>;
 }
 
 export const requiredSitePaths = [
@@ -33,9 +43,10 @@ export const sitePages = {
     approval: { status: "draft" },
   },
   "/explore-dive-sites": {
-    title: "Explore Dive Sites",
-    description: `Explore client-approved dive locations near ${businessConfig.location} when available.`,
-    paragraphs: ["Dive-site details and maps will be added after verification and approval."],
+    title: "Explore Dive Sites in Tangalle | Tango Divers",
+    description: "Preview an interactive dive-site explorer for Tangalle. Illustrated locations and details await business verification and approval.",
+    paragraphs: [diveSitesPageContent.heroDescription],
+    diveSitesPage: diveSitesPageContent,
     approval: { status: "draft" },
   },
   "/gallery": {

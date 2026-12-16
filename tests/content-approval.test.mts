@@ -42,7 +42,7 @@ function createApprovedFixture(testContext: TestContext) {
       ...(pathname === "/" ? { homepage: {
         ...homepageContent,
         introduction: { ...homepageContent.introduction, mediaSlug: "fixture-photo" },
-        explorer: { ...homepageContent.explorer, mediaSlug: "fixture-photo" },
+        explorer: { ...homepageContent.explorer, mediaSlug: "fixture-photo", featuredSiteSlug: undefined },
         gallery: { ...homepageContent.gallery, mediaSlugs: ["fixture-photo"] },
         experiences: { ...homepageContent.experiences, slugs: ["fixture-package"] },
         faq: { ...homepageContent.faq, slugs: ["fixture-faq"] },
@@ -61,6 +61,7 @@ function createApprovedFixture(testContext: TestContext) {
   };
   const siteFixture: DiveSite = {
     slug: "fixture-site", name: "Fixture site", description: "Fixture description.",
+    id: "fixture-site-id", coordinateStatus: "verified", coordinates: { latitude: 6.02, longitude: 80.8 },
     mediaSlugs: ["fixture-photo"], approval: draft,
   };
   const records: PublicationRecords = {

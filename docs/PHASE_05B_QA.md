@@ -1,0 +1,62 @@
+# Phase 05B — local geographical map QA
+
+## Scope and proposal alignment
+
+Phase 05B continues in the developer-authorized uncommitted working tree from `dc3641b`; Phase 04B, Phase 05 and Phase 05A changes were preserved. The original nine-page `docs/Tango_Divers_Website_Proposal.pdf` was found locally for this continuation and its text reviewed on 12 December 2026. It specifies a selectable coastal map with linked site media and client-confirmed exact coordinates before publication. The PDF is ignored by Git and excluded from deployment. The current demonstration positions are not client-confirmed sites.
+
+The existing `/explore-dive-sites` hero, 58/42 desktop split, mobile stacking, six draft records, list/detail selection, inline slider, Phase 05A modal gallery, general draft WhatsApp action, footer and back-to-top remain. A direct, dynamically imported Leaflet 1.9.4 island renders a local OSM coastline, selected roads and four source place labels. It has six numbered illustrative offshore markers, zoom, desktop drag-pan, keyboard map controls, reset and fit. There is no TileLayer, external map API, geolocation or runtime geocoder. On missing/invalid data or initialization failure, the prior local schematic appears and the list/details remain usable. Mobile touch dragging starts disabled to preserve normal vertical scrolling; controls and keyboard map interaction remain available.
+
+## Data, licensing and privacy
+
+`docs/MAP_DATA.md` records the bounded Overpass source, OSM timestamp, ODbL, source retrieval, processing, exact WGS84 bounds (`5.98–6.095` latitude, `80.74–80.92` longitude), validation, file sizes and refresh procedure. Tangalle, Medaketiya, Marakolliya and Rekawa are source place nodes. Goyambokka was not returned as a selected place node, so no label was invented. The processed database is directly available under `public/map-data/tangalle/` with an ODbL licence notice and visible map attribution. It totals **48,064 bytes uncompressed** and **13,671 bytes separately gzip-compressed at level 9**. Neither OSM raster tiles nor national raw extracts were downloaded. The ignored bounded raw replies and temporary Python preparation packages are not public or Git inputs.
+
+The coastline was clipped and polygonized with the extraction boundary, validated as two polygons, and the land polygon selected by the sourced Tangalle place point. Six marker positions were derived by intersecting longitude lines with that coast, offsetting offshore, and checking against a buffered land polygon. They remain in dataset metadata with `status: illustrative-unverified`, separate from the site records' absent approved coordinates. No map-related third-party runtime requests, keys, cookies, storage or location access were observed in headless Chrome. Local file requests can still appear in ordinary hosting logs. OSM attribution, ODbL redistribution/share-alike obligations and source accuracy need final business/legal review before publication; the dataset was **not** approved automatically.
+
+## Files and dependencies
+
+Phase 05B created `public/map-data/tangalle/{land.geojson,roads.geojson,places.geojson,metadata.json,LICENSE.txt}`, `src/components/dive-site-explorer/geographical-map.tsx`, `src/config/local-map-data.mts`, `src/lib/local-map-validation.mts`, `scripts/fetch-tangalle-map.py`, `scripts/prepare-tangalle-map.py`, this report and `docs/MAP_DATA.md`. It changed the existing explorer component, dive-site page copy, map release configuration, public inventory, release validator, map tests, CSS and relevant project documentation. No existing media bytes were changed or deleted. The temporary raw OSM responses, Python tools and screenshots remain under ignored `tmp/phase05b/`.
+
+Runtime dependency: `leaflet@1.9.4` (BSD-2-Clause). Development type dependency: `@types/leaflet@1.9.23` (MIT). React Leaflet was not added; direct Leaflet avoids a wrapper for this one map. Shapely 2.2.0 and pypdf 7.3.1 were installed only in ignored temporary preparation space and are not npm or website dependencies. No unrelated package was upgraded.
+
+## Safeguards
+
+`localMap.approval` remains `draft`. The Node release validator requires a reviewed source URL, licence and attribution, exact local paths, valid GeoJSON/metadata, all six marker slugs, offshore positions, required files and an approval fingerprint that binds configuration and SHA-256 of the five public dataset files. Changing bytes or paths invalidates any eventual approval. The inventory still rejects unknown public files and symbolic links. Six demonstration site records remain `demonstration: true`, `coordinateStatus: "unverified"` with no real site coordinates, so they independently block production. Existing site media, page copy and package approval checks, exact-commit authorization and preview noindex remain intact. The working-copy `check:launch` reported 144 blockers; this is expected and includes the unapproved dataset, six unverified site coordinates and older draft content/media. Unauthorized `build:release` was rejected for missing required Vercel production signals.
+
+## Actual verification
+
+Node `v24.22.1`; npm `11.20.0`. Final commands: `npm run lint` exit 0, no warnings; `npm run typecheck` exit 0; `npm test` exit 0, **39 passed / 0 failed**; `npm run build` exit 0, 14 static routes generated; `npm audit --audit-level=low` exit 0, zero vulnerabilities; `npm run check:launch` exit 1 as expected, 144 content/release blockers; `npm run build:release` exit 1 before build because production signals were absent. A Node 24 `npm install --package-lock-only --ignore-scripts` reported up-to-date and zero vulnerabilities. The first dependency install was invoked through the machine's `npm.cmd`, which reported Node 26 and an engine warning; all final verification and lockfile validation used the explicit Node 24 executable.
+
+Headless Chrome with existing local Playwright checked 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920px, plus 740×360 mobile landscape and 1280×520 short desktop. Each standard width returned 200, rendered one Leaflet container, six markers and four source labels, and had no horizontal overflow, JavaScript page error, unexpected external request, cookie or browser storage. Marker click and list click updated the same selected heading and `aria-pressed` states; keyboard Enter selected a focused marker. A direct `?site=rocky-reef` link selected Rocky Reef and its marker. Zoom changed marker position; reset restored the original horizontal position; fit moved to the marker extent. Desktop drag moved a marker by about 263px and reset restored its initial position. Navigating away and back left one map instance. Blocking `land.geojson` yielded the labelled schematic, six list entries, usable details and zero Leaflet instances. The Phase 05A gallery screenshot confirms it remained accessible. All ten application routes returned 200. The screenshot pass used reduced-motion emulation. Real physical touch scrolling, Safari, Firefox and assistive technology were not tested, so these results do not establish full WCAG conformance.
+
+## Screenshots and limits
+
+Ignored artifacts in `tmp/phase05b/screenshots/`: `desktop-full.png`, `desktop-map-details.png`, `selected-1.png` through `selected-6.png`, `zoomed-in.png`, `zoomed-out.png`, `mobile-390.png`, `mobile-320.png`, `740x360.png`, `1280x520.png`, `attribution.png`, `keyboard-focus.png`, `data-failure-fallback.png`, `fullscreen-gallery-regression.png`. The desktop/full and map captures show actual local OSM geometry, not the former schematic. Browser measurements are in `tmp/phase05b/browser-results.json` and `interactions-results.json`.
+
+At 320px, markers and place labels are dense; the accessible list provides unambiguous selection. The dataset shows only selected roads and four labels, not a general-purpose street map. Mobile touch drag is disabled until a deliberate interaction design can prevent page scroll trapping; desktop drag and keyboard pan are available. No client-provided site photographs or videos exist, so real media playback/crop was not reverified. Raw source refresh can fail if Overpass is unavailable; the committed derivative does not depend on it at runtime. Final ODbL interpretation, geographic accuracy and client site coordinates remain release decisions.
+
+## Decisions and next checkpoint
+
+### Numbered marker centering correction
+
+After the Phase 05B visual review, numbers 1–6 were found at the top-left of their circular markers. Browser computed styles identified the cause: Leaflet's later `.leaflet-marker-icon` rule set `display: block`, overriding the equally specific `.site-geo-marker` Grid rule. The marker CSS now uses `.site-map .site-geo-marker` so `display: grid; place-items: center` wins regardless of stylesheet order. The number has a consistent unit line height. The 44×44px DivIcon, `[22, 22]` center anchor, Leaflet `-22px` anchor margins and Leaflet position transforms remain unchanged. The selected border remains on an absolutely positioned pseudo-element, so changing its thickness does not move the number or geographic anchor.
+
+Headless Chrome verified all six numbers in selected and unselected states at initial, zoomed-in and zoomed-out views on 1440px desktop and 390px mobile: **36 before/after marker pairs passed**. For every pair, the measured number center matched the 44×44px icon center within 0.1px, and selection changed neither the icon center nor its dimensions. The map screenshots were visually reviewed. Updated ignored screenshots: `tmp/phase05b/screenshots/marker-alignment-1440-{initial,zoom-in,zoom-out}.png` and `marker-alignment-390-{initial,zoom-in,zoom-out}.png`; measurements: `tmp/phase05b/marker-alignment-results.json`. The original misalignment was recorded in the ignored `inspect-marker.mjs` browser probe as computed `display: block` and number offsets of 0px left, 2px top; after correction the computed display was `grid` and the number was centered.
+
+Correction verification used Node `v24.22.1`: `npm run lint` exit 0, `npm run typecheck` exit 0, `npm test` exit 0 (**39 passed, 0 failed**), and `npm run build` exit 0 (**14 static pages**). No dependency, map data, coordinates, attribution, content record, gallery, or release-safeguard change was needed. This correction has not been staged, committed, pushed or deployed.
+
+Implementation decisions made within the approved brief: bounded Overpass acquisition instead of a 138 MB Geofabrik national PBF; topology-preserving simplification; four source place labels rather than inventing Goyambokka; direct Leaflet rather than React Leaflet; mobile touch drag disabled to protect page scrolling. No paid service, commit, push or deployment was performed. Before a production checkpoint, review geographic data rights/accuracy, real site coordinates and content, and repeat release checks against actual deployment inputs. Do not begin Phase 06.
+
+For a subsequent **developer-reviewed** combined checkpoint, inspect `git status --short` and `git diff --check`, then use these explicit paths for the accepted Phase 04B–05B working tree. Keep `tmp/`, `private/`, the proposal PDF, credentials and screenshots excluded. These commands were **not run** during this phase:
+
+```powershell
+git status --short
+git diff --check
+git add -- AGENTS.md README.md docs/ARCHITECTURE.md docs/CONTENT_GUIDE.md docs/DESIGN_SYSTEM.md docs/LAUNCH_CHECKLIST.md docs/PROJECT_SPEC.md docs/PHASE_04_QA.md docs/PHASE_05_QA.md docs/PHASE_05B_QA.md docs/MAP_DATA.md package.json package-lock.json
+git add -- public/map-data/tangalle public/media/dive-sites scripts/fetch-tangalle-map.py scripts/prepare-tangalle-map.py
+git add -- src/app/explore-dive-sites/page.tsx src/app/globals.css src/components/dive-site-explorer src/components/home/dive-site-preview.tsx src/components/packages/packages-page.tsx src/config/local-map-data.mts src/config/map-provider.mts src/config/media.mts
+git add -- src/content/dive-sites.mts src/content/homepage-validation.mts src/content/homepage.mts src/content/launch-readiness.mts src/content/packages.mts src/content/pages.mts src/content/records.mts src/content/site-assets.mts src/lib/dive-site-selection.mts src/lib/local-map-validation.mts src/lib/whatsapp.mts src/types/content.ts
+git add -- tests/content-approval.test.mts tests/dive-sites.test.mts tests/packages.test.mts tests/whatsapp.test.mts
+git diff --cached --check
+git diff --cached --stat
+git status --short
+```
