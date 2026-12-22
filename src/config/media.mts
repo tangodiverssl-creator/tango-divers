@@ -30,11 +30,6 @@ export const homepageMedia = {
   "introductory-diving": "/media/packages/introductory-diving.webp",
   "guided-diving": "/media/packages/guided-diving.webp",
   "explorer-preview": "/media/dive-sites/explorer-preview.webp",
-  "gallery-01": "/media/gallery/photos/gallery-01.webp",
-  "gallery-02": "/media/gallery/photos/gallery-02.webp",
-  "gallery-03": "/media/gallery/photos/gallery-03.webp",
-  "gallery-04": "/media/gallery/photos/gallery-04.webp",
-  "gallery-05": "/media/gallery/photos/gallery-05.webp",
   "home-enquiry": "/media/home/enquiry-background.webp",
 } as const;
 
@@ -63,4 +58,22 @@ export const diveSiteMedia = {
     poster: `/media/dive-sites/${slug}/video-poster.webp`,
     captions: `/media/dive-sites/${slug}/captions.vtt`,
   }])) as Record<string, { cover: `/media/${string}`; photos: `/media/${string}`[]; video: `/media/${string}`; poster: `/media/${string}`; captions: `/media/${string}` }>,
+} as const;
+
+// Gallery slots are reserved paths only. Presence never grants publication approval.
+export const galleryPageMedia = {
+  heroDesktop: "/media/gallery/hero/gallery-hero.webp",
+  heroMobile: "/media/gallery/hero/gallery-hero-mobile.webp",
+  photos: {
+    underwater: [1, 2, 3, 4].map((number) => `/media/gallery/photos/underwater/underwater-0${number}.webp`),
+    marineLife: [1, 2, 3, 4].map((number) => `/media/gallery/photos/marine-life/marine-life-0${number}.webp`),
+    divingExperiences: [1, 2, 3].map((number) => `/media/gallery/photos/diving-experiences/diving-experience-0${number}.webp`),
+    diveSites: [1, 2].map((number) => `/media/gallery/photos/dive-sites/dive-site-0${number}.webp`),
+    behindTheScenes: [1, 2].map((number) => `/media/gallery/photos/behind-the-scenes/behind-the-scenes-0${number}.webp`),
+  },
+  videos: ["underwater-01", "marine-life-01", "diving-experience-01"].map((name) => ({
+    source: `/media/gallery/videos/clips/${name}.mp4`,
+    poster: `/media/gallery/videos/posters/${name}.webp`,
+    captions: `/media/gallery/captions/${name}.vtt`,
+  })),
 } as const;

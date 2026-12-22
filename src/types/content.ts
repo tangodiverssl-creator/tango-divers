@@ -16,13 +16,36 @@ interface ContentRecord {
 export type LocalMediaPath = `/media/${string}`;
 
 export type GalleryMedia = ContentRecord & {
+  readonly id?: string;
   readonly title: string;
   readonly source: LocalMediaPath;
   readonly caption?: string;
+  readonly categories?: readonly GalleryCategory[];
+  readonly displayOrder?: number;
+  readonly layout?: "standard" | "featured" | "portrait" | "wide";
+  readonly dimensions?: { readonly width: number; readonly height: number };
+  readonly featured?: boolean;
+  readonly relatedDiveSiteSlug?: string;
+  readonly relatedPackageSlug?: string;
+  readonly stockProvenance?: {
+    readonly platform: "Unsplash" | "Pexels";
+    readonly sourcePageUrl: string;
+    readonly creator: string;
+    readonly licenseUrl: string;
+    readonly downloadDate: string;
+    readonly originalFilename: string;
+    readonly usageRestrictions: string;
+    readonly attributionRequired: boolean;
+    readonly temporary: true;
+  };
+  readonly rights?: { readonly status: "pending" } | { readonly status: "verified"; readonly owner: string; readonly evidenceReference: string };
+  readonly mediaApproval?: ContentApproval;
 } & (
     | { readonly kind: "photo"; readonly alt: string }
-    | { readonly kind: "video"; readonly poster?: LocalMediaPath; readonly captions?: LocalMediaPath }
+    | { readonly kind: "video"; readonly poster?: LocalMediaPath; readonly captions?: LocalMediaPath; readonly durationSeconds?: number; readonly description?: string; readonly audioStatus?: "silent" | "meaningful" }
   );
+
+export type GalleryCategory = "underwater" | "marine-life" | "diving-experiences" | "dive-sites" | "behind-the-scenes";
 
 export interface DivePackage extends ContentRecord {
   readonly name: string;

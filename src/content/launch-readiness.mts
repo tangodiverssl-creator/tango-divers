@@ -6,6 +6,7 @@ import { publicationRecords, type PublicationRecords } from "./records.mts";
 import { getHomepageBlockers } from "./homepage-validation.mts";
 import { siteAssets, getSiteAssetBlockers, getPublicInventoryBlockers, type SiteAssets } from "./site-assets.mts";
 import { getLocalMapBlockers } from "../config/map-provider.mts";
+import { getGalleryPageBlockers } from "./gallery-validation.mts";
 
 type PublicationContent = Parameters<typeof calculatePublicationFingerprint>[1];
 
@@ -72,6 +73,7 @@ export function getLaunchBlockers({
     ...getPublicInventoryBlockers(assets, records, publicDirectory),
     ...getHomepageBlockers(pages["/"]?.homepage, records),
     ...(pages["/explore-dive-sites"]?.diveSitesPage ? getLocalMapBlockers(undefined, publicDirectory) : []),
+    ...getGalleryPageBlockers(pages["/gallery"]?.galleryPage, records, mediaDirectory),
   ];
   const appPages = new Set<string>();
   for (const pathname of findAppPages(appDirectory)) {

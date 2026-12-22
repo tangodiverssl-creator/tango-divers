@@ -28,7 +28,7 @@
 - [ ] Confirm production canonical URLs, Open Graph URLs and sitemap entries against the approved route inventory. Preview robots rules should allow crawlers to read the indexing directives and previews should publish an empty sitemap.
 - [ ] Verify Vercel's Git connection, Node.js 24.x setting, system environment variables and `npm run build:vercel` command. Verify the hosted production build rejects absent or nonmatching `TANGO_RELEASE_COMMIT`. Set that Production-only variable only when the matching Git revision is authorized. [Deployment setup](ARCHITECTURE.md#future-vercel-setup)
 
-The checked-in foundation has ten draft pages and empty required collections for packages, sites and gallery media. Written content approval, the remaining functional phases, hosted verification and explicit release authorization are required before going live.
+The development site has ten draft pages and populated demonstration catalogs for packages, dive sites and gallery media. Written content and media approval, remaining functional phases, hosted verification and explicit release authorization are required before going live.
 
 ## Phase 02 follow-up checks (not launch approval)
 
@@ -51,7 +51,7 @@ Phase 02B local checks do not complete these launch approvals or hosted verifica
 
 - [ ] Approve homepage visual composition and final photographs; review ignored tmp/phase03 screenshots.
 - [ ] Replace illustrative package categories with verified offerings and approved catalog records.
-- [ ] Approve homepage copy, metadata, featured selections, six FAQs and every selected photograph by current SHA-256 revision.
+- [ ] Approve homepage copy, metadata, featured selections, six FAQs and every selected photograph by current SHA-256 revision. The three Phase 06A.2 Gallery preview stock photos remain draft and require separate rights and media approval.
 - [ ] Obtain permissions for genuine reviews/portraits if supplied; otherwise keep the public review section absent.
 - [ ] Confirm the optional enquiry photo or retain the navy fallback.
 - [ ] Re-test contrast, responsive crops and performance after final media/copy changes.
@@ -79,3 +79,11 @@ The current sample records deliberately fail the launch gate. Phase 04 local QA 
 - [ ] Supply licensed site hero, cover, gallery, video, poster and caption files; update factual alt text and obtain byte-bound approvals.
 - [ ] Test geographical map failure/recovery, keyboard and touch use, real media playback, Safari/Firefox, physical devices and assistive technology.
 - [ ] Re-run `check:launch` in actual reviewed deployment inputs. The local dataset and demonstration content remain unapproved; the schematic is still the failure fallback.
+
+## Phase 06A gallery launch follow-up (open)
+
+- [ ] Review the 15 temporary stock photographs, two hero crops, three Pexels video clips and their derived posters against `GALLERY_MEDIA_SOURCES.md`; decide whether to seek written approval for illustrative use or replace them with original client media. Review person/property/trademark rights and any meaningful replacement audio; supply captions when required.
+- [ ] Verify factual alt text, subject and location claims, person permissions, aspect ratios, crops, video accessibility and caption accuracy with the actual files.
+- [ ] Record private rights evidence and written content and separate byte-bound media approvals for every selected hero and collection record. Re-fingerprint `/gallery` and each record after edits.
+- [ ] Re-test contrast, responsive layout, hover, keyboard viewer, reduced motion and video playback on final approved media and supported browsers/devices. Current stock media is for development review; missing media still uses CSS fallbacks.
+- [ ] Re-run the launch validator in reviewed deployment inputs. The current 20 gallery media records remain draft demonstrations with pending rights and intentionally block publication despite the 17 stock photo/hero WebP files, three video WebP posters and three MP4 clips.

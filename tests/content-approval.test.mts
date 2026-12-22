@@ -10,6 +10,8 @@ import type { PublicationRecords } from "../src/content/records.mts";
 import type { ContentApproval, DivePackage, DiveSite, GalleryMedia } from "../src/types/content.ts";
 import { siteAssets, calculateSiteAssetFingerprint, type SiteAssets } from "../src/content/site-assets.mts";
 import { homepageContent } from "../src/content/homepage.mts";
+import { galleryPageContent } from "../src/content/gallery.mts";
+import { calculateGalleryMediaApprovalFingerprint } from "../src/content/gallery-validation.mts";
 
 function createApprovedFixture(testContext: TestContext) {
   const fixtureRoot = mkdtempSync(join(tmpdir(), "tango-content-test-"));
@@ -43,18 +45,25 @@ function createApprovedFixture(testContext: TestContext) {
         ...homepageContent,
         introduction: { ...homepageContent.introduction, mediaSlug: "fixture-photo" },
         explorer: { ...homepageContent.explorer, mediaSlug: "fixture-photo", featuredSiteSlug: undefined },
-        gallery: { ...homepageContent.gallery, mediaSlugs: ["fixture-photo"] },
+        gallery: { ...homepageContent.gallery, mediaSlugs: ["fixture-photo", "fixture-hero-desktop", "fixture-hero-mobile"] },
         experiences: { ...homepageContent.experiences, slugs: ["fixture-package"] },
         faq: { ...homepageContent.faq, slugs: ["fixture-faq"] },
       } } : {}),
+      ...(pathname === "/gallery" ? { galleryPage: { ...galleryPageContent, mediaSlugs: ["fixture-photo"], heroDesktopSlug: "fixture-hero-desktop", heroMobileSlug: "fixture-hero-mobile" } } : {}),
     };
     pages[pathname] = { ...page, approval: approve(pathname, page) };
   }
 
-  const galleryFixture: GalleryMedia = {
-    kind: "photo", slug: "fixture-photo", source: "/media/fixture.png",
-    title: "Fixture photo", alt: "Fixture alternative text.", approval: draft,
+  const galleryFixtureBase: GalleryMedia = {
+    id: "fixture-photo-id", kind: "photo", slug: "fixture-photo", source: "/media/fixture.png",
+    title: "Fixture photo", alt: "Fixture alternative text.", categories: ["underwater"], displayOrder: 1,
+    dimensions: { width: 1200, height: 900 }, rights: { status: "verified", owner: "Test fixture", evidenceReference: "FIXTURE-RIGHTS-001" }, approval: draft,
   };
+  const galleryFixture: GalleryMedia = { ...galleryFixtureBase, mediaApproval: { status: "approved", approvalReference: "FIXTURE-MEDIA-001", revisionFingerprint: calculateGalleryMediaApprovalFingerprint(galleryFixtureBase, mediaDirectory) } };
+  const heroDesktopFixture: GalleryMedia = { ...galleryFixture, id: "fixture-hero-desktop-id", slug: "fixture-hero-desktop" };
+  const heroMobileFixture: GalleryMedia = { ...galleryFixture, id: "fixture-hero-mobile-id", slug: "fixture-hero-mobile" };
+  const approvedHeroDesktop = { ...heroDesktopFixture, mediaApproval: { status: "approved" as const, approvalReference: "FIXTURE-MEDIA-001", revisionFingerprint: calculateGalleryMediaApprovalFingerprint(heroDesktopFixture, mediaDirectory) } };
+  const approvedHeroMobile = { ...heroMobileFixture, mediaApproval: { status: "approved" as const, approvalReference: "FIXTURE-MEDIA-001", revisionFingerprint: calculateGalleryMediaApprovalFingerprint(heroMobileFixture, mediaDirectory) } };
   const packageFixture: DivePackage = {
     slug: "fixture-package", name: "Fixture package", description: "Fixture description.",
     inclusions: ["Fixture inclusion."], mediaSlugs: ["fixture-photo"], approval: draft,
@@ -67,7 +76,11 @@ function createApprovedFixture(testContext: TestContext) {
   const records: PublicationRecords = {
     divePackages: [{ ...packageFixture, approval: approve("divePackages/fixture-package", packageFixture) }],
     diveSites: [{ ...siteFixture, approval: approve("diveSites/fixture-site", siteFixture) }],
-    galleryMedia: [{ ...galleryFixture, approval: approve("galleryMedia/fixture-photo", galleryFixture) }],
+    galleryMedia: [
+      { ...galleryFixture, approval: approve("galleryMedia/fixture-photo", galleryFixture) },
+      { ...approvedHeroDesktop, approval: approve("galleryMedia/fixture-hero-desktop", approvedHeroDesktop) },
+      { ...approvedHeroMobile, approval: approve("galleryMedia/fixture-hero-mobile", approvedHeroMobile) },
+    ],
     faqs: [{ slug: "fixture-faq", question: "Fixture question?", answer: "Fixture answer.", approval: approve("faqs/fixture-faq", { slug: "fixture-faq", question: "Fixture question?", answer: "Fixture answer.", approval: draft }) }],
     instructors: [],
     testimonials: [],

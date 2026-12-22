@@ -3,6 +3,7 @@ import type { ContentApproval } from "../types/content.ts";
 import { homepageContent, type HomepageContent } from "./homepage.mts";
 import { packagesPageContent } from "./packages.mts";
 import { diveSitesPageContent } from "./dive-sites.mts";
+import { galleryPageContent } from "./gallery.mts";
 
 export interface SitePage {
   readonly title: string;
@@ -20,6 +21,12 @@ export interface SitePage {
     readonly labels: Readonly<Record<string, string>>;
   };
   readonly diveSitesPage?: Readonly<Record<string, string>>;
+  readonly galleryPage?: {
+    readonly heroHeading: string; readonly heroDescription: string; readonly heroAction: string;
+    readonly introductionHeading: string; readonly introductionDescription: string; readonly stockDisclosure: string;
+    readonly finalHeading: string; readonly finalDescription: string;
+    readonly heroDesktopSlug: string; readonly heroMobileSlug: string; readonly mediaSlugs: readonly string[];
+  };
 }
 
 export const requiredSitePaths = [
@@ -50,9 +57,10 @@ export const sitePages = {
     approval: { status: "draft" },
   },
   "/gallery": {
-    title: "Gallery",
-    description: `Underwater photography and video from ${businessConfig.name}.`,
-    paragraphs: ["Photographs and videos will be added once publication permission is confirmed."],
+    title: "Underwater Photo & Video Gallery | Tango Divers",
+    description: `Explore illustrative underwater photography, marine life and diving moments with ${businessConfig.name} in Tangalle.`,
+    paragraphs: [galleryPageContent.heroDescription],
+    galleryPage: galleryPageContent,
     approval: { status: "draft" },
   },
   "/about-safety": {

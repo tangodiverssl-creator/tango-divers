@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { DiveSite } from "@/types/content";
 import { buildDiveSiteAction, resolveDiveSiteSelection } from "@/lib/dive-site-selection.mts";
 import { diveSitesPageContent } from "@/content/dive-sites.mts";
+import { FullscreenMediaViewer, type ViewerMedia } from "@/components/gallery/fullscreen-media-viewer";
 
 const GeographicalMap = dynamic(() => import("./geographical-map").then((module) => module.GeographicalMap), { ssr: false });
 
@@ -25,15 +26,13 @@ export function SiteExplorer({ sites, mediaBySite }: { sites: readonly DiveSite[
   const [selectedDiveSiteSlug, setSelectedDiveSiteSlug] = useState(sites[0]?.slug ?? "");
   const [selectedGalleryPhotoIndex, setSelectedGalleryPhotoIndex] = useState(0);
   const [showVideo, setShowVideo] = useState(false);
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [geographicalMapStatus, setGeographicalMapStatus] = useState<"loading" | "ready" | "failed">("loading");
   const onGeographicalMapReady = useCallback(() => setGeographicalMapStatus("ready"), []);
   const onGeographicalMapFailure = useCallback(() => setGeographicalMapStatus("failed"), []);
-  const galleryRef = useRef<HTMLDialogElement>(null);
   const galleryOpenerRef = useRef<HTMLButtonElement>(null);
-  const galleryScrollY = useRef(0);
-  const previousBodyOverflow = useRef("");
   const selectedSite = sites.find((site) => site.slug === selectedDiveSiteSlug) ?? sites[0];
   const activeMedia = mediaBySite[selectedSite.slug];
   const activePhotos = activeMedia.photos;
@@ -51,7 +50,7 @@ export function SiteExplorer({ sites, mediaBySite }: { sites: readonly DiveSite[
     setSelectedDiveSiteSlug(slug);
     setSelectedGalleryPhotoIndex(0);
     setShowVideo(false);
-    if (galleryRef.current?.open) galleryRef.current.close();
+    setIsGalleryOpen(false);
     const url = new URL(window.location.href);
     url.searchParams.set("site", slug);
     window.history.replaceState(null, "", url);
@@ -63,21 +62,8 @@ export function SiteExplorer({ sites, mediaBySite }: { sites: readonly DiveSite[
 
   function openGallery() {
     galleryOpenerRef.current = document.activeElement instanceof HTMLButtonElement ? document.activeElement : null;
-    galleryScrollY.current = window.scrollY;
-    previousBodyOverflow.current = document.body.style.overflow;
-    galleryRef.current?.showModal();
-    document.body.style.overflow = "hidden";
+    setIsGalleryOpen(true);
   }
-
-  function closeGallery() { galleryRef.current?.close(); }
-
-  function onGalleryClose() {
-    document.body.style.overflow = previousBodyOverflow.current;
-    galleryOpenerRef.current?.focus({ preventScroll: true });
-    window.scrollTo({ top: galleryScrollY.current, behavior: "instant" });
-  }
-
-  useEffect(() => () => { if (galleryRef.current?.open) document.body.style.overflow = previousBodyOverflow.current; }, []);
 
   if (!sites.length) return <p>Verified dive-site information is pending.</p>;
   const enquiry = buildDiveSiteAction(selectedSite);
@@ -128,16 +114,6 @@ export function SiteExplorer({ sites, mediaBySite }: { sites: readonly DiveSite[
         {enquiry.isDraft && <p className="draft-label">General enquiry only. This sample location is not a confirmed offering.</p>}
       </article>
     </div>
-    <dialog ref={galleryRef} className="site-gallery-dialog" onClose={onGalleryClose} onKeyDown={(event) => { if (event.key === "ArrowLeft") movePhoto(-1); if (event.key === "ArrowRight") movePhoto(1); }} aria-label={`${selectedSite.name} photo gallery`}>
-      <button type="button" className="site-gallery-icon-button site-gallery-close" onClick={closeGallery} aria-label="Close gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
-      <figure className="site-gallery-figure">
-        <div className="site-gallery-stage">
-          <button type="button" className="site-gallery-icon-button site-gallery-previous" onClick={() => movePhoto(-1)} aria-label="Previous gallery photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-          <div className="site-gallery-image"><SitePhoto photo={activePhoto} label={selectedSite.name} /></div>
-          <button type="button" className="site-gallery-icon-button site-gallery-next" onClick={() => movePhoto(1)} aria-label="Next gallery photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
-        </div>
-        <figcaption className="site-gallery-caption" aria-live="polite" aria-atomic="true">{selectedSite.name} · {selectedGalleryPhotoIndex + 1} / {activePhotos.length}</figcaption>
-      </figure>
-    </dialog>
+    <FullscreenMediaViewer items={activePhotos.map((photo): ViewerMedia => ({ id: photo.slug, kind: "photo", title: selectedSite.name, src: photo.src, alt: photo.alt }))} selectedIndex={selectedGalleryPhotoIndex} onSelect={setSelectedGalleryPhotoIndex} open={isGalleryOpen} onClose={() => setIsGalleryOpen(false)} openerRef={galleryOpenerRef} dialogLabel={`${selectedSite.name} photo gallery`} captionTitle={selectedSite.name} renderMedia={() => <SitePhoto photo={activePhoto} label={selectedSite.name} />} />
   </section>;
 }

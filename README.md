@@ -1,6 +1,6 @@
 # Tango Divers
 
-The Phase 03 cinematic homepage implementation for Tango Divers in Tangalle, Sri Lanka. The homepage now has eight complete draft sections; the nine interior routes retain their accepted placeholders. A public release requires both authorization for the exact Git revision and current written content and media approvals.
+The Tango Divers development site for Tangalle, Sri Lanka includes the cinematic homepage, dive packages, a local geographical dive-site explorer and a draft editorial gallery. Other interior routes retain their draft foundations. A public release requires authorization for the exact Git revision and current written content, rights and media approvals.
 
 ## Run locally
 
@@ -43,7 +43,7 @@ Use deployment access protection before sharing a confidential preview. The inde
 
 ## Phase 02 global shell
 
-The approved visual system includes locally hosted Manrope and Inter, a responsive header, accessible modal mobile navigation and a shared footer. Phase 03 adds a left-aligned cinematic hero, introduction, featured experiences, explorer and gallery previews, optional customer stories, FAQs and a final WhatsApp enquiry. The accepted responsive video logic remains; smooth scrims replace the old rectangular panel. No application dependencies were added. See [design system](docs/DESIGN_SYSTEM.md), [content replacement](docs/CONTENT_GUIDE.md) and [Phase 03 QA](docs/PHASE_03_QA.md). The original proposal is absent; this work follows the recorded scope and explicit Phase 03 brief.
+The approved visual system includes locally hosted Manrope and Inter, a responsive header, accessible modal mobile navigation and a shared footer. Phase 03 adds a left-aligned cinematic hero, introduction, featured experiences, explorer and gallery previews, optional customer stories, FAQs and a final WhatsApp enquiry. The accepted responsive video logic remains; smooth scrims replace the old rectangular panel. No application dependencies were added. See [design system](docs/DESIGN_SYSTEM.md), [content replacement](docs/CONTENT_GUIDE.md) and [Phase 03 QA](docs/PHASE_03_QA.md). The original proposal was unavailable during Phase 03; it was later found in ignored private project documents.
 
 The original logo and all four hero assets are supplied; logo.webp is the presentation derivative. Missing media is omitted without broken requests. Add only files intended for public preview: everything under public/ is directly accessible, even if no component references it. Supply private review material outside public/.
 
@@ -83,3 +83,7 @@ Close existing integrated terminals and create a new terminal. Run the three ver
 ## Phase 05 dive-site explorer
 
 `/explore-dive-sites` now has a responsive local OSM vector map of Tangalle, synchronized markers/list/detail selection, draft media gallery and general enquiry fallback. The six offshore marker positions are illustrative and separate from the still-unverified dive-site records. The earlier schematic remains available if local map data fails. No external map tiles, provider cookies or map API keys load. See `docs/MAP_DATA.md` and `docs/PHASE_05B_QA.md` for data, licensing and release blockers.
+
+`/gallery` uses 15 locally served temporary stock WebP photographs, two hero crops and three silent Pexels sample videos with local posters. Source pages, creators and licence review are in [gallery media sources](docs/GALLERY_MEDIA_SOURCES.md). The stock scenes are illustrative and all content/media approvals remain draft. See [Phase 06A QA](docs/PHASE_06A_QA.md).
+
+The Homepage Gallery preview now reuses three selected photograph records from that same catalog. Their order is configured in `src/content/homepage.mts`; replacement files, alt text and rights remain in the existing Gallery records. Missing images retain the framed fallback. See the Phase 06A.2 section of the QA report.

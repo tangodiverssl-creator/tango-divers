@@ -15,7 +15,8 @@ export function getHomepageBlockers(homepage: HomepageContent | undefined, recor
   requirePhoto(homepage.explorer.mediaSlug);
   if (homepage.explorer.featuredSiteSlug && !records.diveSites.some((site) => site.slug === homepage.explorer.featuredSiteSlug)) blockers.push(`Homepage references missing dive site ${homepage.explorer.featuredSiteSlug}.`);
   if (homepage.enquiry.mediaSlug) requirePhoto(homepage.enquiry.mediaSlug);
-  if (!homepage.gallery.mediaSlugs.length) blockers.push("Homepage requires featured gallery photos.");
+  if (homepage.gallery.mediaSlugs.length !== 3) blockers.push("Homepage requires exactly three featured gallery photos.");
+  if (new Set(homepage.gallery.mediaSlugs).size !== homepage.gallery.mediaSlugs.length) blockers.push("Homepage gallery photos must be unique.");
   homepage.gallery.mediaSlugs.forEach(requirePhoto);
   if (!homepage.experiences.slugs.length) blockers.push("Homepage requires featured dive experiences.");
   for (const slug of homepage.experiences.slugs) {
