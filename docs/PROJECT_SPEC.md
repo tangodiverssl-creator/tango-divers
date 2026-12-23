@@ -1,6 +1,6 @@
 # Tango Divers project specification
 
-The approved website proposal and root [AGENTS.md](../AGENTS.md) define scope. The Phase 01 documentation records an earlier proposal review. The original proposal is currently absent; no fresh comparison is claimed. Request it through private project storage if a future scope decision requires the original. Keep the agreement in private project storage and use this summary for day-to-day implementation.
+The approved website proposal and root [AGENTS.md](../AGENTS.md) define scope. The Phase 01 documentation records an earlier proposal review. A confidential proposal PDF is now present locally but remains ignored by Git and excluded from Vercel. This Phase 06B work uses the documented scope and the user's amendment; no fresh comparison with that PDF is claimed. Keep the agreement in private project storage and use this summary for day-to-day implementation.
 
 ## Approved requirements
 
@@ -12,6 +12,8 @@ The approved website proposal and root [AGENTS.md](../AGENTS.md) define scope. T
 | `/gallery` | Organized, rights-cleared diving photos and video previews. |
 | `/about-safety` | Business, instructor, equipment and safety information supplied and verified by the client. |
 | `/contact` | WhatsApp, phone and email, with approved address, hours, directions, social links and common questions when available. |
+
+Phase 06B implements one featured instructor, R.M. Chamindu Madushanka, using client-supplied draft wording. This does not verify credentials, grant photo rights, authorize PADI logo use or approve publication. The business introduction, safety and equipment information and FAQs remain neutral drafts.
 
 Prepare Privacy Policy, Terms & Conditions, Cookie Policy, and Refund and Cancellation Policy routes under the project instructions. Customer policies require separate review and approval. Certification marks require valid authorization. The proposal's illustrated site names, locations, depths and difficulty ratings require independent client verification before publication.
 

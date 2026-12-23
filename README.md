@@ -87,3 +87,9 @@ Close existing integrated terminals and create a new terminal. Run the three ver
 `/gallery` uses 15 locally served temporary stock WebP photographs, two hero crops and three silent Pexels sample videos with local posters. Source pages, creators and licence review are in [gallery media sources](docs/GALLERY_MEDIA_SOURCES.md). The stock scenes are illustrative and all content/media approvals remain draft. See [Phase 06A QA](docs/PHASE_06A_QA.md).
 
 The Homepage Gallery preview now reuses three selected photograph records from that same catalog. Their order is configured in `src/content/homepage.mts`; replacement files, alt text and rights remain in the existing Gallery records. Missing images retain the framed fallback. See the Phase 06A.2 section of the QA report.
+
+`/about-safety` now has a draft editorial page with one client-supplied instructor profile, neutral business and safety copy, native disclosures and a WhatsApp enquiry. Original instructor photography and authorized PADI logo are still missing. Credentials, media rights and all page content require verification and publication approval; see [Phase 06B QA](docs/PHASE_06B_QA.md).
+
+Phase 06B.1 adds local illustrative stock photography to the responsive hero, safety and equipment compositions and reuses a registered Gallery image for the introduction. All imagery and copy remain draft; the supplied unapproved portrait JPEG and PADI WebP are excluded from repository and deployment inputs. See [About & Safety media sources](docs/ABOUT_SAFETY_MEDIA_SOURCES.md).
+
+Phase 06B.2 displays a WebP derivative of the client-supplied instructor portrait in the restricted development preview and shared fullscreen viewer. The unchanged JPEG is retained under ignored `private/`; portrait publication permission and media approval remain pending. The three supporting instructor images and authorized PADI logo remain unavailable.

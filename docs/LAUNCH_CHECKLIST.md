@@ -1,5 +1,15 @@
 # Launch checklist
 
+## Phase 06B additions
+
+- [ ] Verify Chamindu's identity, instructor credentials, current status and each listed qualification with private evidence.
+- [ ] Obtain publication permission for each original instructor photograph and write inspected alt text.
+- [ ] Obtain official PADI logo and written logo-use authorization before displaying it; keep instructor qualification distinct from business accreditation.
+- [ ] Approve About & Safety business, safety, equipment and FAQ copy and its exact revision fingerprint.
+- [ ] Approve every About & Safety media record and its separate byte-bound fingerprint.
+- [ ] Review About & Safety stock-photo licences, source records and person/property/trademark permissions; replace illustrative imagery if needed and renew byte-bound approvals.
+- [ ] Confirm the unchanged source `private/media-source/about-safety/instructor/portrait.jpeg` and unapproved `padi-logo.webp` are absent from deployment inputs; verify publication permission and separate media approval before publicly releasing the portrait derivative. Keep PADI branding hidden until written logo-use authorization.
+
 ## Content and permissions
 
 - [ ] Replace all ten route placeholders. Record written approval and the matching revision fingerprint for each page and published record.

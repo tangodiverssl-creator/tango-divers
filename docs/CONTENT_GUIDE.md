@@ -1,5 +1,13 @@
 # Content guide
 
+## Phase 06B About & Safety draft
+
+The single featured instructor record is `featuredInstructor` in `src/content/about-safety.mts`. Its client-supplied wording is draft. Preserve the first-person biography, professional qualification terms and teaching philosophy. Independent credential checks, original photograph permission, PADI logo authorization and final publication approval are separate. Reserved file paths and the replacement workflow are in [ABOUT_SAFETY_MEDIA_SOURCES.md](ABOUT_SAFETY_MEDIA_SOURCES.md). Inspect photos before writing factual alt text. Do not depict Chamindu with stock photography or identify him as a business owner. Business, safety, equipment and FAQ copy is neutral draft pending business approval.
+
+Phase 06B.1 adds draft stock media records for the About hero, safety preparation and equipment, and reuses `gallery-underwater-03` for the business introduction. Replace media through its registered path and update provenance, alternative text and rights evidence; do not copy Gallery files. The conditional “Illustrative diving photography.” notice follows selected available temporary stock records. The five safety topics and equipment information remain enquiry-oriented draft copy. The separately supplied `portrait.jpeg` and `padi-logo.webp` are unapproved source files, excluded from Git and deployment, and cannot substitute for the reserved approved paths.
+
+Phase 06B.2 authorizes the client-supplied portrait **for restricted preview display only**. The original JPEG is retained unchanged in ignored `private/media-source/about-safety/instructor/portrait.jpeg`; use `public/media/about-safety/instructor/portrait.webp` as the registered derivative. The inspected alt text and `contentSource: "client-supplied"` are part of the media record. Do not treat display approval as photograph publication permission or separate byte-bound media approval. The three supporting originals and PADI SVG remain absent.
+
 ## Business details
 
 Update [business.mts](../src/config/business.mts) after the business confirms a change. Store the phone and WhatsApp numbers in international format. The enquiry builder derives the digits used in `wa.me` links. Set unavailable links, address and hours to `null`. Social link rendering should use `availableSocialLinks`, which only returns configured, valid HTTPS destinations.

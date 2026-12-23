@@ -12,6 +12,7 @@ import { siteAssets, calculateSiteAssetFingerprint, type SiteAssets } from "../s
 import { homepageContent } from "../src/content/homepage.mts";
 import { galleryPageContent } from "../src/content/gallery.mts";
 import { calculateGalleryMediaApprovalFingerprint } from "../src/content/gallery-validation.mts";
+import { aboutSafetyPageContent, featuredInstructor } from "../src/content/about-safety.mts";
 
 function createApprovedFixture(testContext: TestContext) {
   const fixtureRoot = mkdtempSync(join(tmpdir(), "tango-content-test-"));
@@ -50,6 +51,7 @@ function createApprovedFixture(testContext: TestContext) {
         faq: { ...homepageContent.faq, slugs: ["fixture-faq"] },
       } } : {}),
       ...(pathname === "/gallery" ? { galleryPage: { ...galleryPageContent, mediaSlugs: ["fixture-photo"], heroDesktopSlug: "fixture-hero-desktop", heroMobileSlug: "fixture-hero-mobile" } } : {}),
+      ...(pathname === "/about-safety" ? { aboutSafetyPage: { ...aboutSafetyPageContent, heroMediaSlug: "fixture-about-hero", heroMobileMediaSlug: "fixture-about-hero-mobile", storyMediaSlug: "fixture-about-story", safetyMediaSlug: "fixture-about-safety", equipmentMediaSlug: "fixture-about-equipment", instructorId: "fixture-instructor", faqSlugs: ["fixture-faq"] } } : {}),
     };
     pages[pathname] = { ...page, approval: approve(pathname, page) };
   }
@@ -64,6 +66,13 @@ function createApprovedFixture(testContext: TestContext) {
   const heroMobileFixture: GalleryMedia = { ...galleryFixture, id: "fixture-hero-mobile-id", slug: "fixture-hero-mobile" };
   const approvedHeroDesktop = { ...heroDesktopFixture, mediaApproval: { status: "approved" as const, approvalReference: "FIXTURE-MEDIA-001", revisionFingerprint: calculateGalleryMediaApprovalFingerprint(heroDesktopFixture, mediaDirectory) } };
   const approvedHeroMobile = { ...heroMobileFixture, mediaApproval: { status: "approved" as const, approvalReference: "FIXTURE-MEDIA-001", revisionFingerprint: calculateGalleryMediaApprovalFingerprint(heroMobileFixture, mediaDirectory) } };
+  const aboutMediaSlugs = ["fixture-about-hero", "fixture-about-hero-mobile", "fixture-about-story", "fixture-about-safety", "fixture-about-equipment", "fixture-instructor-portrait", "fixture-instructor-underwater", "fixture-instructor-teaching", "fixture-instructor-preparation", "fixture-instructor-logo"];
+  const aboutMedia = aboutMediaSlugs.map((slug) => {
+    const draftMedia: GalleryMedia = { ...galleryFixtureBase, id: slug, slug };
+    const approvedMedia: GalleryMedia = { ...draftMedia, mediaApproval: { status: "approved", approvalReference: "FIXTURE-MEDIA-001", revisionFingerprint: calculateGalleryMediaApprovalFingerprint(draftMedia, mediaDirectory) } };
+    return { ...approvedMedia, approval: approve(`galleryMedia/${slug}`, approvedMedia) };
+  });
+  const instructorFixture = { ...featuredInstructor, id: "fixture-instructor", slug: "fixture-instructor", portraitSlug: "fixture-instructor-portrait", supportingPhotoSlugs: ["fixture-instructor-underwater", "fixture-instructor-teaching", "fixture-instructor-preparation"], certificationLogoSlug: "fixture-instructor-logo", credentialVerification: { identity: "verified", owsi: "verified", currentStatus: "verified", idc: "verified", specialty: "verified", efr: "verified" } as const, mediaRightsStatus: "verified" as const, trademarkAuthorization: "verified" as const };
   const packageFixture: DivePackage = {
     slug: "fixture-package", name: "Fixture package", description: "Fixture description.",
     inclusions: ["Fixture inclusion."], mediaSlugs: ["fixture-photo"], approval: draft,
@@ -80,9 +89,10 @@ function createApprovedFixture(testContext: TestContext) {
       { ...galleryFixture, approval: approve("galleryMedia/fixture-photo", galleryFixture) },
       { ...approvedHeroDesktop, approval: approve("galleryMedia/fixture-hero-desktop", approvedHeroDesktop) },
       { ...approvedHeroMobile, approval: approve("galleryMedia/fixture-hero-mobile", approvedHeroMobile) },
+      ...aboutMedia,
     ],
     faqs: [{ slug: "fixture-faq", question: "Fixture question?", answer: "Fixture answer.", approval: approve("faqs/fixture-faq", { slug: "fixture-faq", question: "Fixture question?", answer: "Fixture answer.", approval: draft }) }],
-    instructors: [],
+    instructors: [{ ...instructorFixture, approval: approve("instructors/fixture-instructor", instructorFixture) }],
     testimonials: [],
   };
   const assets = Object.fromEntries(Object.entries(siteAssets).map(([name, asset]) => {

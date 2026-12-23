@@ -1,8 +1,8 @@
-import { ContentPage } from "@/components/layout/content-page";
+import { AboutSafetyPageContent } from "@/components/about-safety/about-safety-page";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata("/about-safety");
 
 export default function AboutSafetyPage() {
-  return <ContentPage pathname="/about-safety" />;
+  return <AboutSafetyPageContent />;
 }

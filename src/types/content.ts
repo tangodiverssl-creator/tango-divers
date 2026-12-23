@@ -17,6 +17,7 @@ export type LocalMediaPath = `/media/${string}`;
 
 export type GalleryMedia = ContentRecord & {
   readonly id?: string;
+  readonly contentSource?: "client-supplied";
   readonly title: string;
   readonly source: LocalMediaPath;
   readonly caption?: string;
@@ -106,10 +107,22 @@ export interface Faq extends ContentRecord {
 }
 
 export interface InstructorProfile extends ContentRecord {
+  readonly id: string;
   readonly name: string;
   readonly role: string;
   readonly bio: string;
   readonly qualifications: readonly string[];
+  readonly contentSource: "client-supplied";
+  readonly introductionHeading: string;
+  readonly biography: readonly string[];
+  readonly languages: readonly string[];
+  readonly teachingPhilosophy: readonly string[];
+  readonly closingStatement: string;
+  readonly supportingPhotoSlugs: readonly string[];
+  readonly certificationLogoSlug?: string;
+  readonly credentialVerification: Readonly<Record<"identity" | "owsi" | "currentStatus" | "idc" | "specialty" | "efr", "pending" | "verified">>;
+  readonly mediaRightsStatus: "pending" | "verified";
+  readonly trademarkAuthorization: "pending" | "verified";
   readonly portraitSlug?: string;
 }
 

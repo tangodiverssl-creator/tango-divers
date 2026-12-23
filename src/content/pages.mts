@@ -4,6 +4,7 @@ import { homepageContent, type HomepageContent } from "./homepage.mts";
 import { packagesPageContent } from "./packages.mts";
 import { diveSitesPageContent } from "./dive-sites.mts";
 import { galleryPageContent } from "./gallery.mts";
+import { aboutSafetyPageContent, type AboutSafetyPageContent } from "./about-safety.mts";
 
 export interface SitePage {
   readonly title: string;
@@ -27,6 +28,7 @@ export interface SitePage {
     readonly finalHeading: string; readonly finalDescription: string;
     readonly heroDesktopSlug: string; readonly heroMobileSlug: string; readonly mediaSlugs: readonly string[];
   };
+  readonly aboutSafetyPage?: AboutSafetyPageContent;
 }
 
 export const requiredSitePaths = [
@@ -64,9 +66,10 @@ export const sitePages = {
     approval: { status: "draft" },
   },
   "/about-safety": {
-    title: "About & Safety",
-    description: `Learn about ${businessConfig.name} and its diving practices.`,
-    paragraphs: ["Business, instructor and safety information is pending client review."],
+    title: "About & Safety in Tangalle | Tango Divers",
+    description: `Meet the instructor and explore draft diving preparation information for ${businessConfig.name} in Tangalle.`,
+    paragraphs: [aboutSafetyPageContent.heroDescription],
+    aboutSafetyPage: aboutSafetyPageContent,
     approval: { status: "draft" },
   },
   "/contact": {

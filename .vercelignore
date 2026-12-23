@@ -33,5 +33,6 @@ node_modules/
 # also fail closed if a deployment mechanism includes these despite exclusions.
 /public/brand/logo.png
 /public/media/hero/background.mp4
+/public/media/about-safety/certifications/padi-logo.webp
 
 /private/

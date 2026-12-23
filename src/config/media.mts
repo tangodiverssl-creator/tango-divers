@@ -77,3 +77,18 @@ export const galleryPageMedia = {
     captions: `/media/gallery/captions/${name}.vtt`,
   })),
 } as const;
+
+// About media paths include draft stock derivatives and reserved client originals.
+export const aboutSafetyMedia = {
+  heroDesktop: "/media/about-safety/hero/about-hero.webp",
+  heroMobile: "/media/about-safety/hero/about-hero-mobile.webp",
+  safety: "/media/about-safety/safety/preparation-01.webp",
+  equipment: "/media/about-safety/equipment/equipment.webp",
+  instructor: {
+    portrait: "/media/about-safety/instructor/portrait.webp",
+    underwater: "/media/about-safety/instructor/underwater-01.webp",
+    teaching: "/media/about-safety/instructor/teaching-01.webp",
+    preparation: "/media/about-safety/instructor/preparation-01.webp",
+  },
+  padiLogo: "/media/about-safety/certifications/padi-logo.svg",
+} as const satisfies Record<string, `/media/${string}` | Record<string, `/media/${string}`>>;
