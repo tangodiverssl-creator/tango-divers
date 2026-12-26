@@ -93,3 +93,5 @@ The Homepage Gallery preview now reuses three selected photograph records from t
 Phase 06B.1 adds local illustrative stock photography to the responsive hero, safety and equipment compositions and reuses a registered Gallery image for the introduction. All imagery and copy remain draft; the supplied unapproved portrait JPEG and PADI WebP are excluded from repository and deployment inputs. See [About & Safety media sources](docs/ABOUT_SAFETY_MEDIA_SOURCES.md).
 
 Phase 06B.2 displays a WebP derivative of the client-supplied instructor portrait in the restricted development preview and shared fullscreen viewer. The unchanged JPEG is retained under ignored `private/`; portrait publication permission and media approval remain pending. The three supporting instructor images and authorized PADI logo remain unavailable.
+
+https://tango-divers.netlify.app/
