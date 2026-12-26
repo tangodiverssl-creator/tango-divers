@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
@@ -13,6 +13,9 @@ import { homepageContent } from "../src/content/homepage.mts";
 import { galleryPageContent } from "../src/content/gallery.mts";
 import { calculateGalleryMediaApprovalFingerprint } from "../src/content/gallery-validation.mts";
 import { aboutSafetyPageContent, featuredInstructor } from "../src/content/about-safety.mts";
+import { contactFaqs, contactMediaRecords, contactPageContent } from "../src/content/contact.mts";
+import { businessConfig } from "../src/config/business.mts";
+import { calculateBusinessContactFingerprint, calculateBusinessLocationFingerprint } from "../src/content/contact-validation.mts";
 
 function createApprovedFixture(testContext: TestContext) {
   const fixtureRoot = mkdtempSync(join(tmpdir(), "tango-content-test-"));
@@ -23,6 +26,9 @@ function createApprovedFixture(testContext: TestContext) {
   mkdirSync(mediaDirectory, { recursive: true });
   const filename = join(mediaDirectory, "fixture.png");
   writeFileSync(filename, "Fixture bytes for hashing.");
+  const mapDirectory = join(publicDirectory, "map-data", "tangalle");
+  mkdirSync(mapDirectory, { recursive: true });
+  for (const name of ["metadata.json", "land.geojson"]) copyFileSync(join("public", "map-data", "tangalle", name), join(mapDirectory, name));
 
   const draft = { status: "draft" } as const;
   function approve(
@@ -52,6 +58,7 @@ function createApprovedFixture(testContext: TestContext) {
       } } : {}),
       ...(pathname === "/gallery" ? { galleryPage: { ...galleryPageContent, mediaSlugs: ["fixture-photo"], heroDesktopSlug: "fixture-hero-desktop", heroMobileSlug: "fixture-hero-mobile" } } : {}),
       ...(pathname === "/about-safety" ? { aboutSafetyPage: { ...aboutSafetyPageContent, heroMediaSlug: "fixture-about-hero", heroMobileMediaSlug: "fixture-about-hero-mobile", storyMediaSlug: "fixture-about-story", safetyMediaSlug: "fixture-about-safety", equipmentMediaSlug: "fixture-about-equipment", instructorId: "fixture-instructor", faqSlugs: ["fixture-faq"] } } : {}),
+      ...(pathname === "/contact" ? { contactPage: { ...contactPageContent, heroDesktopSlug: "fixture-contact-hero", heroMobileSlug: "fixture-contact-hero-mobile" } } : {}),
     };
     pages[pathname] = { ...page, approval: approve(pathname, page) };
   }
@@ -69,6 +76,11 @@ function createApprovedFixture(testContext: TestContext) {
   const aboutMediaSlugs = ["fixture-about-hero", "fixture-about-hero-mobile", "fixture-about-story", "fixture-about-safety", "fixture-about-equipment", "fixture-instructor-portrait", "fixture-instructor-underwater", "fixture-instructor-teaching", "fixture-instructor-preparation", "fixture-instructor-logo"];
   const aboutMedia = aboutMediaSlugs.map((slug) => {
     const draftMedia: GalleryMedia = { ...galleryFixtureBase, id: slug, slug };
+    const approvedMedia: GalleryMedia = { ...draftMedia, mediaApproval: { status: "approved", approvalReference: "FIXTURE-MEDIA-001", revisionFingerprint: calculateGalleryMediaApprovalFingerprint(draftMedia, mediaDirectory) } };
+    return { ...approvedMedia, approval: approve(`galleryMedia/${slug}`, approvedMedia) };
+  });
+  const contactMedia = ["fixture-contact-hero", "fixture-contact-hero-mobile"].map((slug) => {
+    const draftMedia: GalleryMedia = { ...galleryFixtureBase, id: slug, slug, stockProvenance: contactMediaRecords[0].stockProvenance };
     const approvedMedia: GalleryMedia = { ...draftMedia, mediaApproval: { status: "approved", approvalReference: "FIXTURE-MEDIA-001", revisionFingerprint: calculateGalleryMediaApprovalFingerprint(draftMedia, mediaDirectory) } };
     return { ...approvedMedia, approval: approve(`galleryMedia/${slug}`, approvedMedia) };
   });
@@ -90,8 +102,10 @@ function createApprovedFixture(testContext: TestContext) {
       { ...approvedHeroDesktop, approval: approve("galleryMedia/fixture-hero-desktop", approvedHeroDesktop) },
       { ...approvedHeroMobile, approval: approve("galleryMedia/fixture-hero-mobile", approvedHeroMobile) },
       ...aboutMedia,
+      ...contactMedia,
     ],
-    faqs: [{ slug: "fixture-faq", question: "Fixture question?", answer: "Fixture answer.", approval: approve("faqs/fixture-faq", { slug: "fixture-faq", question: "Fixture question?", answer: "Fixture answer.", approval: draft }) }],
+    faqs: [{ slug: "fixture-faq", question: "Fixture question?", answer: "Fixture answer.", approval: approve("faqs/fixture-faq", { slug: "fixture-faq", question: "Fixture question?", answer: "Fixture answer.", approval: draft }) },
+      ...contactFaqs.map((faq) => ({ ...faq, approval: approve(`faqs/${faq.slug}`, faq) }))],
     instructors: [{ ...instructorFixture, approval: approve("instructors/fixture-instructor", instructorFixture) }],
     testimonials: [],
   };
@@ -104,11 +118,28 @@ function createApprovedFixture(testContext: TestContext) {
       revisionFingerprint: calculateSiteAssetFingerprint(name, asset, publicDirectory),
     } }];
   })) as SiteAssets;
-  return { pages, records, assets, publicDirectory, appDirectory, mediaDirectory, filename };
+  const verifiedBusiness = { ...businessConfig, mapLocation: { ...businessConfig.mapLocation, verificationStatus: "verified" as const } };
+  const approvedLocationFingerprint = calculateBusinessLocationFingerprint(verifiedBusiness);
+  const business = { ...verifiedBusiness, contactMethodsApproval: { status: "approved" as const, approvalReference: "FIXTURE-CONTACT-001", revisionFingerprint: calculateBusinessContactFingerprint(verifiedBusiness) }, mapLocation: { ...verifiedBusiness.mapLocation,
+    approval: { status: "approved" as const, approvalReference: "FIXTURE-LOCATION-001", revisionFingerprint: approvedLocationFingerprint },
+    embedApproval: { status: "approved" as const, approvalReference: "FIXTURE-EMBED-001", revisionFingerprint: approvedLocationFingerprint } } };
+  return { pages, records, assets, business, publicDirectory, appDirectory, mediaDirectory, filename };
 }
 
 test("the expected routes and complete approved fixture pass publication checks", (testContext) => {
   assert.deepEqual(getLaunchBlockers(createApprovedFixture(testContext)), []);
+});
+
+test("public release fails closed when Contact content or location approval is removed", (testContext) => {
+  const fixture = createApprovedFixture(testContext);
+  const contact = fixture.pages["/contact"];
+  assert.ok(getLaunchBlockers({ ...fixture, pages: { ...fixture.pages, "/contact": { ...contact, contactPage: undefined } } }).some((blocker) => blocker.includes("/contact requires approved page content")));
+  const business = { ...fixture.business, mapLocation: { ...fixture.business.mapLocation, approval: { status: "draft" as const } } };
+  assert.ok(getLaunchBlockers({ ...fixture, business }).some((blocker) => blocker.includes("Contact business location requires written")));
+  const unapprovedEmbed = { ...fixture.business, mapLocation: { ...fixture.business.mapLocation, embedApproval: { status: "draft" as const } } };
+  assert.ok(getLaunchBlockers({ ...fixture, business: unapprovedEmbed }).some((blocker) => blocker.includes("third-party map integration")));
+  const changedSocial = { ...fixture.business, socialLinks: { ...fixture.business.socialLinks, facebook: { ...fixture.business.socialLinks.facebook, url: "https://facebook.com/changed" as const } } };
+  assert.ok(getLaunchBlockers({ ...fixture, business: changedSocial }).some((blocker) => blocker.includes("social destinations approval is stale")));
 });
 
 test("every required brand and hero asset rejects edited bytes, missing files and draft approval", (testContext) => {

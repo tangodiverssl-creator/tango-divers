@@ -92,3 +92,8 @@ export const aboutSafetyMedia = {
   },
   padiLogo: "/media/about-safety/certifications/padi-logo.svg",
 } as const satisfies Record<string, `/media/${string}` | Record<string, `/media/${string}`>>;
+
+export const contactMedia = {
+  heroDesktop: "/media/contact/hero/contact-hero.webp",
+  heroMobile: "/media/contact/hero/contact-hero-mobile.webp",
+} as const;

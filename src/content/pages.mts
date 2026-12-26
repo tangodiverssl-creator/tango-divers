@@ -5,6 +5,7 @@ import { packagesPageContent } from "./packages.mts";
 import { diveSitesPageContent } from "./dive-sites.mts";
 import { galleryPageContent } from "./gallery.mts";
 import { aboutSafetyPageContent, type AboutSafetyPageContent } from "./about-safety.mts";
+import { contactPageContent, type ContactPageContent } from "./contact.mts";
 
 export interface SitePage {
   readonly title: string;
@@ -29,6 +30,7 @@ export interface SitePage {
     readonly heroDesktopSlug: string; readonly heroMobileSlug: string; readonly mediaSlugs: readonly string[];
   };
   readonly aboutSafetyPage?: AboutSafetyPageContent;
+  readonly contactPage?: ContactPageContent;
 }
 
 export const requiredSitePaths = [
@@ -73,15 +75,16 @@ export const sitePages = {
     approval: { status: "draft" },
   },
   "/contact": {
-    title: "Contact",
-    description: `Contact ${businessConfig.name} in ${businessConfig.location} by WhatsApp, telephone or email.`,
-    paragraphs: ["Use the links below to enquire about diving."],
+    title: "Contact Tango Divers in Tangalle | WhatsApp, Phone & Directions",
+    description: `Contact ${businessConfig.name} in ${businessConfig.location} by WhatsApp, telephone or email. Optionally load Google Maps or open directions.`,
+    paragraphs: [contactPageContent.heroDescription],
+    contactPage: contactPageContent,
     approval: { status: "draft" },
   },
   "/privacy-policy": {
     title: "Privacy Policy",
     description: `The privacy policy page for ${businessConfig.name}.`,
-    paragraphs: ["The privacy policy is pending business review and approval."],
+    paragraphs: ["Draft for review: The Contact page includes a Google Maps Satellite embed that may load automatically as you reach the map section. Your browser can connect to Google without a separate activation click. Google may receive your IP address, browser information and other request data, and may use cookies or other storage. Get directions opens Google Maps in a separate tab when you choose it. Google's Privacy Policy describes its practices. Final policy wording and any applicable consent requirements need business and legal review before publication."],
     approval: { status: "draft" },
   },
   "/terms-and-conditions": {
@@ -93,7 +96,7 @@ export const sitePages = {
   "/cookie-policy": {
     title: "Cookie Policy",
     description: `The cookie policy page for ${businessConfig.name}.`,
-    paragraphs: ["The cookie policy is pending business review and approval."],
+    paragraphs: ["Draft for review: This website does not set a Contact map preference cookie. The Google Maps iframe may load automatically when you reach the Contact map section, and Google may use third-party cookies or other browser storage. A separate Get directions link opens Google Maps only when you choose it. The final cookie policy and any applicable consent requirements need business and legal review before publication."],
     approval: { status: "draft" },
   },
   "/refund-policy": {

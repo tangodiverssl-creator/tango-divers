@@ -4,6 +4,7 @@ import { packageMedia } from "../config/media.mts";
 import { demonstrationDiveSites, diveSiteGalleryRecords } from "./dive-sites.mts";
 import { galleryHeroMedia, sampleGalleryMedia } from "./gallery.mts";
 import { aboutSafetyFaqs, aboutSafetyMediaRecords, featuredInstructor } from "./about-safety.mts";
+import { contactFaqs, contactMediaRecords } from "./contact.mts";
 import type {
   CustomerTestimonial,
   DivePackage,
@@ -30,8 +31,8 @@ export const publicationRecords: PublicationRecords = {
     kind: "photo" as const, slug, source, title: `Pending package photograph: ${slug}`,
     alt: "Package photograph pending verified description", demonstration: true,
     approval: { status: "draft" as const },
-  })), ...diveSiteGalleryRecords, ...galleryHeroMedia, ...sampleGalleryMedia, ...aboutSafetyMediaRecords],
-  faqs: [...homepageFrequentlyAskedQuestions, ...aboutSafetyFaqs],
+  })), ...diveSiteGalleryRecords, ...galleryHeroMedia, ...sampleGalleryMedia, ...aboutSafetyMediaRecords, ...contactMediaRecords],
+  faqs: [...homepageFrequentlyAskedQuestions, ...aboutSafetyFaqs, ...contactFaqs],
   instructors: [featuredInstructor],
   testimonials: [],
 };

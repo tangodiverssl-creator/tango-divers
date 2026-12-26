@@ -8,6 +8,8 @@ import { siteAssets, getSiteAssetBlockers, getPublicInventoryBlockers, type Site
 import { getLocalMapBlockers } from "../config/map-provider.mts";
 import { getGalleryPageBlockers } from "./gallery-validation.mts";
 import { getAboutSafetyBlockers } from "./about-safety-validation.mts";
+import { getContactBlockers } from "./contact-validation.mts";
+import { businessConfig, type BusinessConfig } from "../config/business.mts";
 
 type PublicationContent = Parameters<typeof calculatePublicationFingerprint>[1];
 
@@ -61,6 +63,7 @@ export function getLaunchBlockers({
   mediaDirectory = "public/media",
   assets = siteAssets,
   publicDirectory = "public",
+  business = businessConfig,
 }: {
   pages?: Readonly<Record<string, SitePage>>;
   records?: PublicationRecords;
@@ -68,6 +71,7 @@ export function getLaunchBlockers({
   mediaDirectory?: string;
   assets?: SiteAssets;
   publicDirectory?: string;
+  business?: BusinessConfig;
 } = {}): string[] {
   const blockers: string[] = [
     ...getSiteAssetBlockers(assets, publicDirectory),
@@ -76,6 +80,7 @@ export function getLaunchBlockers({
     ...(pages["/explore-dive-sites"]?.diveSitesPage ? getLocalMapBlockers(undefined, publicDirectory) : []),
     ...getGalleryPageBlockers(pages["/gallery"]?.galleryPage, records, mediaDirectory),
     ...getAboutSafetyBlockers(pages["/about-safety"]?.aboutSafetyPage, records, mediaDirectory),
+    ...getContactBlockers(pages["/contact"]?.contactPage, records, business, mediaDirectory),
   ];
   const appPages = new Set<string>();
   for (const pathname of findAppPages(appDirectory)) {
