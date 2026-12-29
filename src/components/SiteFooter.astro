@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/brand/logo.webp";
+import { getBusiness, getGallery, getLegalPages } from "../lib/content.ts";
+import { primaryNavigation } from "../lib/navigation.ts";
+import Band from "./Band.astro";
+import EnquireLink from "./EnquireLink.astro";
+
+const [business, legalPages, gallery] = await Promise.all([getBusiness(), getLegalPages(), getGallery()]);
+const showsStockPhotos = gallery.some(({ data }) => data.stock);
+---
+
+<footer>
+  <Band depth="deep">
+    <div class="container columns">
+      <div class="introduction">
+        <Image src={logo} alt="" width={150} height={150} densities={[1, 2]} />
+        <p>Scuba diving in {business.locality}, {business.country}.</p>
+        <EnquireLink>Enquire on WhatsApp</EnquireLink>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>{primaryNavigation.map(({ href, label }) => <li><a {href}>{label}</a></li>)}</ul>
+      </nav>
+      <div>
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href={`tel:${business.phone}`}>{business.phoneDisplay}</a></li>
+          <li><a href={`mailto:${business.email}`}>{business.email}</a></li>
+          <li><a href={business.directionsUrl} target="_blank" rel="noopener">Get directions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow</h2>
+        <ul>{business.social.map(({ label, url }) => <li><a href={url} target="_blank" rel="noopener">{label}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="container closing">
+      <p>© {new Date().getFullYear()} {business.name}.{showsStockPhotos && " Some photos and clips are licensed stock, not Tango Divers trips."}</p>
+      <ul>{legalPages.map(({ id, data }) => <li><a href={`/${id}`}>{data.title}</a></li>)}</ul>
+    </div>
+  </Band>
+</footer>
+
+<style>
+  footer {
+    margin-top: calc(var(--band-space) + var(--wave));
+  }
+  /* The home page already ends at this depth, so the sections join. */
+  :global(main:has(> [data-depth="deep"]:last-child)) + footer {
+    margin-top: 0;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 2.5rem;
+  }
+  .introduction {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+  h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  li a:hover {
+    text-decoration: underline;
+  }
+  .closing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    margin-top: 3rem;
+    padding-block: 1.25rem 3rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+    color: var(--quiet);
+  }
+  .closing ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+  }
+</style>

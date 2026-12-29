@@ -1,0 +1,68 @@
+---
+import { getGallery, getPage } from "../../lib/content.ts";
+import Button from "../Button.astro";
+import Photo from "../Photo.astro";
+
+const [{ section }, gallery] = await Promise.all([getPage("home"), getGallery()]);
+const { heading, text } = section("gallery");
+const photos = gallery.filter(({ data }) => !data.video).slice(0, 5);
+---
+
+<section class="container">
+  <div class="heading reveal">
+    <h2>{heading}</h2>
+    <p class="lead">{text}</p>
+  </div>
+  <div class="mosaic">
+    {
+      photos.map(({ data }) => (
+        <Photo src={data.photo} alt={data.alt} widths={[360, 640, 960]} sizes="(min-width: 48rem) 38rem, 50vw" class="reveal" />
+      ))
+    }
+  </div>
+  <Button variant="outline" href="/gallery">Open the gallery</Button>
+</section>
+
+<style>
+  section {
+    margin-top: var(--band-space);
+  }
+  .heading {
+    display: grid;
+    gap: 1rem;
+  }
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-block: 2.5rem;
+  }
+  .mosaic :global(picture) {
+    aspect-ratio: 4 / 5;
+  }
+  .mosaic :global(picture:first-child) {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+  .mosaic :global(img) {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+  @media (min-width: 48rem) {
+    .mosaic {
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: repeat(2, minmax(16rem, 22vw));
+    }
+    .mosaic :global(picture) {
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+    .mosaic :global(picture:first-child) {
+      grid-column: auto;
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+  }
+</style>

@@ -1,0 +1,11 @@
+{
+  "confirmed": false,
+  "name": "Turtle Reef",
+  "minDepth": 6,
+  "maxDepth": 12,
+  "level": "Beginner",
+  "latitude": 6.023712,
+  "longitude": 80.843,
+  "description": null,
+  "photos": []
+}

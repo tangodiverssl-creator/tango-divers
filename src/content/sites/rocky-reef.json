@@ -1,0 +1,11 @@
+{
+  "confirmed": false,
+  "name": "Rocky Reef",
+  "minDepth": 10,
+  "maxDepth": 18,
+  "level": "Intermediate",
+  "latitude": 5.999981,
+  "longitude": 80.784,
+  "description": null,
+  "photos": []
+}

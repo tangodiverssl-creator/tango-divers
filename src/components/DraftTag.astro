@@ -1,0 +1,20 @@
+---
+// Marks a record Tango Divers has not confirmed. Production builds cannot contain one.
+interface Props {
+  confirmed: boolean;
+}
+---
+
+{!Astro.props.confirmed && <span>Sample details</span>}
+
+<style>
+  span {
+    display: inline-block;
+    padding: 0.125rem 0.625rem;
+    border: 1px dashed currentColor;
+    border-radius: 1rem;
+    font: 600 0.8125rem/1.5 var(--font-body);
+    letter-spacing: 0;
+    vertical-align: middle;
+  }
+</style>

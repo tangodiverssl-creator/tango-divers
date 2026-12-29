@@ -1,0 +1,17 @@
+{
+  "confirmed": false,
+  "title": "Contact Tango Divers in Tangalle | WhatsApp and Directions",
+  "description": "Contact Tango Divers in Tangalle, Sri Lanka by WhatsApp, phone or email, and get directions.",
+  "heading": "Your next adventure starts with a conversation.",
+  "intro": "WhatsApp is the quickest way to reach us. Tell us your dates, group size and diving experience.",
+  "sections": {
+    "form": {
+      "heading": "Tell us about your dive",
+      "text": "Nothing is sent until you press send in WhatsApp."
+    },
+    "map": {
+      "heading": "Find us in Tangalle",
+      "text": "Open Google Maps for directions from where you are."
+    }
+  }
+}

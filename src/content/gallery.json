@@ -1,0 +1,141 @@
+[
+  {
+    "id": "divers-yellow-fish",
+    "category": "underwater",
+    "title": "Divers among the reef",
+    "alt": "Two scuba divers beside a reef with a school of yellow fish",
+    "stock": true,
+    "photo": "../assets/photos/divers-yellow-fish.webp"
+  },
+  {
+    "id": "turtle-close-up",
+    "category": "marine-life",
+    "title": "Sea turtle in clear water",
+    "alt": "Close view of a sea turtle swimming in clear water",
+    "stock": true,
+    "photo": "../assets/photos/turtle-close-up.webp"
+  },
+  {
+    "id": "seagrass-light",
+    "category": "underwater",
+    "title": "Sunlight over seagrass",
+    "alt": "Sunlight moving across shallow water and a seagrass bed",
+    "stock": true,
+    "photo": "../assets/video/seagrass-light-poster.webp",
+    "video": "seagrass-light"
+  },
+  {
+    "id": "diver-over-reef",
+    "category": "diving",
+    "title": "Along the reef",
+    "alt": "Scuba diver with yellow fins seen from behind above a coral reef",
+    "stock": true,
+    "photo": "../assets/photos/diver-over-reef.webp"
+  },
+  {
+    "id": "diver-emerald-water",
+    "category": "underwater",
+    "title": "Into the green",
+    "alt": "Diver gliding over a reef in emerald water, seen from above",
+    "stock": true,
+    "photo": "../assets/photos/diver-emerald-water.webp"
+  },
+  {
+    "id": "rocky-outcrop",
+    "category": "marine-life",
+    "title": "Rock and coral",
+    "alt": "Coral and sponges growing across an underwater rocky outcrop",
+    "stock": true,
+    "photo": "../assets/photos/rocky-outcrop.webp"
+  },
+  {
+    "id": "turtle-below-surface",
+    "category": "marine-life",
+    "title": "Beneath the surface",
+    "alt": "Sea turtle swimming below a sunlit ocean surface",
+    "stock": true,
+    "photo": "../assets/photos/turtle-below-surface.webp"
+  },
+  {
+    "id": "scuba-tanks",
+    "category": "equipment",
+    "title": "Dive equipment",
+    "alt": "Two silver scuba tanks with regulators against a wall",
+    "stock": true,
+    "photo": "../assets/photos/scuba-tanks.webp"
+  },
+  {
+    "id": "turtle-over-reef",
+    "category": "marine-life",
+    "title": "Sea turtle over the reef",
+    "alt": "Sea turtle swimming above a coral-covered seabed",
+    "stock": true,
+    "photo": "../assets/video/turtle-over-reef-poster.webp",
+    "video": "turtle-over-reef"
+  },
+  {
+    "id": "diver-sunken-anchor",
+    "category": "underwater",
+    "title": "The old anchor",
+    "alt": "Scuba diver behind a coral-covered anchor on a reef",
+    "stock": true,
+    "photo": "../assets/photos/diver-sunken-anchor.webp"
+  },
+  {
+    "id": "diver-and-turtle",
+    "category": "diving",
+    "title": "Across the reef",
+    "alt": "Scuba diver swimming near a sea turtle over a reef",
+    "stock": true,
+    "photo": "../assets/photos/diver-and-turtle.webp"
+  },
+  {
+    "id": "reef-orange-fish",
+    "category": "marine-life",
+    "title": "Reef life",
+    "alt": "Small orange fish swimming around a coral-covered reef",
+    "stock": true,
+    "photo": "../assets/photos/reef-orange-fish.webp"
+  },
+  {
+    "id": "reef-blue-water",
+    "category": "marine-life",
+    "title": "Reef in blue water",
+    "alt": "Coral formation and small fish in clear blue water",
+    "stock": true,
+    "photo": "../assets/photos/reef-blue-water.webp"
+  },
+  {
+    "id": "diver-above-reef",
+    "category": "diving",
+    "title": "Diver above the reef",
+    "alt": "Scuba diver swimming above a coral reef with fish nearby",
+    "stock": true,
+    "photo": "../assets/video/diver-above-reef-poster.webp",
+    "video": "diver-above-reef"
+  },
+  {
+    "id": "diver-pink-fins",
+    "category": "underwater",
+    "title": "Open water",
+    "alt": "Scuba diver with pink fins swimming through open blue water",
+    "stock": true,
+    "photo": "../assets/photos/diver-pink-fins.webp"
+  },
+  {
+    "id": "diver-rocky-reef",
+    "category": "diving",
+    "title": "A deeper view",
+    "alt": "Scuba diver seen from behind above a rocky reef",
+    "stock": true,
+    "photo": "../assets/photos/diver-rocky-reef.webp"
+  },
+  {
+    "id": "pink-coral",
+    "category": "marine-life",
+    "title": "Coral and fish",
+    "alt": "Pink coral formation with small fish swimming nearby",
+    "stock": true,
+    "photo": "../assets/photos/pink-coral.webp"
+  }
+]

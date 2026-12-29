@@ -1,0 +1,70 @@
+---
+import Band from "../components/Band.astro";
+import EnquireLink from "../components/EnquireLink.astro";
+import FaqList from "../components/FaqList.astro";
+import BookingAndInstructor from "../components/home/BookingAndInstructor.astro";
+import DepthChart from "../components/home/DepthChart.astro";
+import DepthGauge from "../components/home/DepthGauge.astro";
+import FeaturedPackages from "../components/home/FeaturedPackages.astro";
+import GalleryPreview from "../components/home/GalleryPreview.astro";
+import Opening from "../components/home/Opening.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getFaqs, getPage } from "../lib/content.ts";
+import { faqSchema } from "../lib/structured-data.ts";
+
+const [page, faqs] = await Promise.all([getPage("home"), getFaqs("home")]);
+const faq = page.section("faq");
+const enquire = page.section("enquire");
+---
+
+<BaseLayout title={page.title} description={page.description} ownHeader depth="deep" schema={[faqSchema(faqs)]}>
+  <DepthGauge />
+  <Opening />
+  <Band depth="shallows"><FeaturedPackages /></Band>
+  <Band depth="drop-off"><BookingAndInstructor /></Band>
+  <Band depth="reef">
+    <DepthChart />
+    <GalleryPreview />
+  </Band>
+  <Band depth="deep">
+    <section class="container questions">
+      <div>
+        <h2>{faq.heading}</h2>
+        <p class="lead">{faq.text}</p>
+      </div>
+      <FaqList {faqs} />
+    </section>
+    <section class="container enquire reveal">
+      <h2>{enquire.heading}</h2>
+      <p class="lead">{enquire.text}</p>
+      <EnquireLink variant="coral">Plan your dive on WhatsApp</EnquireLink>
+    </section>
+  </Band>
+</BaseLayout>
+
+<style>
+  .questions {
+    display: grid;
+    gap: 2.5rem clamp(3rem, 6vw, 6rem);
+  }
+  .questions > div:first-child {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+  @media (min-width: 60rem) {
+    .questions {
+      grid-template-columns: 1fr 1.6fr;
+    }
+  }
+  .enquire {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+    margin-top: var(--band-space);
+  }
+  .enquire h2 {
+    max-width: 16ch;
+    font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+  }
+</style>

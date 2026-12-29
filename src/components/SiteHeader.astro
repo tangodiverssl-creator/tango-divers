@@ -1,0 +1,106 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/brand/logo.webp";
+import { primaryNavigation } from "../lib/navigation.ts";
+import EnquireLink from "./EnquireLink.astro";
+
+const currentPath = Astro.url.pathname.replace(/\.html$/, "");
+---
+
+<header class="site-header container">
+  <a class="brand" href="/"><Image src={logo} alt="Tango Divers, home" width={88} height={88} densities={[1, 2]} loading="eager" /></a>
+  <button class="menu-button" popovertarget="site-menu">Menu</button>
+  <nav id="site-menu" popover aria-label="Main">
+    <ul>
+      {
+        primaryNavigation.map(({ href, label }) => (
+          <li>
+            <a {href} aria-current={href === currentPath ? "page" : undefined}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <button class="menu-button" popovertarget="site-menu" popovertargetaction="hide">Close</button>
+  </nav>
+  <div class="header-action"><EnquireLink>Book on WhatsApp</EnquireLink></div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 0.75rem;
+  }
+  .brand img {
+    width: clamp(4rem, 7vw, 5.5rem);
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+  .menu-button {
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    border: 2px solid currentColor;
+    border-radius: 2rem;
+    font-weight: 600;
+  }
+  @media (min-width: 64rem) {
+    /* The popover becomes a plain row of links. */
+    nav {
+      position: static;
+      display: block;
+      width: auto;
+      margin: 0 0 0 auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+    }
+    ul {
+      display: flex;
+      gap: clamp(1.5rem, 2.6vw, 2.75rem);
+    }
+    .menu-button {
+      display: none;
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .header-action {
+      display: none;
+    }
+    nav {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 1.25rem var(--gutter);
+      border: 0;
+      background: var(--abyss);
+      color: var(--foam);
+    }
+    nav:popover-open {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    nav a {
+      min-height: 4rem;
+      font: 700 1.875rem var(--font-heading);
+    }
+  }
+</style>

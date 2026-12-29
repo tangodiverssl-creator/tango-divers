@@ -1,0 +1,18 @@
+{
+  "confirmed": false,
+  "order": 3,
+  "name": "Ultimate Ocean Adventure",
+  "description": "Spend more time exploring the ocean through multiple underwater environments.",
+  "level": "Extended",
+  "durationMinutes": 360,
+  "locationCount": 3,
+  "sites": [
+    "coral-garden",
+    "rocky-reef"
+  ],
+  "priceUsd": 165,
+  "priceLkr": 35000,
+  "includes": [],
+  "photo": "../../assets/photos/package-ultimate-ocean.webp",
+  "photoAlt": "Diver hanging in sunbeams above a reef with orange fish"
+}

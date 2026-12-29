@@ -1,0 +1,24 @@
+---
+// A full-width section at one depth, with a wave edge over the section above.
+interface Props {
+  depth: "shallows" | "drop-off" | "reef" | "deep";
+}
+---
+
+<div class="band" data-depth={Astro.props.depth}><slot /></div>
+
+<style>
+  .band {
+    position: relative;
+    padding-block: var(--band-space);
+  }
+  .band::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc(100% - 1px);
+    height: var(--wave);
+    background: var(--bg);
+    mask: url("../assets/wave.svg") center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+</style>

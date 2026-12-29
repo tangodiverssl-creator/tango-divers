@@ -1,0 +1,37 @@
+{
+  "confirmed": false,
+  "title": "Scuba Diving in Tangalle, Sri Lanka | Tango Divers",
+  "description": "Scuba diving in Tangalle on Sri Lanka's south coast. Compare dive packages, explore dive sites and plan your dive with Tango Divers on WhatsApp.",
+  "heading": "Dive into the beauty of Tangalle.",
+  "intro": "Leave the shore behind and see a different side of Sri Lanka with Tango Divers.",
+  "sections": {
+    "below": {
+      "heading": "A different world awaits beneath the surface.",
+      "text": "Whether you are curious about a first dive or planning to return beneath the waves, tell us about the underwater experience you have in mind."
+    },
+    "packages": {
+      "heading": "Find your next adventure.",
+      "text": "Three ways into the water, from a first breath to a full day of diving."
+    },
+    "booking": {
+      "heading": "Booking is a conversation.",
+      "text": "Pick a dive, tell us your date and group, and send the message from your own WhatsApp. Tango Divers replies to confirm your place."
+    },
+    "sites": {
+      "heading": "How deep would you like to go?",
+      "text": "Every site starts at the surface. The bars show how far down each one takes you."
+    },
+    "gallery": {
+      "heading": "See life from another perspective.",
+      "text": "Turtles, reefs and open water."
+    },
+    "faq": {
+      "heading": "Before you dive.",
+      "text": "Something else on your mind? Ask us on WhatsApp."
+    },
+    "enquire": {
+      "heading": "Your next adventure starts beneath the waves.",
+      "text": "Tell us when you are in Tangalle and we will plan the dive together."
+    }
+  }
+}

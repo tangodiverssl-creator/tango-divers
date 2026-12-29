@@ -1,0 +1,27 @@
+---
+import { render } from "astro:content";
+import PageLayout from "../layouts/PageLayout.astro";
+import { getLegalPages } from "../lib/content.ts";
+
+export async function getStaticPaths() {
+  return (await getLegalPages()).map((legalPage) => ({ params: { legal: legalPage.id }, props: { legalPage } }));
+}
+
+const { data } = Astro.props.legalPage;
+const { Content } = await render(Astro.props.legalPage);
+---
+
+<PageLayout title={`${data.title} | Tango Divers`} description={data.description} heading={data.title}>
+  <div class="container prose"><Content /></div>
+</PageLayout>
+
+<style>
+  .prose {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .prose :global(h2) {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+// Inner pages: one calm colour, a heading and the page content.
+import { breadcrumbSchema } from "../lib/structured-data.ts";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  intro?: string;
+  depth?: "surface" | "reef" | "deep";
+  schema?: object[];
+}
+
+const { title, description, heading, intro, depth = "surface", schema = [] } = Astro.props;
+const breadcrumb = breadcrumbSchema(heading, new URL(Astro.url.pathname.replace(/\.html$/, ""), Astro.site), Astro.site!);
+---
+
+<BaseLayout {title} {description} {depth} schema={[breadcrumb, ...schema]}>
+  <header class="page-heading container">
+    <h1>{heading}</h1>
+    {intro && <p class="lead">{intro}</p>}
+  </header>
+  <slot />
+</BaseLayout>
+
+<style>
+  .page-heading {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(2rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem);
+  }
+</style>

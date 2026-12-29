@@ -1,0 +1,117 @@
+---
+import coastPhoto from "../assets/photos/tangalle-coast.webp";
+import Button from "../components/Button.astro";
+import EnquiryForm from "../components/EnquiryForm.astro";
+import FaqList from "../components/FaqList.astro";
+import Photo from "../components/Photo.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+import { getBusiness, getFaqs, getPage } from "../lib/content.ts";
+import { faqSchema } from "../lib/structured-data.ts";
+
+const [page, business, faqs] = await Promise.all([getPage("contact"), getBusiness(), getFaqs("contact")]);
+const form = page.section("form");
+const map = page.section("map");
+---
+
+<PageLayout {...page} schema={[faqSchema(faqs)]}>
+  <div class="container columns">
+    <section>
+      <h2>{form.heading}</h2>
+      <p class="lead">{form.text}</p>
+      <EnquiryForm />
+    </section>
+    <section>
+      <h2>Other ways to reach us</h2>
+      <dl>
+        <dt>Phone and WhatsApp</dt>
+        <dd><a href={`tel:${business.phone}`}>{business.phoneDisplay}</a></dd>
+        <dt>Email</dt>
+        <dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+        {
+          business.social.map(({ label, url }) => (
+            <>
+              <dt>{label}</dt>
+              <dd>
+                <a href={url} target="_blank" rel="noopener">
+                  Follow us on {label}
+                </a>
+              </dd>
+            </>
+          ))
+        }
+      </dl>
+    </section>
+  </div>
+
+  <section class="place">
+    <Photo src={coastPhoto} alt="Rocky coastline at Tangalle with trees, houses and waves, seen from above" widths={[640, 1080, 1920]} sizes="100vw" />
+    <div class="container">
+      <div class="card" data-depth="surface">
+        <h2>{map.heading}</h2>
+        <p>{map.text}</p>
+        <Button href={business.directionsUrl} target="_blank" rel="noopener">Get directions</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2>Questions about getting in touch</h2>
+    <FaqList {faqs} />
+  </section>
+</PageLayout>
+
+<style>
+  .columns {
+    display: grid;
+    gap: 4rem clamp(3rem, 8vw, 8rem);
+  }
+  section > h2 {
+    margin-bottom: 1rem;
+  }
+  .lead {
+    margin-bottom: 2rem;
+  }
+  dt {
+    font-size: 0.9375rem;
+    color: var(--quiet);
+  }
+  dd {
+    margin: 0 0 1rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  dd a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+  .place {
+    position: relative;
+    margin-block: var(--band-space);
+  }
+  .place :global(img) {
+    width: 100%;
+    height: clamp(18rem, 52vw, 40rem);
+    object-fit: cover;
+  }
+  .card {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    padding-block: 2rem;
+  }
+  @media (min-width: 60rem) {
+    .columns {
+      grid-template-columns: 1.5fr 1fr;
+    }
+    .place > .container {
+      position: absolute;
+      inset: auto 0 3rem;
+    }
+    .card {
+      width: fit-content;
+      padding: 2.5rem;
+      border-radius: var(--radius);
+    }
+  }
+</style>

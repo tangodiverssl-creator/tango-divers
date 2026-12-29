@@ -1,0 +1,123 @@
+---
+// Dive sites as a cross-section of the sea: each bar covers the site's depth range.
+import { getPage, getSites } from "../../lib/content.ts";
+import { formatDepth } from "../../lib/format.ts";
+import Button from "../Button.astro";
+import DraftTag from "../DraftTag.astro";
+
+const [{ section }, sites] = await Promise.all([getPage("home"), getSites()]);
+const { heading, text } = section("sites");
+const deepest = Math.max(...sites.map(({ data }) => data.maxDepth));
+const confirmed = sites.every(({ data }) => data.confirmed);
+---
+
+<section class="container">
+  <div class="heading reveal">
+    <h2>{heading}</h2>
+    <p class="lead">{text}</p>
+    <DraftTag {confirmed} />
+  </div>
+  <ul class="chart">
+    {
+      sites.map(({ id, data }) => (
+        <li style={`--from: ${data.minDepth / deepest}; --to: ${data.maxDepth / deepest}`}>
+          <a href={`/explore-dive-sites#${id}`}>
+            <span class="name">{data.name}</span>
+            <span class="facts-line">
+              {data.level}, {formatDepth(data)}
+            </span>
+            <span class="track" aria-hidden="true">
+              <span class="range" />
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <Button variant="outline" href="/explore-dive-sites">See them on the map</Button>
+</section>
+
+<style>
+  .heading {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+  .chart {
+    display: grid;
+    gap: 1.25rem;
+    margin-block: 2.5rem;
+  }
+  .chart a {
+    display: grid;
+    text-decoration: none;
+  }
+  .name {
+    font-weight: 700;
+  }
+  .chart a:hover .name {
+    text-decoration: underline;
+  }
+  .facts-line {
+    font-size: 0.9375rem;
+    color: var(--quiet);
+  }
+  /* Phones: the bars run sideways, from shallow on the left to deep on the right. */
+  .track {
+    position: relative;
+    height: 1.25rem;
+    margin-top: 0.5rem;
+    background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+  }
+  .range {
+    position: absolute;
+    inset: 0 calc((1 - var(--to)) * 100%) 0 calc(var(--from) * 100%);
+    border-radius: 1rem;
+    background: var(--turquoise);
+    transform-origin: left;
+  }
+  .chart a:hover .range {
+    background: var(--foam);
+  }
+  @media (min-width: 60rem) {
+    .chart {
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      margin-top: 4rem;
+    }
+    .chart a {
+      grid-template-rows: 3.5rem auto 26rem;
+    }
+    .name {
+      align-self: end;
+      line-height: 1.25;
+    }
+    .track {
+      height: auto;
+      margin-top: 1rem;
+      border-top: 2px solid var(--line);
+      background: linear-gradient(var(--line), var(--line)) 1.25rem 0 / 1px 100% no-repeat;
+    }
+    .range {
+      inset: calc(var(--from) * 100%) auto calc((1 - var(--to)) * 100%) 0;
+      width: 2.5rem;
+      transform-origin: top;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .range {
+        animation-name: sound;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+    }
+  }
+  @keyframes sound {
+    from {
+      scale: 0;
+    }
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+// Decorative depth line for wide screens. Driven only by CSS, so it costs no script.
+---
+
+<div class="gauge" aria-hidden="true"><span></span></div>
+
+<style>
+  .gauge {
+    display: none;
+  }
+  @media (min-width: 86rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .gauge {
+        position: fixed;
+        inset: 18vh auto 18vh 1.75rem;
+        z-index: 4;
+        display: block;
+        width: 1px;
+        background: #ffffff80;
+        mix-blend-mode: difference;
+      }
+      span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        color: #fff;
+        font: 600 0.875rem/1 var(--font-body);
+        white-space: nowrap;
+        translate: 0 -50%;
+        animation-name: descend;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+      }
+      span::before {
+        content: "";
+        display: inline-block;
+        width: 0.75rem;
+        height: 2px;
+        margin-right: 0.5rem;
+        background: currentColor;
+        vertical-align: middle;
+      }
+      span::after {
+        counter-reset: depth var(--depth);
+        content: counter(depth) " m";
+      }
+    }
+  }
+  @keyframes descend {
+    from {
+      --depth: 0;
+      top: 0;
+    }
+    to {
+      --depth: 25;
+      top: 100%;
+    }
+  }
+</style>

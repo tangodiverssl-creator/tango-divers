@@ -1,0 +1,113 @@
+---
+// Panels stack over each other while scrolling, using sticky positioning only.
+import { getPackages, getPage } from "../../lib/content.ts";
+import { formatDuration, formatPrices } from "../../lib/format.ts";
+import DraftTag from "../DraftTag.astro";
+import EnquireLink from "../EnquireLink.astro";
+import Photo from "../Photo.astro";
+
+const [{ section }, packages] = await Promise.all([getPage("home"), getPackages()]);
+const { heading, text } = section("packages");
+---
+
+<section class="container">
+  <div class="heading reveal">
+    <h2>{heading}</h2>
+    <p class="lead">{text}</p>
+  </div>
+  <div class="stack">
+    {
+      packages.map(({ id, data }, index) => (
+        <article data-depth="surface" style={`--index: ${index}`}>
+          <Photo src={data.photo} alt={data.photoAlt} widths={[400, 640, 900, 1200]} sizes="(min-width: 60rem) 38rem, 100vw" />
+          <div class="details">
+            <h3>{data.name}</h3>
+            <p>{data.description}</p>
+            <dl class="facts">
+              <div>
+                <dt>Level</dt>
+                <dd>{data.level}</dd>
+              </div>
+              <div>
+                <dt>Duration</dt>
+                <dd>{formatDuration(data.durationMinutes)}</dd>
+              </div>
+              <div>
+                <dt>Per person</dt>
+                {(formatPrices(data).length > 0 ? formatPrices(data) : ["Ask for price"]).map((price) => (
+                  <dd>{price}</dd>
+                ))}
+              </div>
+            </dl>
+            <DraftTag confirmed={data.confirmed} />
+            <div class="actions">
+              <EnquireLink topic={data.name}>Book on WhatsApp</EnquireLink>
+              <a class="text-link" href={`/dive-packages#${id}`}>
+                See details <span class="visually-hidden">of {data.name}</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .heading {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .stack {
+    display: grid;
+    gap: 1.5rem;
+  }
+  article {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  article :global(img) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .details {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .facts {
+    width: 100%;
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--line);
+  }
+  h3 {
+    font-size: clamp(1.625rem, 3vw, 2.5rem);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+  @media (min-width: 60rem) {
+    article {
+      grid-template-columns: 1fr 1fr;
+    }
+    article :global(img) {
+      aspect-ratio: auto;
+      min-height: 32rem;
+    }
+  }
+  @media (min-width: 60rem) and (min-height: 44rem) {
+    article {
+      position: sticky;
+      top: calc(3rem + var(--index) * 1.25rem);
+      box-shadow: 0 -1px 0 var(--teal);
+    }
+  }
+</style>

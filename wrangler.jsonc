@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tango-divers",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "env": {
+    // A separate Worker, so testing never touches the live site.
+    "preview": { "name": "tango-divers-preview" }
+  }
+}

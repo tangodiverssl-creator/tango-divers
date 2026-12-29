@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
+  variant?: "coral" | "whatsapp" | "outline";
+}
+
+const { variant = "coral", class: className, ...attributes } = Astro.props;
+---
+
+<a class:list={["button", variant, className]} {...attributes}><slot /></a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: scale 150ms var(--ease);
+  }
+  .button:active {
+    scale: 0.97;
+  }
+  .coral {
+    background: var(--coral);
+    color: var(--abyss);
+  }
+  .whatsapp {
+    background: var(--whatsapp);
+    color: #fff;
+  }
+  .outline {
+    border: 2px solid currentColor;
+  }
+  .button:hover {
+    text-decoration: underline;
+  }
+</style>

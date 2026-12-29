@@ -1,0 +1,20 @@
+{
+  "confirmed": false,
+  "name": "Tango Divers",
+  "locality": "Tangalle",
+  "region": "Southern Province",
+  "country": "Sri Lanka",
+  "countryCode": "LK",
+  "phone": "+94726534934",
+  "phoneDisplay": "+94 72 653 4934",
+  "whatsapp": "94726534934",
+  "email": "chamindumax770@gmail.com",
+  "latitude": 6.0189143,
+  "longitude": 80.7911624,
+  "directionsUrl": "https://maps.app.goo.gl/trtpUYt4HFqpnpDA7",
+  "social": [
+    { "label": "Facebook", "url": "https://www.facebook.com/share/1FG21vuqGQ/" },
+    { "label": "Instagram", "url": "https://www.instagram.com/chamindu.max.10" },
+    { "label": "TikTok", "url": "https://www.tiktok.com/@mr73154" }
+  ]
+}

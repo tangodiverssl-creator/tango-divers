@@ -1,0 +1,33 @@
+{
+  "confirmed": false,
+  "title": "About Tango Divers and Dive Safety | Tangalle, Sri Lanka",
+  "description": "Meet your diving instructor at Tango Divers in Tangalle, and see what to ask and prepare before you scuba dive.",
+  "heading": "Dive with a deeper sense of discovery.",
+  "intro": "Get to know the people and approach behind Tango Divers in Tangalle, Sri Lanka.",
+  "sections": {
+    "safety": {
+      "heading": "Before entering the water",
+      "text": "Every dive depends on the diver and the conditions. Go through these points with the team before you make plans."
+    },
+    "experience": {
+      "heading": "Your experience",
+      "text": "Tell us about your diving experience and any concerns. Ask how readiness and supervision are handled for your dive."
+    },
+    "requirements": {
+      "heading": "Requirements",
+      "text": "Confirm the requirements for the experience you selected before arranging a dive."
+    },
+    "conditions": {
+      "heading": "Weather and sea",
+      "text": "Ask about current conditions, and how rescheduling or cancellation works."
+    },
+    "emergency": {
+      "heading": "Emergency plan",
+      "text": "Ask the team about the emergency arrangements for your dive."
+    },
+    "equipment": {
+      "heading": "Prepare for the experience",
+      "text": "A scuba dive usually involves a mask, fins, buoyancy equipment, a regulator and a compressed-air cylinder. Ask what is included, what to bring and how the equipment is maintained."
+    }
+  }
+}

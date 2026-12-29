@@ -1,0 +1,71 @@
+---
+import PhotoGrid from "../components/PhotoGrid.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+import { getGallery, getPage } from "../lib/content.ts";
+
+const [page, items] = await Promise.all([getPage("gallery"), getGallery()]);
+
+// Filtering is done in CSS below, so it needs no script.
+const filters = [
+  { id: "all", label: "All" },
+  { id: "underwater", label: "Underwater" },
+  { id: "marine-life", label: "Marine life" },
+  { id: "diving", label: "Diving" },
+  { id: "equipment", label: "Equipment" },
+  { id: "video", label: "Videos" },
+];
+---
+
+<PageLayout {...page} depth="deep">
+  <div class="gallery container">
+    <fieldset>
+      <legend class="visually-hidden">Show</legend>
+      {
+        filters.map(({ id, label }, index) => (
+          <label>
+            <input class="visually-hidden" type="radio" name="filter" id={`filter-${id}`} checked={index === 0} />
+            {label}
+          </label>
+        ))
+      }
+    </fieldset>
+    <PhotoGrid {items} />
+  </div>
+</PageLayout>
+
+<style>
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    padding: 0;
+    border: 0;
+  }
+  label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  label:has(:checked) {
+    background: var(--foam);
+    color: var(--abyss);
+  }
+  label:has(:focus-visible) {
+    outline: 3px solid var(--mark);
+    outline-offset: 3px;
+  }
+  .gallery:has(#filter-underwater:checked) :global(li:not([data-category="underwater"])),
+  .gallery:has(#filter-marine-life:checked) :global(li:not([data-category="marine-life"])),
+  .gallery:has(#filter-diving:checked) :global(li:not([data-category="diving"])),
+  .gallery:has(#filter-equipment:checked) :global(li:not([data-category="equipment"])),
+  .gallery:has(#filter-video:checked) :global(li:not([data-video])) {
+    display: none;
+  }
+</style>

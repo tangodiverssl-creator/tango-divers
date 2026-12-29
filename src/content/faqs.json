@@ -1,0 +1,73 @@
+[
+  {
+    "id": "no-experience",
+    "pages": [
+      "home",
+      "about",
+      "contact"
+    ],
+    "question": "Can I dive without previous experience?",
+    "answer": "Yes, you can ask. Contact Tango Divers to discuss your experience level and the introductory dives available."
+  },
+  {
+    "id": "certification",
+    "pages": [
+      "home",
+      "about"
+    ],
+    "question": "Do I need a diving certification?",
+    "answer": "It depends on the dive you choose. Confirm the requirements with Tango Divers before arranging your dive."
+  },
+  {
+    "id": "what-to-bring",
+    "pages": [
+      "home",
+      "about"
+    ],
+    "question": "What should I bring for my dive?",
+    "answer": "Ask the team for a preparation checklist and for what is included in your selected package."
+  },
+  {
+    "id": "price",
+    "pages": [
+      "home"
+    ],
+    "question": "How much does a dive cost?",
+    "answer": "Each package shows its price in US dollars and Sri Lankan rupees. Tango Divers confirms the current price when you message."
+  },
+  {
+    "id": "weather",
+    "pages": [
+      "home",
+      "about"
+    ],
+    "question": "What happens if the weather or sea is unsuitable?",
+    "answer": "Contact the team to confirm the rescheduling and cancellation arrangements for your dive."
+  },
+  {
+    "id": "booking",
+    "pages": [
+      "home",
+      "contact"
+    ],
+    "question": "How do I arrange a dive?",
+    "answer": "Send Tango Divers a WhatsApp message with your preferred date, group size and diving experience. The team replies to confirm."
+  },
+  {
+    "id": "before-arrival",
+    "pages": [
+      "contact"
+    ],
+    "question": "Can I enquire before arriving in Sri Lanka?",
+    "answer": "Yes. You can contact Tango Divers before your visit to discuss your preferred dates and diving interests."
+  },
+  {
+    "id": "flying",
+    "pages": [
+      "home",
+      "contact"
+    ],
+    "question": "Can I fly soon after diving?",
+    "answer": "Leave time between your last dive and your flight. Divers Alert Network advises at least 12 hours after a single no-decompression dive and at least 18 hours after several dives or several days of diving."
+  }
+]

@@ -1,0 +1,84 @@
+---
+import "../styles/global.css";
+import { Font, getImage } from "astro:assets";
+import shareImage from "../assets/photos/diver-sunken-anchor.webp";
+import EnquiryBar from "../components/EnquiryBar.astro";
+import EnquiryDialog from "../components/EnquiryDialog.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { getBusiness, isPreview } from "../lib/content.ts";
+import { businessSchema } from "../lib/structured-data.ts";
+
+interface Props {
+  title: string;
+  description: string;
+  depth?: "surface" | "reef" | "deep";
+  /** The home page places the header inside its opening scene. */
+  ownHeader?: boolean;
+  /** Extra schema.org records for this page. */
+  schema?: object[];
+}
+
+const { title, description, depth = "surface", ownHeader = false, schema = [] } = Astro.props;
+const site = Astro.site!;
+const business = await getBusiness();
+const canonicalUrl = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, "") || "/", site);
+const { src: shareImagePath } = await getImage({ src: shareImage, width: 1200, height: 630, fit: "cover", format: "jpg" });
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [businessSchema(business, site, shareImagePath), ...schema],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {isPreview ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(shareImagePath, site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f4fafb" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font cssVariable="--font-heading" preload />
+    <Font cssVariable="--font-body" preload />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")} />
+  </head>
+  <body data-depth={depth}>
+    <a class="skip-link visually-hidden" href="#main">Skip to content</a>
+    {isPreview && <aside class="preview-note" aria-label="Preview">Preview. Prices, dive sites and policies are samples until Tango Divers confirms them.</aside>}
+    {!ownHeader && <SiteHeader />}
+    <main id="main"><slot /></main>
+    <SiteFooter />
+    <EnquiryBar />
+    <EnquiryDialog />
+  </body>
+</html>
+
+<style>
+  .skip-link:focus {
+    position: fixed;
+    inset: 0.5rem auto auto 0.5rem;
+    z-index: 10;
+    padding: 0.75rem 1.25rem;
+    background: var(--abyss);
+    color: var(--foam);
+  }
+  .preview-note {
+    padding: 0.5rem var(--gutter);
+    background: var(--abyss);
+    color: var(--foam);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+</style>

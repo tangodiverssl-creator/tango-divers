@@ -1,0 +1,17 @@
+{
+  "confirmed": false,
+  "order": 1,
+  "name": "Discover Scuba Diving",
+  "description": "Take your first breath beneath the ocean and discover a whole new world under the waves.",
+  "level": "Beginner",
+  "durationMinutes": 120,
+  "locationCount": 1,
+  "sites": [
+    "shallow-coral-reef"
+  ],
+  "priceUsd": 65,
+  "priceLkr": 12000,
+  "includes": [],
+  "photo": "../../assets/photos/package-discover-scuba.webp",
+  "photoAlt": "Person swimming with fins above a shallow coral reef"
+}

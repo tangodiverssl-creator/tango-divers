@@ -1,0 +1,83 @@
+---
+import { getBusiness } from "../lib/content.ts";
+import { composeMessage, whatsappUrl } from "../lib/whatsapp.ts";
+import EnquiryForm from "./EnquiryForm.astro";
+
+const { whatsapp } = await getBusiness();
+---
+
+<dialog id="enquiry" data-depth="surface" aria-labelledby="enquiry-title" closedby="any">
+  <header>
+    <h2 id="enquiry-title">Plan your dive</h2>
+    <form method="dialog"><button aria-label="Close">×</button></form>
+  </header>
+  <p>
+    A few details help us answer faster. Or <a href={whatsappUrl(whatsapp, composeMessage())} target="_blank" rel="noopener">go straight to the chat</a>.
+  </p>
+  <EnquiryForm />
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#enquiry")!;
+  const topicField = dialog.querySelector<HTMLSelectElement>("[data-field=topic]")!;
+
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-enquire]");
+    if (!link || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    topicField.value = link.dataset["enquire"] ?? "";
+    topicField.dispatchEvent(new Event("input", { bubbles: true }));
+    dialog.showModal();
+  });
+</script>
+
+<style>
+  dialog {
+    width: min(100%, 34rem);
+    max-width: none;
+    max-height: 92dvh;
+    margin: auto;
+    padding: 1.5rem;
+    border: 0;
+    border-radius: 1.25rem;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: #061a2eb3;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  h2 {
+    font-size: 1.75rem;
+  }
+  p {
+    margin-block: 0.5rem 1.25rem;
+  }
+  button {
+    width: 3rem;
+    height: 3rem;
+    font-size: 2rem;
+    line-height: 1;
+  }
+  @media (max-width: 40rem) {
+    dialog {
+      margin-bottom: 0;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] {
+      animation: slide-up 250ms var(--ease);
+    }
+  }
+  @keyframes slide-up {
+    from {
+      translate: 0 4rem;
+      opacity: 0;
+    }
+  }
+</style>

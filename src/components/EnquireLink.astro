@@ -1,0 +1,21 @@
+---
+// Opens the enquiry panel. Without JavaScript it is a plain WhatsApp link.
+import { getBusiness } from "../lib/content.ts";
+import { composeMessage, whatsappUrl } from "../lib/whatsapp.ts";
+import Button from "./Button.astro";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+
+interface Props {
+  /** Package or dive-site name. */
+  topic?: string;
+  variant?: "coral" | "whatsapp" | "outline";
+}
+
+const { topic, variant = "whatsapp" } = Astro.props;
+const { whatsapp } = await getBusiness();
+---
+
+<Button {variant} href={whatsappUrl(whatsapp, composeMessage({ topic }))} target="_blank" rel="noopener" data-enquire={topic ?? ""}>
+  <WhatsAppIcon />
+  <slot />
+</Button>

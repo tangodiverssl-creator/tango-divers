@@ -1,0 +1,20 @@
+{
+  "confirmed": false,
+  "name": "R.M. Chamindu Madushanka",
+  "shortName": "Chamindu",
+  "role": "PADI Open Water Scuba Instructor (OWSI)",
+  "portrait": "../assets/photos/chamindu-portrait.webp",
+  "portraitAlt": "Chamindu Madushanka sitting by the sea at sunset, wearing sunglasses",
+  "quote": "I enjoy introducing people to the beauty of the underwater world and helping them become confident and responsible divers.",
+  "biography": [
+    "Scuba diving is more than just a profession to me. It is my passion.",
+    "My priority is to provide a safe, enjoyable, and professional learning experience for every student. I believe every diver should develop confidence, respect the ocean, and understand the importance of responsible diving practices."
+  ],
+  "qualifications": [
+    "PADI Open Water Scuba Instructor (OWSI)",
+    "PADI Instructor Development Course (IDC) graduate",
+    "Specialty Instructor ratings",
+    "Emergency First Response (EFR) and first aid"
+  ],
+  "languages": ["English", "Sinhala"]
+}

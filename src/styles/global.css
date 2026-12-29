@@ -1,0 +1,204 @@
+@layer reset, base, components;
+
+/* Animates the depth readout on the home page. */
+@property --depth {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --foam: #f4fafb;
+  --teal: #0b7a8c;
+  --drop-off: #0a4f6b;
+  --navy: #0b2a4a;
+  --abyss: #061a2e;
+  --turquoise: #2fd0d6;
+  --coral: #ff7a59;
+  --whatsapp: #0b7a43;
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --band-space: clamp(5rem, 11vw, 9rem);
+  --wave: clamp(1.5rem, 5vw, 5rem);
+  --radius: 0.75rem;
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* Depth sets the colours; components only use --bg, --fg, --quiet, --line and --mark. */
+:root,
+[data-depth="surface"] {
+  --bg: var(--foam);
+  --fg: var(--abyss);
+  --quiet: #3c566c;
+  --line: #0b2a4a2e;
+  --mark: var(--teal);
+}
+[data-depth="shallows"],
+[data-depth="drop-off"],
+[data-depth="reef"],
+[data-depth="deep"] {
+  --fg: var(--foam);
+  --quiet: #d3e6ed;
+  --line: #f4fafb38;
+  --mark: var(--turquoise);
+}
+[data-depth="shallows"] {
+  --bg: var(--teal);
+  --quiet: var(--foam);
+}
+[data-depth="drop-off"] {
+  --bg: var(--drop-off);
+}
+[data-depth="reef"] {
+  --bg: var(--navy);
+}
+[data-depth="deep"] {
+  --bg: var(--abyss);
+}
+[data-depth] {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+@layer reset {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+  }
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+  img,
+  video,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+  img {
+    height: auto;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 2rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font: 400 1.0625rem/1.6 var(--font-body);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+  }
+  h2 {
+    font-size: clamp(2rem, 4.4vw, 3.5rem);
+  }
+  h3 {
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  }
+  p {
+    max-width: 38em;
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--mark);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container {
+    width: min(100% - 2 * var(--gutter), 76rem);
+    margin-inline: auto;
+  }
+  .lead {
+    font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+    color: var(--quiet);
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    font-weight: 600;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 1rem 1.5rem;
+  }
+  .facts dt {
+    font-size: 0.9375rem;
+    color: var(--quiet);
+  }
+  .facts dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .visually-hidden:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Content is complete without this; browsers with scroll timelines add the rise.
+     Scroll animations use longhands: the CSS minifier turns the shorthand plus a timeline into invalid CSS. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation-name: rise;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}

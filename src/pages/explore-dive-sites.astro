@@ -1,0 +1,185 @@
+---
+import DraftTag from "../components/DraftTag.astro";
+import EnquireLink from "../components/EnquireLink.astro";
+import PhotoGrid from "../components/PhotoGrid.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+import { getPage, getSitePhotos, getSites } from "../lib/content.ts";
+import { formatDepth } from "../lib/format.ts";
+import { landPath, mapHeight, mapWidth, project } from "../lib/map.ts";
+
+const [page, siteRecords] = await Promise.all([getPage("explore-dive-sites"), getSites()]);
+// West to east, so scrolling the list travels along the coast.
+const sites = await Promise.all(
+  siteRecords
+    .sort((a, b) => a.data.longitude - b.data.longitude)
+    .map(async (site) => ({
+      ...site,
+      position: project(site.data.longitude, site.data.latitude),
+      photos: await getSitePhotos(site),
+    })),
+);
+const town = project(80.7949, 6.0251);
+---
+
+<PageLayout {...page} depth="reef">
+  <div class="container explorer">
+    <figure>
+      <svg viewBox={`0 0 ${mapWidth} ${mapHeight}`} role="group" aria-label="Map of dive sites near Tangalle">
+        <path class="land" d={landPath}></path>
+        <circle class="town" cx={town.x} cy={town.y} r="7"></circle>
+        <text class="town" x={town.x - 16} y={town.y - 14} text-anchor="end">Tangalle</text>
+        {
+          sites.map(({ id, data, position }) => (
+            <a href={`#${id}`} data-marker={id} aria-label={data.name}>
+              <circle class="hit" cx={position.x} cy={position.y} r="52" />
+              <circle class="ripple" cx={position.x} cy={position.y} r="18" />
+              <circle class="dot" cx={position.x} cy={position.y} r="18" />
+            </a>
+          ))
+        }
+      </svg>
+      <figcaption>
+        Not for navigation. Coastline © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>
+      </figcaption>
+    </figure>
+    <div class="sites">
+      {
+        sites.map(({ id, data, photos }) => (
+          <article {id}>
+            <h2>{data.name}</h2>
+            <DraftTag confirmed={data.confirmed} />
+            <dl class="facts">
+              <div>
+                <dt>Depth</dt>
+                <dd>{formatDepth(data)}</dd>
+              </div>
+              <div>
+                <dt>Level</dt>
+                <dd>{data.level}</dd>
+              </div>
+            </dl>
+            <p>{data.description ?? "Ask Tango Divers about conditions, marine life and the packages that visit this site."}</p>
+            {photos.length > 0 && <PhotoGrid items={photos} />}
+            <EnquireLink topic={data.name}>Ask about this site</EnquireLink>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</PageLayout>
+
+<script>
+  // Highlights the marker of the site being read. The map links work without it.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        document.querySelector(`[data-marker="${target.id}"]`)!.toggleAttribute("data-active", isIntersecting);
+      }
+    },
+    { rootMargin: "-55% 0px -45% 0px" },
+  );
+  for (const site of document.querySelectorAll(".sites article")) observer.observe(site);
+</script>
+
+<style>
+  .explorer {
+    display: grid;
+    gap: 1rem clamp(2rem, 5vw, 5rem);
+  }
+  figure {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    align-self: start;
+    padding-block: 0.75rem;
+    background: var(--bg);
+  }
+  svg {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--drop-off);
+  }
+  .land {
+    fill: #dbe7dc;
+    stroke: #fff;
+    stroke-width: 3;
+  }
+  circle.town {
+    fill: var(--navy);
+  }
+  text {
+    fill: var(--navy);
+    font: 700 34px var(--font-body);
+  }
+  .hit {
+    fill: transparent;
+  }
+  .dot {
+    fill: var(--turquoise);
+    stroke: var(--abyss);
+    stroke-width: 4;
+    transition: r 300ms var(--ease);
+  }
+  .ripple {
+    fill: none;
+    stroke: var(--foam);
+    stroke-width: 5;
+    opacity: 0;
+  }
+  [data-active] .dot {
+    r: 26px;
+    fill: var(--coral);
+  }
+  a:focus-visible {
+    outline: none;
+  }
+  a:focus-visible .dot {
+    stroke: #fff;
+    stroke-width: 9;
+  }
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--quiet);
+  }
+  article {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 1.25rem;
+    min-height: 70svh;
+    padding-block: 2rem;
+    border-top: 1px solid var(--line);
+    /* Keeps a linked site clear of the pinned map on phones. */
+    scroll-margin-top: 62vw;
+  }
+  .facts {
+    width: 100%;
+  }
+  @media (min-width: 60rem) {
+    .explorer {
+      grid-template-columns: 1.35fr 1fr;
+    }
+    figure {
+      top: 1.5rem;
+    }
+    article {
+      scroll-margin-top: 12vh;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-active] .ripple {
+      animation: sonar 900ms var(--ease);
+    }
+  }
+  @keyframes sonar {
+    from {
+      opacity: 1;
+    }
+    to {
+      r: 80px;
+      opacity: 0;
+    }
+  }
+</style>

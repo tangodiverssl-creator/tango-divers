@@ -1,0 +1,217 @@
+---
+// The signature moment: the sea rises over the bright surface as the visitor scrolls.
+// Without scroll-timeline support, or with reduced motion, the two parts simply follow each other.
+import { getImage } from "astro:assets";
+import desktopPoster from "../../assets/video/hero-desktop-poster.webp";
+import desktopVideo from "../../assets/video/hero-desktop.mp4";
+import mobilePoster from "../../assets/video/hero-mobile-poster.webp";
+import mobileVideo from "../../assets/video/hero-mobile.mp4";
+import { getPage } from "../../lib/content.ts";
+import Button from "../Button.astro";
+import EnquireLink from "../EnquireLink.astro";
+import SiteHeader from "../SiteHeader.astro";
+
+const page = await getPage("home");
+const below = page.section("below");
+const [desktopImage, mobileImage] = await Promise.all([
+  getImage({ src: desktopPoster, format: "avif", quality: 60 }),
+  getImage({ src: mobilePoster, format: "avif", quality: 60 }),
+]);
+---
+
+<section class="opening">
+  <div class="stage">
+    <div class="surface" data-depth="surface">
+      <SiteHeader />
+      <div class="container message">
+        <h1>{page.heading}</h1>
+        <p class="lead">{page.intro}</p>
+        <div class="actions">
+          <EnquireLink variant="coral">Book on WhatsApp</EnquireLink>
+          <Button variant="outline" href="/explore-dive-sites">Explore dive sites</Button>
+        </div>
+      </div>
+    </div>
+    <div class="water" data-depth="shallows">
+      <picture>
+        <source media="(max-width: 40rem)" srcset={mobileImage.src} />
+        <img src={desktopImage.src} alt="" width={desktopPoster.width} height={desktopPoster.height} fetchpriority="high" />
+      </picture>
+      <video muted loop playsinline preload="none" aria-hidden="true" data-desktop={desktopVideo} data-mobile={mobileVideo}></video>
+      <div class="container below">
+        <h2>{below.heading}</h2>
+        <p class="lead">{below.text}</p>
+      </div>
+      <button class="playback" hidden>Pause video</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>(".water video")!;
+  const playback = document.querySelector<HTMLButtonElement>(".playback")!;
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const wantsStillImage = matchMedia("(prefers-reduced-motion: reduce)").matches || connection?.saveData;
+
+  // The still photo is enough to use the page, so the clip waits until everything else has loaded.
+  if (!wantsStillImage) {
+    addEventListener("load", () => {
+      video.src = (matchMedia("(max-width: 40rem)").matches ? video.dataset["mobile"] : video.dataset["desktop"])!;
+      video.play().catch(() => {});
+    });
+  }
+
+  video.addEventListener("playing", () => {
+    video.classList.add("is-ready");
+    playback.hidden = false;
+    playback.textContent = "Pause video";
+  });
+  video.addEventListener("pause", () => (playback.textContent = "Play video"));
+  playback.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
+</script>
+
+<style>
+  .surface {
+    padding-bottom: 3rem;
+  }
+  .message {
+    display: grid;
+    gap: clamp(0.875rem, 2svh, 1.5rem);
+    padding-top: clamp(0.5rem, 3svh, 3rem);
+  }
+  h1 {
+    max-width: 14ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .water {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 80svh;
+    overflow: hidden;
+  }
+  /* The waterline: the surface colour hangs over the water with a wave edge. */
+  .water::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    z-index: 2;
+    height: var(--wave);
+    background: var(--foam);
+    mask: url("../../assets/wave.svg") center / 100% 100% no-repeat;
+    scale: 1 -1;
+  }
+  .water img,
+  .water video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .water video {
+    opacity: 0;
+    transition: opacity 600ms;
+  }
+  .water video.is-ready {
+    opacity: 1;
+  }
+  .water picture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #06253a8c;
+  }
+  .below {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 6rem;
+  }
+  .below h2 {
+    max-width: 16ch;
+    font-size: clamp(2.25rem, 5.6vw, 4.5rem);
+  }
+  .playback {
+    position: absolute;
+    left: var(--gutter);
+    bottom: calc(var(--wave) + 1rem);
+    z-index: 2;
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    border: 2px solid var(--foam);
+    border-radius: 2rem;
+    background: #061a2e99;
+    font-weight: 600;
+  }
+
+  /* Clear of the enquiry bar on phones. */
+  @media (max-width: 40rem) {
+    .playback {
+      bottom: calc(var(--wave) + 5rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-height: 36rem) {
+    @supports (animation-timeline: view()) {
+      .opening {
+        height: 230svh;
+        view-timeline: --dive;
+      }
+      .stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: hidden;
+      }
+      .water {
+        position: absolute;
+        inset: calc(-1 * var(--wave)) 0 0;
+        z-index: 3;
+        translate: 0 0;
+        animation-name: submerge;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --dive;
+        animation-range: contain 0% contain 65%;
+      }
+      .surface {
+        height: 100%;
+        animation-name: sink-behind;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --dive;
+        animation-range: contain 0% contain 65%;
+      }
+      .below {
+        animation-name: rise;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --dive;
+        animation-range: contain 50% contain 75%;
+      }
+    }
+  }
+  @keyframes submerge {
+    from {
+      translate: 0 72%;
+    }
+  }
+  @keyframes sink-behind {
+    to {
+      translate: 0 -6rem;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 3rem;
+    }
+  }
+</style>
