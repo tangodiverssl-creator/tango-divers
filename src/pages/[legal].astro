@@ -20,6 +20,12 @@ const { Content } = await render(Astro.props.legalPage);
     display: grid;
     gap: 1.25rem;
   }
+  .prose :global(ul) {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
   .prose :global(h2) {
     margin-top: 1rem;
     font-size: 1.5rem;

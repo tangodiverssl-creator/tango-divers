@@ -1,0 +1,32 @@
+{
+  "confirmed": true,
+  "order": 1,
+  "name": "Fun Dive",
+  "audience": "For certified divers",
+  "description": "Already certified? Join us for one dive or several. Choose a refresh dive if it has been a while, or see the reef after dark on a night dive.",
+  "options": [
+    {
+      "name": "1 dive",
+      "priceUsd": 40
+    },
+    {
+      "name": "2 dives",
+      "priceUsd": 75
+    },
+    {
+      "name": "4 dives",
+      "priceUsd": 140
+    },
+    {
+      "name": "Refresh dive",
+      "priceUsd": 65
+    },
+    {
+      "name": "Night dive",
+      "priceUsd": 65
+    }
+  ],
+  "note": null,
+  "photo": "../../assets/photos/package-fun-dive.webp",
+  "photoAlt": "Diver giving two thumbs up between bright corals"
+}

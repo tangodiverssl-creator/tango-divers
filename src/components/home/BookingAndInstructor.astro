@@ -6,7 +6,7 @@ import Photo from "../Photo.astro";
 
 const [{ section }, instructor, packages] = await Promise.all([getPage("home"), getInstructor(), getPackages()]);
 const { heading, text } = section("booking");
-const exampleMessage = composeMessage({ topic: packages[0]?.data.name, date: "2027-01-14", people: "2", experience: "never dived" });
+const exampleMessage = composeMessage({ topic: packages[0]?.data.name, date: "2027-01-14", people: "2", experience: "certified diver" });
 ---
 
 <div class="container layout">

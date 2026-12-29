@@ -1,17 +1,16 @@
 {
-  "confirmed": false,
-  "order": 1,
+  "confirmed": true,
+  "order": 2,
   "name": "Discover Scuba Diving",
-  "description": "Take your first breath beneath the ocean and discover a whole new world under the waves.",
-  "level": "Beginner",
-  "durationMinutes": 120,
-  "locationCount": 1,
-  "sites": [
-    "shallow-coral-reef"
+  "audience": "For non-certified divers",
+  "description": "Take your first breath underwater. You train in a pool first, then dive in the sea.",
+  "options": [
+    {
+      "name": "Discover Scuba dive with pool training",
+      "priceUsd": 80
+    }
   ],
-  "priceUsd": 65,
-  "priceLkr": 12000,
-  "includes": [],
+  "note": null,
   "photo": "../../assets/photos/package-discover-scuba.webp",
   "photoAlt": "Person swimming with fins above a shallow coral reef"
 }

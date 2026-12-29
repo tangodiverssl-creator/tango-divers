@@ -1,7 +1,7 @@
 // A plain-text summary for AI assistants, generated from the same records as the pages.
 import type { APIRoute } from "astro";
 import { getBusiness, getFaqs, getPackages, getPage, getSites } from "../lib/content.ts";
-import { formatDepth, formatDuration, formatPrices } from "../lib/format.ts";
+import { formatDepth, formatPrice } from "../lib/format.ts";
 import { primaryNavigation } from "../lib/navigation.ts";
 import { whatsappUrl, composeMessage } from "../lib/whatsapp.ts";
 
@@ -21,10 +21,10 @@ export const GET: APIRoute = async ({ site }) => {
     `- WhatsApp and phone: ${business.phoneDisplay} (${whatsappUrl(business.whatsapp, composeMessage())})`,
     `- Email: ${business.email}`,
     "## Dive packages",
-    ...packages.map(
-      ({ data }) =>
-        `- ${data.name}: ${data.description} ${data.level} level, ${formatDuration(data.durationMinutes)}, ${formatPrices(data).join(" / ") || "price on request"} per person.`,
-    ),
+    ...packages.map(({ data }) => {
+      const prices = data.options.map((option) => `${option.name} ${formatPrice(option)}`).join(", ");
+      return `- ${data.name} (${data.audience.toLowerCase()}): ${data.description} ${prices}. ${data.note ?? ""}`.trim();
+    }),
     "## Dive sites",
     ...sites.map(({ data }) => `- ${data.name}: ${formatDepth(data)}, ${data.level} level.`),
     "## Questions",

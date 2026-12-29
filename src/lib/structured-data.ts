@@ -36,17 +36,15 @@ export function breadcrumbSchema(name: string, url: URL, site: URL) {
 }
 
 export function packageSchema({ id, data }: DivePackage, site: URL) {
-  const offers = [
-    { price: data.priceUsd, priceCurrency: "USD" },
-    { price: data.priceLkr, priceCurrency: "LKR" },
-  ].filter(({ price }) => price !== null);
   return {
     "@type": "Service",
     name: data.name,
     description: data.description,
     url: new URL(`/dive-packages#${id}`, site).href,
     provider: { "@id": businessId(site) },
-    offers: offers.map((offer) => ({ "@type": "Offer", ...offer })),
+    offers: data.options
+      .filter(({ priceUsd }) => priceUsd !== null)
+      .map(({ name, priceUsd }) => ({ "@type": "Offer", name, price: priceUsd, priceCurrency: "USD" })),
   };
 }
 

@@ -7,7 +7,7 @@ import { z } from "astro/zod";
 
 // False until Tango Divers has checked the record. Blocks production builds.
 const confirmed = z.boolean();
-const level = z.enum(["Beginner", "Intermediate", "Advanced", "Extended"]);
+const level = z.enum(["Beginner", "Intermediate", "Advanced"]);
 
 // Lists show in the order they are written in the file.
 const orderedList = (path: string) =>
@@ -75,15 +75,18 @@ const packages = defineCollection({
       confirmed,
       order: z.number().int(),
       name: z.string(),
+      audience: z.string(),
       description: z.string(),
-      level,
-      durationMinutes: z.number().int().positive(),
-      locationCount: z.number().int().positive(),
-      sites: z.array(reference("sites")),
-      // null shows "Ask for price".
-      priceUsd: z.number().positive().nullable(),
-      priceLkr: z.number().positive().nullable(),
-      includes: z.array(z.string()),
+      options: z
+        .array(
+          z.object({
+            name: z.string(),
+            // null shows "Ask for price".
+            priceUsd: z.number().positive().nullable(),
+          }),
+        )
+        .min(1),
+      note: z.string().nullable(),
       photo: image(),
       photoAlt: z.string(),
     }),

@@ -1,6 +1,7 @@
 ---
 // Writes a WhatsApp message in the browser. Nothing is sent to this website.
 import { getBusiness, getPackages, getSites } from "../lib/content.ts";
+import { optionTopic } from "../lib/format.ts";
 import { composeMessage } from "../lib/whatsapp.ts";
 import WhatsAppIcon from "./WhatsAppIcon.astro";
 
@@ -12,9 +13,14 @@ const [business, packages, sites] = await Promise.all([getBusiness(), getPackage
     What would you like to do?
     <select data-field="topic">
       <option value="">I am not sure yet</option>
-      <optgroup label="Dive packages">
-        {packages.map(({ data }) => <option>{data.name}</option>)}
-      </optgroup>
+      {
+        packages.map(({ data }) => (
+          <optgroup label={data.name}>
+            <option>{data.name}</option>
+            {data.options.length > 1 && data.options.map((option) => <option value={optionTopic(data, option)}>{option.name}</option>)}
+          </optgroup>
+        ))
+      }
       <optgroup label="Dive sites">
         {sites.map(({ data }) => <option>{data.name}</option>)}
       </optgroup>

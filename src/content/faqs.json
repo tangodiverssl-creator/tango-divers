@@ -7,7 +7,7 @@
       "contact"
     ],
     "question": "Can I dive without previous experience?",
-    "answer": "Yes, you can ask. Contact Tango Divers to discuss your experience level and the introductory dives available."
+    "answer": "Yes. Discover Scuba Diving is for people without a certification, and it starts with pool training. Tell Tango Divers about any concerns before you book."
   },
   {
     "id": "certification",
@@ -16,7 +16,7 @@
       "about"
     ],
     "question": "Do I need a diving certification?",
-    "answer": "It depends on the dive you choose. Confirm the requirements with Tango Divers before arranging your dive."
+    "answer": "You need one for fun dives. You do not need one for Discover Scuba Diving or to start the Open Water course."
   },
   {
     "id": "what-to-bring",
@@ -33,7 +33,7 @@
       "home"
     ],
     "question": "How much does a dive cost?",
-    "answer": "Each package shows its price in US dollars and Sri Lankan rupees. Tango Divers confirms the current price when you message."
+    "answer": "Every dive and course has its price in US dollars on the dive packages page. Course prices exclude certification and PADI materials."
   },
   {
     "id": "weather",

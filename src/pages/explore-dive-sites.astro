@@ -58,7 +58,7 @@ const town = project(80.7949, 6.0251);
                 <dd>{data.level}</dd>
               </div>
             </dl>
-            <p>{data.description ?? "Ask Tango Divers about conditions, marine life and the packages that visit this site."}</p>
+            <p>{data.description ?? "Ask Tango Divers about conditions, marine life and the dives available here."}</p>
             {photos.length > 0 && <PhotoGrid items={photos} />}
             <EnquireLink topic={data.name}>Ask about this site</EnquireLink>
           </article>

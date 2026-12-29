@@ -1,0 +1,24 @@
+{
+  "confirmed": true,
+  "order": 3,
+  "name": "Diving Courses",
+  "audience": "For new and certified divers",
+  "description": "Learn to dive, or build on the certification you already have.",
+  "options": [
+    {
+      "name": "Open Water course",
+      "priceUsd": 325
+    },
+    {
+      "name": "Advanced Open Water course",
+      "priceUsd": 325
+    },
+    {
+      "name": "Rescue + EFR",
+      "priceUsd": 450
+    }
+  ],
+  "note": "Prices exclude certification and PADI materials. E-learning and certification charges are US$85.",
+  "photo": "../../assets/photos/package-diving-courses.webp",
+  "photoAlt": "Diver hanging in sunbeams above a reef with orange fish"
+}

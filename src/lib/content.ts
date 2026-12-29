@@ -4,6 +4,7 @@ import { getCollection, getEntries, getEntry, type CollectionEntry } from "astro
 
 export type Business = CollectionEntry<"business">["data"];
 export type DivePackage = CollectionEntry<"packages">;
+export type PackageOption = DivePackage["data"]["options"][number];
 export type DiveSite = CollectionEntry<"sites">;
 export type GalleryItem = CollectionEntry<"gallery">;
 export type Faq = CollectionEntry<"faqs">["data"];
@@ -40,10 +41,6 @@ export async function getPackages() {
 
 export async function getSites() {
   return (await getCollection("sites")).sort((a, b) => a.data.maxDepth - b.data.maxDepth || a.data.minDepth - b.data.minDepth);
-}
-
-export function getPackageSites(divePackage: DivePackage) {
-  return getEntries(divePackage.data.sites);
 }
 
 export function getSitePhotos(site: DiveSite) {
