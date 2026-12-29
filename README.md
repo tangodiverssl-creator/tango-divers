@@ -42,3 +42,4 @@ npm run deploy:production   # live site
 A production build stops while any record has `"confirmed": false`. Set it to `true` only after Tango Divers has checked that record.
 
 See [Architecture](docs/ARCHITECTURE.md) and [Media sources](docs/MEDIA_SOURCES.md).
+Cloudflare deployed.
