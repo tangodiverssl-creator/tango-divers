@@ -4,9 +4,11 @@ import { Font, getImage } from "astro:assets";
 import shareImage from "../assets/photos/diver-sunken-anchor.webp";
 import EnquiryBar from "../components/EnquiryBar.astro";
 import EnquiryDialog from "../components/EnquiryDialog.astro";
+import Preloader from "../components/Preloader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { getBusiness, isPreview } from "../lib/content.ts";
+import preloaderScript from "../scripts/preloader.js?url";
 import { businessSchema } from "../lib/structured-data.ts";
 
 interface Props {
@@ -50,11 +52,13 @@ const structuredData = {
     <meta name="theme-color" content="#f4fafb" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline src={preloaderScript}></script>
     <Font cssVariable="--font-heading" preload />
     <Font cssVariable="--font-body" preload />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")} />
   </head>
   <body data-depth={depth}>
+    <Preloader />
     <a class="skip-link visually-hidden" href="#main">Skip to content</a>
     {isPreview && <aside class="preview-note" aria-label="Preview">Preview. Dive sites and policies are samples until Tango Divers confirms them.</aside>}
     {!ownHeader && <SiteHeader />}
